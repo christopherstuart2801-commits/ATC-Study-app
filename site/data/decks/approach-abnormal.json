@@ -1,0 +1,210 @@
+{
+  "id": "approach-abnormal",
+  "kind": "cards",
+  "name": "Approach abnormalities",
+  "pos": "fin",
+  "acad": "ACAD-0533",
+  "topic": "Abnormalities",
+  "attach": [
+    "fin",
+    "arr"
+  ],
+  "gap": "FACMAN 6-2-3 says the list of final-approach abnormalities is in JO 7110.65 and the procedures are in NAVAIR 00-80T-114. That NAVAIR is not in this app, so no Camp Pendleton abnormality procedure was written from it. These cards use the actions JO 7110.65 states. Linked to NFG ACAD 0533 because FACMAN puts 6-2-3 in Radar Final.",
+  "cards": [
+    {
+      "id": "abn-when",
+      "q": "A listed abnormality makes a safe approach questionable. What do you do?",
+      "a": "If the runway environment is not in sight, have the aircraft execute a missed approach when one was already given, or climb to or maintain a specified altitude and fly a specified course.",
+      "tag": "Abnormalities",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-10-14",
+        "pa": "FINAL APPROACH ABNORMALITIES",
+        "hl": "execute a missed approach if previously given"
+      }
+    },
+    {
+      "id": "abn-after-dh",
+      "q": "On a PAR, when do abnormality conditions a, b, and c stop applying?",
+      "a": "After the aircraft passes decision height.",
+      "tag": "Abnormalities",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-10-14",
+        "pa": "FINAL APPROACH ABNORMALITIES",
+        "hl": "do not apply after the aircraft passes decision height on a PAR approach"
+      }
+    },
+    {
+      "id": "abn-four",
+      "q": "What are the four final-approach abnormality conditions?",
+      "a": "Safety limits exceeded or radical target deviations. Position or identification in doubt. Radar contact lost or a malfunctioning radar suspected. Airport conditions or traffic preclude completion.",
+      "tag": "Abnormalities",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-10-14",
+        "pa": "FINAL APPROACH ABNORMALITIES",
+        "hl": "Safety limits are exceeded or radical target deviations are observed"
+      }
+    },
+    {
+      "id": "abn-phrase-abc",
+      "q": "Phraseology for abnormality conditions a through c?",
+      "a": "(Reason) IF RUNWAY/APPROACH LIGHTS/RUNWAY LIGHTS NOT IN SIGHT, EXECUTE MISSED APPROACH/(alternative instructions).",
+      "tag": "Abnormalities",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-10-14",
+        "pa": "FINAL APPROACH ABNORMALITIES",
+        "hl": "IF RUNWAY/APPROACH LIGHTS/RUNWAY LIGHTS NOT IN SIGHT, EXECUTE MISSED APPROACH"
+      }
+    },
+    {
+      "id": "abn-phrase-d",
+      "q": "Phraseology when airport conditions or traffic preclude completing the approach?",
+      "a": "EXECUTE MISSED APPROACH/(alternative instructions), (reason).",
+      "tag": "Abnormalities",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-10-14",
+        "pa": "FINAL APPROACH ABNORMALITIES",
+        "hl": "EXECUTE MISSED APPROACH/(alternative instructions), (reason)"
+      }
+    },
+    {
+      "id": "abn-ils",
+      "q": "The pilot asks to continue on an ILS or another aid after you break the approach off. What may you do?",
+      "a": "If the pilot requests it, you may approve continuing via ILS or another navigational aid or approach aid.",
+      "tag": "Abnormalities",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-10-14",
+        "pa": "FINAL APPROACH ABNORMALITIES",
+        "hl": "approval may be granted to proceed with the approach via ILS or another navigational aid/approach aid"
+      }
+    },
+    {
+      "id": "abn-lost-before",
+      "q": "Radar contact is lost and the aircraft has not started final approach. What do you do?",
+      "a": "Clear the aircraft to an appropriate NAVAID or fix for an instrument approach.",
+      "tag": "Abnormalities",
+      "pos": "arr",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-10-5",
+        "pa": "RADAR CONTACT LOST",
+        "hl": "clear the aircraft to an appropriate NAVAID/fix for an instrument approach"
+      }
+    },
+    {
+      "id": "abn-asr-stop",
+      "q": "When do you discontinue surveillance approach guidance?",
+      "a": "When the pilot requests it, when you believe a safe approach to the MAP is questionable, or when the aircraft is over the MAP.",
+      "tag": "Abnormalities",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-11-6",
+        "pa": "APPROACH GUIDANCE TERMINATION",
+        "hl": "Discontinue surveillance approach guidance when"
+      }
+    },
+    {
+      "id": "abn-asr-sight",
+      "q": "Surveillance guidance is stopped and the runway or the lights are not reported in sight. What do you issue?",
+      "a": "The aircraft's position, then: IF RUNWAY, or APPROACH/RUNWAY LIGHTS NOT IN SIGHT, EXECUTE MISSED APPROACH, plus the missed-approach instructions.",
+      "tag": "Abnormalities",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-11-6",
+        "pa": "APPROACH GUIDANCE TERMINATION",
+        "hl": "IF RUNWAY, or APPROACH/RUNWAY LIGHTS NOT IN SIGHT, EXECUTE MISSED APPROACH"
+      }
+    },
+    {
+      "id": "abn-observed",
+      "q": "You see something wrong with an aircraft, or the pilot asks you to look. What do you say?",
+      "a": "(Item) APPEAR/S (observed condition). Example: \"Landing gear appears up.\"",
+      "tag": "Abnormalities",
+      "pos": "lcl",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "3-1-10",
+        "pa": "OBSERVED ABNORMALITIES",
+        "hl": "inform an aircraft of any observed abnormal aircraft condition"
+      }
+    },
+    {
+      "id": "abn-facman-where",
+      "q": "FACMAN 6-2-3: where is the abnormality list, and where are the procedures?",
+      "a": "The list is in JO 7110.65. The procedures are in NAVAIR 00-80T-114. That NAVAIR is not loaded in this app.",
+      "tag": "Abnormalities",
+      "pos": "fin",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "6-2-3",
+        "pa": "FINAL APPROACH ABNORMALITIES",
+        "hl": "A listing of final approach abnormalities are found in the FAA JO 7110.65"
+      }
+    },
+    {
+      "id": "abn-wave",
+      "q": "Final controller, missed approach or waveoff. Which FACMAN paragraph has the instructions you issue?",
+      "a": "Paragraph 6-4-8.",
+      "tag": "Abnormalities",
+      "pos": "fin",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "6-2-4",
+        "pa": "MISSED APPROACH / WAVE OFF INSTRUCTIONS",
+        "hl": "in accordance with Paragraph 6-4-8"
+      }
+    },
+    {
+      "id": "abn-issue-map",
+      "q": "Before final descent for a full stop, any part of the final will be in IFR. What do you issue?",
+      "a": "A specific missed approach procedure approved for the radar approach being conducted.",
+      "tag": "Abnormalities",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-10-11",
+        "pa": "MISSED APPROACH",
+        "hl": "issue a specific missed approach procedure approved for the radar approach being conducted"
+      }
+    },
+    {
+      "id": "abn-map-phrase",
+      "q": "Phraseology for issuing that missed approach procedure?",
+      "a": "YOUR MISSED APPROACH PROCEDURE IS (missed approach procedure).",
+      "tag": "Abnormalities",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-10-11",
+        "pa": "MISSED APPROACH",
+        "hl": "YOUR MISSED APPROACH PROCEDURE IS"
+      }
+    },
+    {
+      "id": "abn-usaf",
+      "q": "When may a controller skip missed-approach instructions to a locally assigned or attached USAF aircraft?",
+      "a": "Where those instructions are published in base flying regulations. The note is marked USAF. It is not a Marine exception.",
+      "tag": "Abnormalities",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-10-11",
+        "pa": "MISSED APPROACH",
+        "hl": "controllers need not issue missed approach instructions to locally assigned/attached aircraft"
+      }
+    }
+  ]
+}
