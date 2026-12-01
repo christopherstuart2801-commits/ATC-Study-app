@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const VERSION = '0.8.56';
+const VERSION = '0.8.57';
 const SITE = path.join(__dirname, '..');
 
 const SHELL = [
@@ -18,6 +18,7 @@ const SHELL = [
   'offline/backup.js',
   'offline/client.js',
   'offline/data-api.js',
+  'offline/station-build.js',
   'offline/head-guide.js',
   'offline/manifest.js',
   'icons/icon-192.png',

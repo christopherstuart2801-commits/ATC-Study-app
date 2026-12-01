@@ -385,6 +385,63 @@
     bag.flushing = false;
   }
 
+  function account() {
+    return { id: bag.id, facilityId: bag.facilityId };
+  }
+
+  async function token() {
+    if (!enabled() || !client) return '';
+    var session = await client.auth.getSession();
+    var live = session && session.data && session.data.session;
+    return live && live.access_token || '';
+  }
+
+  async function grab(sb, table, columns) {
+    var res = await sb.from(table).select(columns).order('id', { ascending: false });
+    if (res.error) throw res.error;
+    return res.data || [];
+  }
+
+  async function reviewQueue() {
+    if (!enabled() || !bag.id) return { jobs: [], items: [] };
+    var sb = await getClient();
+    var jobs = await grab(sb, 'generation_jobs', 'id, status, stage, error, note');
+    var cites = await grab(sb, 'citations', 'item_kind, item_id, locator, quote');
+    function citeFor(kind, id) {
+      return cites.find(function (row) { return row.item_kind === kind && String(row.item_id) === String(id); }) || {};
+    }
+    function pack(kind, rows, titleOf, detailOf) {
+      return rows.filter(function (row) { return row.origin !== 'catalog'; }).map(function (row) {
+        var cite = citeFor(kind, row.id);
+        return {
+          kind: kind,
+          id: row.id,
+          title: titleOf(row),
+          detail: detailOf(row),
+          state: row.state,
+          verify: row.verify_status || 'needs_review',
+          locator: cite.locator || '',
+          quote: cite.quote || ''
+        };
+      });
+    }
+    var items = []
+      .concat(pack('position', await grab(sb, 'positions', 'id, code, name, state, verify_status, origin'), function (row) { return row.code + ' · ' + row.name; }, function () { return ''; }))
+      .concat(pack('lesson', await grab(sb, 'lessons', 'id, public_id, title, summary, state, verify_status, origin'), function (row) { return row.public_id + ' · ' + row.title; }, function (row) { return row.summary || ''; }))
+      .concat(pack('acad', await grab(sb, 'acads', 'id, public_id, title, summary, state, verify_status, origin'), function (row) { return row.public_id + ' · ' + row.title; }, function (row) { return row.summary || ''; }))
+      .concat(pack('quizlet', await grab(sb, 'quizlets', 'id, title, state, verify_status, origin'), function (row) { return row.title; }, function () { return ''; }))
+      .concat(pack('flashcard', await grab(sb, 'flashcards', 'id, prompt, answer, state, verify_status, origin'), function (row) { return row.prompt; }, function (row) { return row.answer || ''; }));
+    return { jobs: jobs, items: items.filter(function (row) { return row.state !== 'approved'; }) };
+  }
+
+  async function reviewUpdate(kind, id, patch) {
+    var table = { position: 'positions', lesson: 'lessons', acad: 'acads', quizlet: 'quizlets', flashcard: 'flashcards' }[kind];
+    if (!table || !enabled()) throw new Error('Station sign-in is off.');
+    var sb = await getClient();
+    var res = await sb.from(table).update(patch).eq('id', id);
+    if (res.error) throw res.error;
+  }
+
   function studyBlock(esc) {
     if (!enabled() || !bag.user) return '';
     esc = esc || function (s) { return String(s || ''); };
@@ -409,6 +466,10 @@
     roster: roster,
     write: write,
     studyBlock: studyBlock,
+    account: account,
+    token: token,
+    reviewQueue: reviewQueue,
+    reviewUpdate: reviewUpdate,
     _setClientForTest: function (next) { client = next; }
   };
 
