@@ -1,0 +1,25 @@
+name = "vector-build"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Public values only. XAI_API_KEY and SUPABASE_SERVICE_ROLE_KEY are secrets.
+[vars]
+SUPABASE_URL = "https://jjvbfasxkcthmmyfwgcj.supabase.co"
+SUPABASE_PUBLISHABLE_KEY = "sb_publishable_tmWYtw45y1ZNw0pvFNKswQ_JsP9o8Xm"
+XAI_API_BASE = "https://api.x.ai/v1"
+XAI_MODEL = "grok-4"
+ALLOWED_ORIGINS = "http://127.0.0.1:8765,http://localhost:8765,https://christopherstuart2801-commits.github.io"
+
+[[r2_buckets]]
+binding = "STATION_DOCS"
+bucket_name = "vector-station-docs"
+
+[[queues.producers]]
+binding = "BUILD_QUEUE"
+queue = "vector-build"
+
+[[queues.consumers]]
+queue = "vector-build"
+max_batch_size = 1
+max_retries = 2

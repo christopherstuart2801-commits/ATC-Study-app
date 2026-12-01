@@ -1,0 +1,4 @@
+# Pages for the static site in this folder. The API is workers/wrangler.toml.
+name = "vector-atc"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "."
