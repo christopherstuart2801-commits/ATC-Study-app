@@ -22,7 +22,15 @@ self.VATC_MANIFEST = {
     "data/ask-aliases.json",
     "data/mock-users.json",
     "vendor/pdfjs/pdf.min.js",
-    "vendor/pdfjs/pdf.worker.min.js"
+    "vendor/pdfjs/pdf.worker.min.js",
+    "data/decks/approach-abnormal.json",
+    "data/decks/duties-arr.json",
+    "data/decks/duties-cd.json",
+    "data/decks/duties-fin.json",
+    "data/decks/duties-gnd.json",
+    "data/decks/duties-lcl.json",
+    "data/decks/duties-rfd.json",
+    "data/decks/rfc-study.json"
   ],
   "lazy": [
     "docs/AIM-2025-02-20.pdf",
