@@ -505,13 +505,14 @@
   transform-origin:0 0;
 }
 #vatc .pdftext span, #vatc .pdftext br{ color:transparent; position:absolute; white-space:pre; cursor:text; transform-origin:0% 0%; }
-/* Cited lines get a thin left edge. No fill over the publication text. */
-#vatc .pdftext span.src-hl{
-  background:transparent;
-  box-shadow:inset 3px 0 0 #1f9c66;
-  border-radius:0;
+/* The cite mark is a separate bar in the page margin, never a wash on the glyphs. */
+#vatc .pdftext span.src-hl,
+#vatc .pdftext span.src-ul{ background:transparent; box-shadow:none; }
+#vatc .cite-marker{
+  position:absolute; left:4px; width:3px; border-radius:1px; background:#1f9c66;
+  pointer-events:none; z-index:3;
 }
-#vatc .pdftext span.src-ul{ box-shadow:inset 3px 0 0 #39f0a0; }
+#vatc .cite-marker[hidden]{ display:none; }
 #vatc .pdftext:focus,
 #vatc .pdftext:focus-visible{ outline:2px solid var(--green2); outline-offset:2px; }
 #vatc .pdfsrcnote{
@@ -526,13 +527,13 @@
   #vatc .pdfbar .btn-ghost, #vatc .pdfbar .btn-back{ min-height:40px; }
 }
 @media (prefers-contrast: more){
-  #vatc .pdftext span.src-hl{ background:transparent; box-shadow:inset 4px 0 0 #39f0a0; }
-  #vatc .pdftext span.src-ul{ box-shadow:inset 4px 0 0 #39f0a0; }
+  #vatc .pdftext span.src-hl, #vatc .pdftext span.src-ul{ background:transparent; box-shadow:none; }
+  #vatc .cite-marker{ width:4px; background:#39f0a0; }
   #vatc .pdftext:focus-visible{ outline-width:3px; }
 }
 @media (forced-colors: active){
-  #vatc .pdftext span.src-hl{ background:transparent; box-shadow:inset 4px 0 0 Highlight; forced-color-adjust:none; }
-  #vatc .pdftext span.src-ul{ box-shadow:inset 4px 0 0 CanvasText; }
+  #vatc .pdftext span.src-hl, #vatc .pdftext span.src-ul{ background:transparent; box-shadow:none; }
+  #vatc .cite-marker{ background:Highlight; forced-color-adjust:none; }
   #vatc .pdfsrcnote{ color:CanvasText; background:Canvas; border-color:CanvasText; }
 }
 
@@ -695,6 +696,11 @@
 #vatc .reader-it span{ font-size:14px; color:var(--text); }
 #vatc .reader-tick{ display:grid; place-items:center; min-width:48px; }
 #vatc .reader-tick input{ width:22px; height:22px; accent-color:#39f0a0; }
+#vatc .pdfpage{ position:relative; display:block; }
+#vatc .reader .pdfsheet, #vatc .reader .pdfcont{ padding-left:16px; box-sizing:border-box; }
+#vatc .reader .pdfcont{ padding-top:8px; width:fit-content; margin:0 auto; background:transparent; }
+#vatc .reader .pdfcont canvas{ display:block; background:#fff; }
+#vatc .pdfcont-lab{ font-family:var(--fm); font-size:10px; letter-spacing:.04em; color:var(--muted); padding:0 0 4px; max-width:calc(100vw - 32px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 #vatc .pdfsheet{ background:#fff; }
 #vatc .pdfsheet.is-loading{
   width:min(100%, 900px); aspect-ratio:8.5 / 11; min-height:240px;
@@ -1189,7 +1195,7 @@
 <script>
 (function(){
   const root=document.getElementById('app');
-  const APP_VER='0.8.58'; /* learn-reader */
+  const APP_VER='0.8.59'; /* learn-reader-fit */
   const I={
     radar:'<svg viewBox="0 0 24 24" fill="none" stroke="#39f0a0" stroke-width="1.6"><path d="M19.07 4.93A10 10 0 1 0 22 12"/><path d="M12 12 19 5"/><circle cx="12" cy="12" r="1.6" fill="#39f0a0"/></svg>',
     home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',
@@ -9355,7 +9361,7 @@ function vectorAnswerHTML(query, hits){
     if(!p||!p.plate) return '';
     return `<div class="plate-meta" style="font-size:11px;margin:2px 0 6px"><b>${escTxt(p.lab)}</b> <span class="muted">· ${escTxt(p.amdt)} · d-TPP cycle ${FLIP_CYCLE} · </span><a class="muted" style="color:#8a8f98" href="${escTxt(p.src)}" target="_blank" rel="noopener">faa.gov source</a><div class="muted" style="font-size:10px">${escTxt(FLIP_NOTE)}</div></div>`;
   }
-  let pdfDoc=null, pdfSrc='', pdfHits=[], pdfHitI=0, pdfTextIndex=null, pdfDrawGen=0, pdfFindGen=0, pdfHlGen=0, pdfHlTask=null, pdfRenderTask=null;
+  let pdfDoc=null, pdfSrc='', pdfHits=[], pdfHitI=0, pdfTextIndex=null, pdfDrawGen=0, pdfFindGen=0, pdfHlGen=0, pdfHlTask=null, pdfRenderTask=null, pdfContTasks=[];
   let pdfZoom=1, pdfZoomTouched=false, pdfZoomKey='', pdfFocusFit='';
   let readerTurn='', readerImmersive=false;
   try{
@@ -9577,7 +9583,7 @@ function pdfPaneHTML(){
       </div>`;
     const note=`<div id="pdfsrcnote" class="pdfsrcnote" role="status" aria-live="polite" hidden></div>`;
     const sheetCls='pdfsheet is-loading'+(readerBits?readerBits.turn:'');
-    const stage=`<div class="pdfstage"><div class="${sheetCls}" id="pdfsheet"><canvas id="pdfcanvas"></canvas><div id="pdftext" class="pdftext"></div></div></div>`;
+    const stage=`<div class="pdfstage"><div class="${sheetCls}" id="pdfsheet"><div class="cite-marker" id="citemarker" hidden></div><div class="pdfpage"><canvas id="pdfcanvas"></canvas><div id="pdftext" class="pdftext"></div></div></div></div>`;
     if(readerBits){
       const foot=readerBits.foot.replace('<div class="reader-chrome reader-foot">','<div class="reader-chrome reader-foot">'+note);
       return `<div class="pdfbox learn-cite reader${readerImmersive?' is-immersive':''}">${readerBits.top}${secBan}${stage}${foot}${readerBits.toc}</div>`;
@@ -9762,7 +9768,54 @@ function pdfPaneHTML(){
     const sr=stage.getBoundingClientRect();
     if(!(sr.height>40)) return;
     stage.scrollTop += (band.top-sr.top) - readerPad(stage);
-    if(band.width<sr.width*0.92) stage.scrollLeft += ((band.left+band.right)/2) - (sr.left+sr.width/2);
+    if(cr.width>sr.width+8 && band.width<sr.width*0.92) stage.scrollLeft += ((band.left+band.right)/2) - (sr.left+sr.width/2);
+    else stage.scrollLeft=0;
+    placeCiteMarker(spans);
+  }
+  /* Bar lives in the sheet gutter, left of the bitmap, and runs the whole cited block. */
+  function placeCiteMarker(spans){
+    const bar=document.getElementById('citemarker');
+    const sheet=document.getElementById('pdfsheet');
+    const text=document.getElementById('pdftext');
+    if(!bar || !sheet || !sheet.getBoundingClientRect) return;
+    const band=sourceBand(spans);
+    if(!band){ bar.hidden=true; return; }
+    const sr=sheet.getBoundingClientRect();
+    let bottom=band.bottom;
+    if(text && text.querySelectorAll){
+      const groups=new Map();
+      text.querySelectorAll('span').forEach(sp=>{
+        const r=sp.getBoundingClientRect();
+        if(!(r.height>0)) return;
+        const k=Math.round(r.top);
+        let g=groups.get(k);
+        if(!g){ g={top:r.top, bottom:r.bottom, text:''}; groups.set(k,g); }
+        if(r.bottom>g.bottom) g.bottom=r.bottom;
+        g.text+=sp.textContent||'';
+      });
+      const rows=[...groups.values()].sort((a,b)=>a.top-b.top);
+      for(let i=0;i<rows.length;i++){
+        const g=rows[i];
+        if(g.bottom<band.top-1) continue;
+        const raw=g.text.replace(/[\u2010-\u2015\u2212]/g,'-').replace(/\s+/g,' ').trim();
+        if(g.top>band.bottom+4 && /^\d{1,2}-\d{1,2}-\d{1,3}/.test(raw)) break;
+        if(g.top>bottom+18) break;
+        if(g.bottom>bottom) bottom=g.bottom;
+      }
+    }
+    const canvas=document.getElementById('pdfcanvas');
+    const cr=canvas&&canvas.getBoundingClientRect?canvas.getBoundingClientRect():null;
+    const barW=3;
+    let left=4;
+    if(cr){
+      const canvasLeft=cr.left-sr.left;
+      left=Math.max(2, Math.min(4, canvasLeft-barW-6));
+    }
+    bar.hidden=false;
+    bar.style.left=left+'px';
+    bar.style.width=barW+'px';
+    bar.style.top=(band.top-sr.top)+'px';
+    bar.style.height=Math.max(12, bottom-band.top)+'px';
   }
   function placeSourceBandSoon(stage, spans, gen){
     const run=()=>{ if(gen!=null && gen!==pdfDrawGen) return; placeSourceBand(stage, spans); };
@@ -9813,6 +9866,8 @@ function pdfPaneHTML(){
     const hlGen=++pdfHlGen;
     const prev=pdfRenderTask;
     pdfRenderTask=null;
+    const oldCont=pdfContTasks; pdfContTasks=[];
+    oldCont.forEach(t=>{ try{ if(t&&t.cancel) t.cancel(); }catch(_){} });
     if(prev && prev.cancel){ try{ prev.cancel(); }catch(_){} }
     if(pdfHlTask && pdfHlTask.cancel){ try{ pdfHlTask.cancel(); }catch(_){} pdfHlTask=null; }
     if(prev && prev.promise){ try{ await prev.promise; }catch(_){} }
@@ -9824,12 +9879,14 @@ function pdfPaneHTML(){
     if(gen!==pdfDrawGen) return;
     const live=document.getElementById('pdfcanvas');
     if(!live || live!==canvas) return;
-    const sheet=canvas.parentElement;
-    const stage=(sheet && sheet.classList && sheet.classList.contains('pdfsheet')) ? sheet.parentElement : sheet;
+    const sheet=(canvas.closest&&canvas.closest('.pdfsheet'))||canvas.parentElement;
+    const stage=(sheet&&sheet.closest&&sheet.closest('.pdfstage'))||(sheet&&sheet.parentElement);
     if(sheet && sheet.style) sheet.style.marginTop='0px';
     if(stage && stage.closest) syncReaderInsets(stage.closest('.reader'));
     if(stage){ stage.scrollTop=0; stage.scrollLeft=0; }
-    const maxW=Math.max(280, Math.min(900, (stage&&stage.clientWidth)||720));
+    const inReader=!!(stage&&stage.closest&&stage.closest('.reader'));
+    const gutter=inReader?16:0;
+    const maxW=Math.max(260, Math.min(900, ((stage&&stage.clientWidth)||720)-gutter));
     const zkey=(S.pub||'')+'|'+(pageNum||'')+'|'+((S.pubHl&&S.pubHl.sec)||'');
     if(pdfZoomKey!==zkey){
       pdfZoomKey=zkey;
@@ -9865,6 +9922,110 @@ function pdfPaneHTML(){
     const zlab=document.getElementById('readerzlab');
     if(zlab) zlab.textContent=Math.round((pdfZoom||1)*100)+'%';
     await paintPdfTextLayer(page, cssVp, gen, hlGen);
+    await fillReaderStack(gen);
+  }
+  function citePdfPage(cite){
+    if(!pdfDoc) return 0;
+    const info=citePubAndSec(String(cite||''));
+    if(!info || !info.pub || info.pub!==S.pub || (info.book && info.book.missing)) return 0;
+    try{
+      const known=resolveKnownCitePage(S.pub, info.sec||'', pageForCite(S.pub, info.sec||''), [cite]);
+      const page=known&&known.page;
+      if(page>0 && page<=pdfDoc.numPages) return page|0;
+    }catch(_){}
+    return 0;
+  }
+  /* Keep the reader column at least as tall as the stage by stacking the
+     previous and next cited pages. A short single page otherwise leaves the
+     dark stage showing under it once the chrome hides. */
+  async function fillReaderStack(gen){
+    const stage=document.querySelector('#vatc .reader .pdfstage');
+    const sheet=document.getElementById('pdfsheet');
+    const canvas=document.getElementById('pdfcanvas');
+    if(!stage || !sheet || !canvas || !pdfDoc || typeof stage.querySelectorAll!=='function') return;
+    if(gen!=null && gen!==pdfDrawGen) return;
+    const before=stage.scrollTop||0;
+    let above=0;
+    stage.querySelectorAll('.pdfcont').forEach(el=>{
+      if(sheet.compareDocumentPosition && (sheet.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_PRECEDING)) above+=el.offsetHeight||0;
+      el.remove();
+    });
+    stage.scrollTop=Math.max(0, before-above);
+    const pack=(S.learnReturn && S.learnReturn.from!=='fc')?acadTopicRefs(S.learnReturn.pos, S.learnReturn.rfcTopic):null;
+    if(!pack) return;
+    let i=pack.refs.findIndex(r=>String(r[0])===String(S.learnReturn.cite||''));
+    if(i<0) i=0;
+    const cssW=parseFloat(canvas.style.width)||Math.max(260, (stage.clientWidth||360)-16);
+    const seen=new Set([S.pubPage|0]);
+    async function side(pageNum, ref, idx){
+      if(gen!=null && gen!==pdfDrawGen) return null;
+      let bitmap=null;
+      try{ bitmap=await renderSidePage(pageNum, cssW); }
+      catch(_){ return null; }
+      if(!bitmap || (gen!=null && gen!==pdfDrawGen)) return null;
+      const el=document.createElement('div');
+      el.className='pdfcont';
+      const lab=document.createElement('div');
+      lab.className='pdfcont-lab';
+      lab.textContent=(idx+1)+'/'+pack.refs.length+'  '+(ref[1]||ref[0]||'');
+      el.appendChild(lab);
+      el.appendChild(bitmap);
+      return el;
+    }
+    for(let k=i-1; k>=0 && k>=i-6; k--){
+      const pg=citePdfPage(pack.refs[k][0]);
+      if(!pg || seen.has(pg)) continue;
+      seen.add(pg);
+      const el=await side(pg, pack.refs[k], k);
+      if(!el) break;
+      if(gen!=null && gen!==pdfDrawGen) return;
+      const y=stage.scrollTop||0;
+      stage.insertBefore(el, sheet);
+      stage.scrollTop=y+(el.offsetHeight||0);
+      break;
+    }
+    let anchor=sheet;
+    let guard=0, addedNext=0;
+    const gapBelow=()=>{
+      if(!stage.getBoundingClientRect || !anchor.getBoundingClientRect) return 0;
+      return stage.getBoundingClientRect().bottom-anchor.getBoundingClientRect().bottom;
+    };
+    while(guard<4){
+      const gap=gapBelow();
+      if(addedNext>=1 && gap<=20) break;
+      guard++;
+      let pg=0, ref=null, idx=-1;
+      for(let k=i+1; k<pack.refs.length; k++){
+        const p=citePdfPage(pack.refs[k][0]);
+        if(p && !seen.has(p)){ pg=p; ref=pack.refs[k]; idx=k; break; }
+      }
+      if(!pg) break;
+      seen.add(pg);
+      const el=await side(pg, ref, idx);
+      if(!el) break;
+      if(gen!=null && gen!==pdfDrawGen) return;
+      anchor.insertAdjacentElement('afterend', el);
+      anchor=el;
+      addedNext++;
+    }
+  }
+  async function renderSidePage(pageNum, cssW){
+    const page=await pdfDoc.getPage(pageNum);
+    const vp0=page.getViewport({scale:1});
+    const cssScale=(cssW/vp0.width)*(pdfZoom||1);
+    const cssVp=page.getViewport({scale:cssScale});
+    const dpr=window.devicePixelRatio||1;
+    const bitmap=document.createElement('canvas');
+    bitmap.width=Math.floor(cssVp.width*dpr);
+    bitmap.height=Math.floor(cssVp.height*dpr);
+    bitmap.style.width=cssVp.width+'px';
+    bitmap.style.height=cssVp.height+'px';
+    const ctx=bitmap.getContext('2d',{alpha:false})||bitmap.getContext('2d');
+    if(!ctx) throw new Error('canvas');
+    const task=page.render({canvasContext:ctx, viewport:cssVp, transform:[dpr,0,0,dpr,0,0]});
+    pdfContTasks.push(task);
+    await task.promise;
+    return bitmap;
   }
   async function paintPdfTextLayer(page, cssVp, gen, hlGen){
     const textDiv=document.getElementById('pdftext');
@@ -9903,6 +10064,7 @@ function pdfPaneHTML(){
     const match=matchSourceSpans(textItems, {sec:hl.sec, heading:hl.heading, phrase:hl.phrase, needles:hl.needles});
     commitSourceHighlight(hlGen, ()=>{
       if(match.status!=='hit'){
+        placeCiteMarker(null);
         sourceNote('verify', match.status==='ambiguous' ? 'More than one match. Verify on this page.' : 'Verify on this page.');
         return;
       }
@@ -10195,10 +10357,18 @@ function pdfPaneHTML(){
         readerImmersive=!readerImmersive;
         root.classList.toggle('is-immersive', readerImmersive);
         syncReaderInsets(root);
+        fillReaderStack(pdfDrawGen);
       }
     });
     stage.addEventListener('pointercancel', ()=>{ down=false; });
   }
+  let readerResizeT=0;
+  window.addEventListener('resize', ()=>{
+    const root=document.querySelector('#vatc .reader');
+    if(!root || typeof root.querySelector!=='function') return;
+    if(readerResizeT) clearTimeout(readerResizeT);
+    readerResizeT=setTimeout(()=>{ readerResizeT=0; syncReaderInsets(root); pdfDraw(); }, 80);
+  });
   /* Same view re-rendered (check-off, card mark, reveal…) → keep the scroll position instead of jumping to top */
   let lastViewKey='';
   function viewKey(){ return [S.screen,S.tab,S.learnMode,S.trainMode,S.rfcTopic,S.pub,S.pos,S.fcDeck,S.aaFocus,S.rfcQi,S.qIdx,S.pIdx,S.scnIdx,S.qDone,S.crewView||'',S.crewReadId||'',(S.crewDraft&&S.crewDraft.token)||'',(S.learnReturn&&S.learnReturn.cite)||'',S.pubPage||''].join('|'); }
