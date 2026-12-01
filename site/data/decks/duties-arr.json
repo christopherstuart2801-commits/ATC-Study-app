@@ -1,0 +1,172 @@
+{
+  "id": "duties-arr",
+  "kind": "quiz",
+  "name": "Duties and responsibilities",
+  "pos": "arr",
+  "acad": "ACAD-0536",
+  "topic": "Duties",
+  "attach": "arr",
+  "gap": "These items are the duties written in FACMAN 6-4-1. Anything that manual only points at NAVAIR 00-80T-114 is not quizzed. Linked to NFG ACAD 0536 (Arrival/Departure/Approach Control Knowledge).",
+  "questions": [
+    {
+      "id": "arr-d-combine",
+      "q": "At Camp Pendleton the Arrival position combines",
+      "c": [
+        "Arrival and departure functions",
+        "Only the PAR final",
+        "Tower Local and Ground",
+        "Clearance Delivery and Flight Data"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "arr",
+      "e": "FACMAN 6-4-1. Departure is part of this position, not a separate radar scope.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "6-4-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "combine arrival and departure functions"
+      }
+    },
+    {
+      "id": "arr-d-interval",
+      "q": "You set the interval between successive approaches and departures by considering",
+      "c": [
+        "Weather, runway, NAVAID adequacy, communications, aircraft types, and anything else that affects the operation",
+        "Only a fixed 3-mile interval",
+        "Only wake category",
+        "Only the tower pattern-capacity table"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "arr",
+      "e": "FACMAN 6-4-1 a lists those factors. It does not give a single mileage.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "6-4-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "determining the interval to be used between successive approaches / departures"
+      }
+    },
+    {
+      "id": "arr-d-clnc",
+      "q": "Arrival issues clearances to",
+      "c": [
+        "Aircraft operating under arrival control jurisdiction",
+        "Every VFR aircraft in the tower pattern",
+        "Aircraft on the runway",
+        "Vehicles on the taxiway"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "arr",
+      "e": "FACMAN 6-4-1 b. Runway and taxiway clearances are tower.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "6-4-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "Issuing clearances to aircraft operating under arrival control jurisdiction"
+      }
+    },
+    {
+      "id": "arr-d-ho",
+      "q": "Radar handoffs and point outs with Approach Control are",
+      "c": [
+        "Initiated and accepted by Arrival",
+        "Initiated only by radar flight data",
+        "Passed through Local",
+        "Accepted only by Final"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "arr",
+      "e": "FACMAN 6-4-1 c. Radar flight data does not start those without Arrival or the supervisor.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "6-4-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "Initiating and accepting radar handoffs / point outs with Approach Control"
+      }
+    },
+    {
+      "id": "arr-d-emer",
+      "q": "An emergency aircraft under Arrival receives",
+      "c": [
+        "Assistance and priority handling",
+        "The same sequence as a practice approach",
+        "Vectors only after the GCA pattern is empty",
+        "A handoff to flight data to work the emergency"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "arr",
+      "e": "FACMAN 6-4-1 d says assistance and priority services.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "6-4-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "Providing assistance and priority services to emergency aircraft"
+      }
+    },
+    {
+      "id": "arr-d-extra",
+      "q": "Additional radar services in the arrival area are provided",
+      "c": [
+        "As workload permits",
+        "Only inside the final-approach gate",
+        "Only while the radar supervisor is plugged in",
+        "Instead of IFR separation"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "arr",
+      "e": "Surveillance of the area is the duty. Extra services wait on workload. FACMAN 6-4-1 e.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "6-4-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "providing additional radar services, as workload permits"
+      }
+    },
+    {
+      "id": "arr-d-count",
+      "q": "How many aircraft may be in the GCA pattern?",
+      "c": [
+        "No fixed number. Each controller limits the pattern to what they can handle",
+        "Three",
+        "One on final and one on downwind",
+        "Five"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "arr",
+      "e": "The note in FACMAN 6-4-1 says there is no restriction, and that you know your own limit.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "6-4-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "There are no restrictions on the number of aircraft permitted in the GCA pattern"
+      }
+    },
+    {
+      "id": "arr-d-who",
+      "q": "Who may limit how many aircraft are in the pattern?",
+      "c": [
+        "Each controller, using their own judgment",
+        "Only the facility watch officer",
+        "Only SoCal",
+        "Only radar flight data"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "arr",
+      "e": "Supervisors should know the controller's limits and the traffic before they assign the position. The authority to limit the pattern is the controller's.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "6-4-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "Each controller has the authority to limit the number of aircraft in the pattern based on their best judgment"
+      }
+    }
+  ]
+}

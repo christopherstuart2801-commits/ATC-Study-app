@@ -1,0 +1,292 @@
+{
+  "id": "duties-cd",
+  "kind": "quiz",
+  "name": "Duties and responsibilities",
+  "pos": "cd",
+  "acad": "ACAD-0523",
+  "topic": "Duties",
+  "attach": "cd",
+  "gap": "Primary duties for Clearance Delivery and tower Flight Data are listed in NAVAIR 00-80T-114, which is not in this app. FACMAN 5-3-1 says some clearance exceptions are in the SCT LOA; that LOA is not loaded. Linked to NFG ACAD 0523 (ATC Clearance Knowledge) because this app combines Clearance and Flight Data and that is the clearance ACAD on the tower packet. Flight Data weather and release items are FACMAN 5-4 on the same position, not a separate ACAD.",
+  "questions": [
+    {
+      "id": "cd-d-role",
+      "q": "Clearance Delivery is responsible for",
+      "c": [
+        "Obtaining, posting, and relaying ATC clearances and advisories",
+        "Separating arrivals on the radar scope",
+        "The active runway and the grass landing area",
+        "Updating the radar Equipment Status Board"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "cd",
+      "e": "That is the opening sentence of FACMAN 5-3-1.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "5-3-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "obtaining, posting, and relaying ATC clearances and advisories"
+      }
+    },
+    {
+      "id": "cd-d-combined",
+      "q": "Clearance Delivery is normally combined at which position?",
+      "c": [
+        "Flight Data",
+        "Ground Control",
+        "Local Control",
+        "Radar Final"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "cd",
+      "e": "FACMAN 5-3-1. This app's Clearance / Flight Data position is that combination.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "5-3-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "Normally this position is combined at the Flight Data position"
+      }
+    },
+    {
+      "id": "cd-d-verbatim",
+      "q": "How do you pass an ATC clearance received from SCT?",
+      "c": [
+        "Relay it to the pilot verbatim, except where the LOA allows otherwise",
+        "Paraphrase it after you read it back to SCT",
+        "Pass only the route and the squawk",
+        "Hold it until Arrival approves the release"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "cd",
+      "e": "Verbatim is the rule. The LOA text itself is not in this app.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "5-3-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "ATC clearances received from SCT shall be relayed to the pilot verbatim"
+      }
+    },
+    {
+      "id": "cd-d-odp",
+      "q": "An IFR departure is issued which of these?",
+      "c": [
+        "An obstacle departure procedure and the initial altitude from the SCT LOA routes in Table 5-8",
+        "The radar vectors Arrival will use inside the GCA box",
+        "Only a VFR-on-top altitude from Table 5-9",
+        "The published missed approach for the duty runway"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "cd",
+      "e": "FACMAN 5-3-1 e points to the SCT LOA routes and Table 5-8.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "5-3-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "Aircraft departing on an IFR flight plan shall be issued an Obstacle Departure Procedures and initial altitude"
+      }
+    },
+    {
+      "id": "cd-d-quntn",
+      "q": "Table 5-8 initial altitude for the QUNTN departure is",
+      "c": [
+        "3000",
+        "4000",
+        "3800",
+        "Maintain as coordinated"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "cd",
+      "e": "4000 is BLDG, MUNN, and the VISTA VFR-on-top altitude. 3800 is the CORRI helicopter VFR-on-top altitude for Runway 21. CORRI's ODP altitude is \"maintain as coordinated.\"",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "5-3-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "QUNTN 3000"
+      }
+    },
+    {
+      "id": "cd-d-vista",
+      "q": "Table 5-9 VFR-on-top altitude with a clearance limit of VISTA is",
+      "c": [
+        "4000",
+        "3000",
+        "3800",
+        "2500"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "cd",
+      "e": "VISTA is 4000. QUNTN VFR-on-top is 3000. CORRI helicopter, Runway 21, is 3800.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "5-3-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "VISTA 4000"
+      }
+    },
+    {
+      "id": "cd-d-box",
+      "q": "An aircraft wants the CORRI ODP and to stay in the GCA box. The clearance limit is",
+      "c": [
+        "KNFG",
+        "CORRI",
+        "VISTA",
+        "NFG TACAN"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "cd",
+      "e": "FACMAN 5-3-2. They expect vectors to Camp Pendleton after CORRI.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "5-3-2",
+        "pa": "GCA BOX REQUESTS",
+        "hl": "shall have a clearance limit of KNFG"
+      }
+    },
+    {
+      "id": "cd-d-remarks",
+      "q": "What goes in the flight-plan remarks for that GCA-box request?",
+      "c": [
+        "Requesting GCA Box",
+        "GCA pattern approved",
+        "Remain in the box",
+        "CORRI then vectors"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "cd",
+      "e": "The remark is there so SoCal does not confuse the request with a normal CORRI departure.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "5-3-2",
+        "pa": "GCA BOX REQUESTS",
+        "hl": "Requesting GCA Box"
+      }
+    },
+    {
+      "id": "cd-d-readback",
+      "q": "JO 7110.65 says Clearance Delivery issues clearances and also",
+      "c": [
+        "Ensures accuracy of the pilot read back",
+        "Ensures runway separation",
+        "Accepts radar handoffs",
+        "Activates the crash phone"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "cd",
+      "e": "Readback accuracy is a Clearance Delivery duty in 2-10-3. Runway separation is the tower position. The crash phone is tower flight data, as directed.",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "2-10-3",
+        "pa": "TOWER TEAM POSITION RESPONSIBILITIES",
+        "hl": "Issue clearances and ensure accuracy of pilot read back"
+      }
+    },
+    {
+      "id": "cd-fd-assist",
+      "q": "Tower flight data assists",
+      "c": [
+        "Both Ground and Local",
+        "Only Clearance Delivery",
+        "Arrival and Final",
+        "The radar supervisor"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "cd",
+      "e": "FACMAN 5-4-1. Clearance Delivery is one of flight data's additional duties when the positions are combined.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "5-4-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "assists both the ground controller and the local controller"
+      }
+    },
+    {
+      "id": "cd-fd-release",
+      "q": "Tower flight data obtains a release for",
+      "c": [
+        "All departing IFR aircraft",
+        "Every VFR pattern departure",
+        "Each GCA box from Final",
+        "SVFR only"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "cd",
+      "e": "The IFR release is additional duty a in FACMAN 5-4-1.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "5-4-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "Obtaining a release for all departing IFR aircraft"
+      }
+    },
+    {
+      "id": "cd-fd-crash",
+      "q": "Tower flight data activates the crash phone",
+      "c": [
+        "As directed by the tower supervisor",
+        "On every IFR release",
+        "When Ground says clear deck",
+        "Whenever visibility is under four miles"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "cd",
+      "e": "Do not launch the crash phone on your own from this paragraph. The supervisor directs it.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "5-4-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "Activating the crash phone as directed by the tower supervisor"
+      }
+    },
+    {
+      "id": "cd-fd-vis",
+      "q": "Tower flight data passes a tower visibility when visibility is",
+      "c": [
+        "Less than four miles",
+        "Less than three miles",
+        "Below the circling minimum",
+        "Less than one mile"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "cd",
+      "e": "FACMAN 5-4-2 d. Four miles is the threshold written there.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "5-4-2",
+        "pa": "WEATHER",
+        "hl": "Pass tower visibility observations whenever the visibility is less than four miles"
+      }
+    },
+    {
+      "id": "cd-fd-wx",
+      "q": "Hourly and special weather go to",
+      "c": [
+        "RATCF and SCT",
+        "Only the tower supervisor",
+        "Ground and Local on ETVS",
+        "Final on the GCA frequency"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "cd",
+      "e": "FACMAN 5-4-2 b. PIREPs go to the weather office and to RATCF.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "5-4-2",
+        "pa": "WEATHER",
+        "hl": "Pass hourly and special weather observations to RATCF and SCT"
+      }
+    }
+  ]
+}

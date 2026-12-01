@@ -1,0 +1,232 @@
+{
+  "id": "duties-gnd",
+  "kind": "quiz",
+  "name": "Duties and responsibilities",
+  "pos": "gnd",
+  "acad": "",
+  "topic": "Duties",
+  "attach": "gnd",
+  "gap": "FACMAN 5-2-1 says Ground's primary duties are listed in NAVAIR 00-80T-114 and JO 7110.65. NAVAIR 00-80T-114 is not in this app, so that primary-duty list is not quizzed. No Ground ACAD id is loaded, so this quizlet stays on the Ground position and is not given a made-up ACAD number.",
+  "questions": [
+    {
+      "id": "gnd-d-area",
+      "q": "Ground Control is responsible for the airport movement area except what?",
+      "c": [
+        "The runway and grass landing areas",
+        "Every taxiway and helo spot",
+        "Only the fuel pits and parking ramps",
+        "The CALA and the north grass"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "gnd",
+      "e": "The runway and the grass landing areas stay outside Ground's movement-area responsibility.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "5-2-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "excluding the runway and grass landing areas"
+      }
+    },
+    {
+      "id": "gnd-d-aflcs",
+      "q": "Which additional duty may Ground Control have?",
+      "c": [
+        "Operating the Airfield Lighting Control System (AFLCS)",
+        "Issuing the takeoff clearance",
+        "Relaying an SCT IFR clearance verbatim",
+        "Accepting a radar handoff from SoCal"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "gnd",
+      "e": "AFLCS is an additional Ground duty in FACMAN. Takeoff clearance and SCT relays are not.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "5-2-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "Operating the Airfield Lighting Control System (AFLCS)"
+      }
+    },
+    {
+      "id": "gnd-d-strips",
+      "q": "Which strips may Ground generate as an additional duty?",
+      "c": [
+        "Shore to Ship, IFR, and SVFR flight strips as necessary",
+        "Only VFR closed-pattern strips",
+        "Radar final strips for the GCA pattern",
+        "A strip for every vehicle on a taxiway"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "gnd",
+      "e": "Strip generation is additional duty b in FACMAN 5-2-1.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "5-2-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "Generating Shore to Ship, IFR and SVFR flight strips as necessary"
+      }
+    },
+    {
+      "id": "gnd-d-words",
+      "q": "Which words authorize an aircraft to taxi?",
+      "c": [
+        "TAXI, HOLD, or PROCEED",
+        "CLEARED TO TAXI or CLEARED FOR TAKEOFF",
+        "TAXI, CONTINUE, or CLEARED",
+        "GO AHEAD, CONTINUE, or TAKEOFF"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "gnd",
+      "e": "Do not use \"cleared\" or \"takeoff\" to authorize taxi. \"Continue\" is not used with a hold-short.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "5-2-2",
+        "pa": "AIRCRAFT MOVEMENT",
+        "hl": "Use the words \"TAXI / HOLD / PROCEED\" as appropriate"
+      }
+    },
+    {
+      "id": "gnd-d-priority",
+      "q": "Who has priority when aircraft and vehicles are both moving?",
+      "c": [
+        "Taxiing aircraft, except vehicles responding to an emergency",
+        "Any vehicle over a taxiing aircraft",
+        "Whichever called Ground first",
+        "Emergency vehicles, then all other vehicles, then aircraft"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "gnd",
+      "e": "Taxiing aircraft outrank vehicles unless the vehicle is responding to an emergency.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "5-2-2",
+        "pa": "AIRCRAFT MOVEMENT",
+        "hl": "Taxiing aircraft have priority over movement of vehicles except those vehicles responding to an emergency"
+      }
+    },
+    {
+      "id": "gnd-d-etvs",
+      "q": "Ground coordinates helo-spot or taxiway departures, runway crossings, north grass, and intersection taxi with whom?",
+      "c": [
+        "Local Control on ETVS",
+        "Arrival Control on the landline",
+        "Flight Data on the crash phone",
+        "SoCal Approach on the departure frequency"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "gnd",
+      "e": "Include aircraft type and location. Abbreviated ETVS calls between Ground and Local are authorized.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "5-2-6",
+        "pa": "COORDINATION AND PHRASEOLOGY WITH LOCAL CONTROL",
+        "hl": "coordinate all helo spot or taxiway departures, runway crossings, north grass operations, and aircraft being taxied to an intersection with local via ETVS"
+      }
+    },
+    {
+      "id": "gnd-d-deck",
+      "q": "Runway use is finished. What does Ground say on ETVS?",
+      "c": [
+        "clear deck",
+        "runway clear",
+        "crossing complete",
+        "deck is yours"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "gnd",
+      "e": "FACMAN 5-2-6: state \"clear deck\" on ETVS when runway use is complete.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "5-2-6",
+        "pa": "COORDINATION AND PHRASEOLOGY WITH LOCAL CONTROL",
+        "hl": "clear deck"
+      }
+    },
+    {
+      "id": "gnd-d-pits",
+      "q": "Where does the tower have no vehicle control?",
+      "c": [
+        "The fuel pits, parking areas, and ramp areas",
+        "The runway and the taxiways",
+        "Helo spots Papa 1 through Papa 4",
+        "The north grass landing area"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "gnd",
+      "e": "Vehicles in the pits, parking, and ramps are outside tower vehicle control.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "5-2-3",
+        "pa": "VEHICLE MOVEMENT",
+        "hl": "The tower has no vehicle control in the fuel pits, parking areas, or ramp areas"
+      }
+    },
+    {
+      "id": "gnd-d-cross",
+      "q": "Before an aircraft or vehicle crosses or uses any part of an active runway, Ground must",
+      "c": [
+        "Get Local approval, including the point or intersection",
+        "Say \"clear deck,\" then cross at the nearest taxiway",
+        "Issue the crossing on tower frequency and tell Flight Data after",
+        "Get Arrival approval and the runway heading"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "gnd",
+      "e": "JO 7110.65 3-1-3: Ground gets Local approval first. The coordination includes where on the runway it will happen.",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "3-1-3",
+        "pa": "USE OF ACTIVE RUNWAYS",
+        "hl": "Ground control must obtain approval from local control before authorizing an aircraft or a vehicle to cross"
+      }
+    },
+    {
+      "id": "gnd-d-done",
+      "q": "The coordinated runway operation is finished. Ground must",
+      "c": [
+        "Advise Local that the operation is complete",
+        "Tell Arrival the runway is released",
+        "Broadcast \"clear deck\" on Guard",
+        "Turn the runway lights off"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "gnd",
+      "e": "JO 7110.65 3-1-3 c. FACMAN's \"clear deck\" is the local way of making that report on ETVS.",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "3-1-3",
+        "pa": "USE OF ACTIVE RUNWAYS",
+        "hl": "The ground controller must advise the local controller when the coordinated runway operation is complete"
+      }
+    },
+    {
+      "id": "gnd-d-tower",
+      "q": "Which is a primary responsibility of the tower position (Local or Ground)?",
+      "c": [
+        "Monitor and operate communications equipment",
+        "Issue clearances and ensure the pilot readback",
+        "Compile statistical data",
+        "Accept nonautomated radar handoffs"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "gnd",
+      "e": "JO 7110.65 2-10-3 tower position (LC or GC). Readback belongs to Clearance Delivery. Statistical data belongs to Flight Data.",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "2-10-3",
+        "pa": "TOWER TEAM POSITION RESPONSIBILITIES",
+        "hl": "Monitor and operate communications equipment"
+      }
+    }
+  ]
+}

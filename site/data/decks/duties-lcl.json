@@ -1,0 +1,232 @@
+{
+  "id": "duties-lcl",
+  "kind": "quiz",
+  "name": "Duties and responsibilities",
+  "pos": "lcl",
+  "acad": "ACAD-0530 / ACAD-0531",
+  "topic": "Duties",
+  "attach": "lcl",
+  "gap": "FACMAN 5-5-1 says the local controller's primary duties are listed in NAVAIR 00-80T-114, which is not in this app. These items are only the local duties FACMAN 5-5 and JO 7110.65 spell out. Linked to NFG ACAD 0530 / 0531 because that is the loaded Local ACAD for vehicle and aircraft separation. Local has no duties-titled ACAD.",
+  "questions": [
+    {
+      "id": "lcl-d-where",
+      "q": "FACMAN says the local controller's primary duties are listed in",
+      "c": [
+        "NAVAIR 00-80T-114",
+        "JO 7110.65 only",
+        "The Camp Pendleton AOM only",
+        "OPNAVINST 3500.39"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "lcl",
+      "e": "That NAVAIR manual is not loaded. Do not treat this quizlet as the full primary-duty list.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "5-5-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "The local controller's primary duties are listed in NAVAIR 00-80T-114"
+      }
+    },
+    {
+      "id": "lcl-d-rwy",
+      "q": "Who has primary responsibility for operations on the active runway?",
+      "c": [
+        "The local controller",
+        "Ground Control",
+        "Flight Data",
+        "Arrival Control"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "lcl",
+      "e": "JO 7110.65 3-1-3. Local also controls use of those runways.",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "3-1-3",
+        "pa": "USE OF ACTIVE RUNWAYS",
+        "hl": "The local controller has primary responsibility for operations conducted on the active runway"
+      }
+    },
+    {
+      "id": "lcl-d-cross",
+      "q": "Local authorizes another controller to cross an active runway. The call must",
+      "c": [
+        "Name the runway and the point or intersection, and start with \"cross\"",
+        "Go out only on the crash phone",
+        "Be the words \"clear deck\" plus the call sign",
+        "Be written on the strip before the aircraft calls"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "lcl",
+      "e": "JO 7110.65 3-1-3 b. Say the runway and the point, preceded by \"cross.\"",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "3-1-3",
+        "pa": "USE OF ACTIVE RUNWAYS",
+        "hl": "verbally specify the runway to be crossed and the point/intersection at the runway where the operation will occur"
+      }
+    },
+    {
+      "id": "lcl-d-spots",
+      "q": "Before Local uses a helo spot or taxiway that normally belongs to Ground, Local",
+      "c": [
+        "Coordinates with Ground on ETVS",
+        "Tells Arrival on the landline",
+        "Has Flight Data call SoCal",
+        "Announces it on Guard"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "lcl",
+      "e": "FACMAN 5-5-3. Abbreviated ETVS between Local and Ground is authorized.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "5-5-3",
+        "pa": "COORDINATION BETWEEN POSITIONS",
+        "hl": "helo spots and taxiways"
+      }
+    },
+    {
+      "id": "lcl-d-fullstop",
+      "q": "Helo-spot use is limited to",
+      "c": [
+        "Departures and approaches to a full stop",
+        "Touch-and-gos and low approaches",
+        "Any pattern operation by any helicopter",
+        "Departures only"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "lcl",
+      "e": "Touch-and-gos and low approaches to the spots are not authorized.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "5-5-3",
+        "pa": "COORDINATION BETWEEN POSITIONS",
+        "hl": "limited to departures and approaches to a full stop"
+      }
+    },
+    {
+      "id": "lcl-d-p3",
+      "q": "All helicopter classifications are authorized on which spot?",
+      "c": [
+        "P-3",
+        "P-1",
+        "P-4",
+        "The north grass"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "lcl",
+      "e": "P-1 and P-4 are the restricted spots, not P-3.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "5-5-3",
+        "pa": "COORDINATION BETWEEN POSITIONS",
+        "hl": "All helo classifications are authorized for use on P-3"
+      }
+    },
+    {
+      "id": "lcl-d-p1",
+      "q": "P-1 and P-4 are restricted to",
+      "c": [
+        "SUCO and UH1Y",
+        "All helicopters",
+        "MV-22 only",
+        "CH-53 only"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "lcl",
+      "e": "The restriction is there to limit FOD and damage to parked aircraft on the ramp.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "5-5-3",
+        "pa": "COORDINATION BETWEEN POSITIONS",
+        "hl": "P-1 and P-4 are restricted to SUCO and UH1Y aircraft"
+      }
+    },
+    {
+      "id": "lcl-d-traffic",
+      "q": "Local provides traffic advisories to",
+      "c": [
+        "Arrival and Final",
+        "Only Ground",
+        "SoCal Approach",
+        "Flight Data for every VFR closed pattern"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "lcl",
+      "e": "When RATCF/GCA has no traffic, the tower does not have to coordinate VFR tower departures, arrivals, and traffic.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "5-5-3",
+        "pa": "COORDINATION BETWEEN POSITIONS",
+        "hl": "providing traffic advisories to the arrival and final controllers"
+      }
+    },
+    {
+      "id": "lcl-d-7600",
+      "q": "A VFR aircraft with lost communications will",
+      "c": [
+        "Remain VFR and squawk 7600",
+        "Squawk 7700 and climb",
+        "Remain VFR and squawk 7600 only after entering IMC",
+        "Switch to 243.0 and hold at OCN"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "lcl",
+      "e": "FACMAN 5-5-2. 7700 is not the lost-comm code in this paragraph.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "5-5-2",
+        "pa": "LOST COMMUNICATIONS",
+        "hl": "remain VFR and squawk 7600"
+      }
+    },
+    {
+      "id": "lcl-d-orbit",
+      "q": "That lost-comm aircraft, per FACMAN citing the AOM, should",
+      "c": [
+        "Enter Class D by the normal course rules and orbit northwest of the airport",
+        "Enter the overhead break at South Initial",
+        "Climb to 3000 direct NFG",
+        "Hold at CUPIS"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "lcl",
+      "e": "Day and night light signals are in the same paragraph. The orbit is northwest, not the overhead.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "5-5-2",
+        "pa": "LOST COMMUNICATIONS",
+        "hl": "enter Class D via normal course rules and orbit northwest of the airport"
+      }
+    },
+    {
+      "id": "lcl-d-sep",
+      "q": "A primary responsibility of the tower position (Local or Ground) is to",
+      "c": [
+        "Ensure separation and initiate control instructions",
+        "Issue the IFR clearance and check the readback",
+        "Compile statistical data and report weather",
+        "Accept nonautomated handoffs and point outs"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "lcl",
+      "e": "JO 7110.65 2-10-3. Clearances are Clearance Delivery. Statistical data and weather are Flight Data. Handoffs are the radar associate.",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "2-10-3",
+        "pa": "TOWER TEAM POSITION RESPONSIBILITIES",
+        "hl": "Ensure separation"
+      }
+    }
+  ]
+}
