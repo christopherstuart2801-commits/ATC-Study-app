@@ -5,14 +5,14 @@
   var GUIDE = {
     id: 'vector-head-guide',
     title: 'ATCFO onboarding',
-    version: '0.8.52',
+    version: '0.8.53',
     lead: 'For a facility training officer. Reading this does not sign you in and does not grant access.',
     sections: [
       {
         id: 'crews',
         title: 'Crews and codes',
         badge: 'NOW',
-        html: '<p>Sign in with a demo admin account. Open Admin. Choose Crew 1 or Crew 2.</p><p>Access codes on that page are demo labels from the bundled roster. They do not sign anyone in and they do not change who can open the app.</p><p>The roster lists the demo names on that crew. It is not a live personnel file.</p>'
+        html: '<p>Sign in with the demo admin account. Open Admin. Choose Crew 1 or Crew 2.</p><p>Each access code names one person. A student code opens all of the LQs so that student can study ahead of the position they are in now. The code does not sign anyone in.</p><p>The roster is the demo names on that crew. It is not a live personnel file.</p>'
       },
       {
         id: 'pubs',

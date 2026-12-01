@@ -145,6 +145,8 @@
 #vatc .pcard.ptile .pn{ font-size:16px; line-height:1.2; padding-right:0; }
 #vatc .pcard.ptile .pcpct{ font-size:12px; }
 #vatc .pcard.ptile .psub{ font-family:var(--fm); font-size:9.5px; letter-spacing:.06em; color:var(--muted); margin-top:4px; }
+#vatc .pcard.ptile .psub.lock{ color:var(--amber); }
+#vatc .tk.lq-lock{ box-shadow:inset 0 0 0 1px rgba(255,178,77,.55); }
 #vatc .pgrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px;} @media(max-width:640px){#vatc .pgrid{grid-template-columns:1fr;}}
 #vatc .pcard{ border:1px solid var(--line); border-radius:10px; padding:10px 12px; background:var(--panel); cursor:default; transition:.15s; position:relative;}
 #vatc .pcard:hover{ border-color:var(--green);} #vatc .pcard.on{ border-color:var(--green); box-shadow:0 0 0 1px var(--green) inset;}
@@ -942,6 +944,16 @@
 #vatc .crw-lead{ font-size:14px; line-height:1.35; margin:0 0 8px; color:var(--text); }
 #vatc .crw-block{ border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin:0 0 10px; background:var(--panel); }
 #vatc .crw-block h3{ font-family:var(--fd); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--amber); margin:0 0 6px; }
+#vatc .code-card{ border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin:0 0 8px; background:#0a1412; }
+#vatc .code-line{ display:flex; justify-content:space-between; gap:10px; align-items:baseline; margin:0 0 4px; font-size:13px; }
+#vatc .code-line span{ font-family:var(--fd); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--amber); }
+#vatc .code-line b{ font-weight:600; text-align:right; }
+#vatc .code-for,#vatc .code-unlock{ font-size:12px; line-height:1.4; color:var(--muted); margin:0 0 8px; }
+#vatc .code-unlock{ margin-bottom:0; }
+@media(max-width:520px){
+  #vatc .rings-card{ flex-wrap:wrap; }
+  #vatc .legend{ flex:1 1 160px; }
+}
 #vatc .crw-soon{ font-size:13px; line-height:1.4; margin:0; }
 #vatc .crw-pubs{ list-style:none; margin:6px 0 0; padding:0; }
 #vatc .crw-pubs li{ display:flex; justify-content:space-between; gap:8px; align-items:baseline; padding:6px 0; border-top:1px solid var(--line); font-size:12px; line-height:1.3; }
@@ -1023,7 +1035,7 @@
 <script>
 (function(){
   const root=document.getElementById('app');
-  const APP_VER='0.8.52'; /* ask-books */
+  const APP_VER='0.8.53'; /* admin roster */
   const I={
     radar:'<svg viewBox="0 0 24 24" fill="none" stroke="#39f0a0" stroke-width="1.6"><path d="M19.07 4.93A10 10 0 1 0 22 12"/><path d="M12 12 19 5"/><circle cx="12" cy="12" r="1.6" fill="#39f0a0"/></svg>',
     home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',
@@ -5493,11 +5505,12 @@ function vectorAnswerHTML(query, hits){
   function tabs(){ const t=(k,ic,l)=>{let tab=activeTabKey(); const on=tab===k; return `<button type="button" role="tab" id="tab-${k}" aria-selected="${on?'true':'false'}" aria-controls="vatc-main" class="tab ${on?'on':''}" data-action="tab" data-t="${k}">${ic} ${l}</button>`;};
     const admin=profileIsAdmin()?t('admin',I.users,'Admin'):'';
     return `<div class="tabs" role="tablist" aria-orientation="horizontal" aria-label="Study">${t('home',I.home,'Home')}${t('ask',I.ask,'Ask')}${t('learn',I.book,'Learn')}${t('cards',I.book,'Flashcards')}${t('reference',I.file,'Reference')}${admin}</div>${tabHint()}`; }
-  const TAB_HINT={ask:'Search every pub and get a cited answer.',learn:'Your LQS ACADs with references and tests.',cards:'Study sets by position and ACAD.',reference:'7110.65, FACMAN, FLIP plates and more.',admin:'Crew 1 and Crew 2, demo access codes, and the demo roster.',crew:'Crew 1 and Crew 2, demo access codes, and the demo roster.'};
+  const TAB_HINT={ask:'Search every pub and get a cited answer.',learn:'Your LQS ACADs with references and tests.',cards:'Study sets by position and ACAD.',reference:'7110.65, FACMAN, FLIP plates and more.',admin:'Each access code, who it is for, and what it unlocks.',crew:'Each access code, who it is for, and what it unlocks.'};
   function tabHint(){ let tab=S.tab==='train'?'learn':S.tab; if(tab==='learn'&&S.learnMode==='cards') tab='cards'; const h=TAB_HINT[tab]; return h?`<div class="tabhint">${h}</div>`:''; }
-  function trackbar(){ let out='<span class="grplbl">TWR</span>'; let g='TOWER';
-    out+=POS.filter(p=>p.g==='TOWER').map(p=>`<span class="tk ${S.pos===p.k?'on':''}" role="button" tabindex="0" data-action="pos" data-p="${p.k}">${p.sn}</span>`).join('');
-    out+='<span class="grplbl">RDR</span>'+POS.filter(p=>p.g==='RADAR').map(p=>`<span class="tk ${S.pos===p.k?'on':''}" role="button" tabindex="0" data-action="pos" data-p="${p.k}">${p.sn}</span>`).join('');
+  function trackbar(){ let out='<span class="grplbl">TWR</span>';
+    const chip=p=>`<span class="tk ${S.pos===p.k?'on':''}${lqUnlocked(p.k)?'':' lq-lock'}" role="button" tabindex="0" data-action="pos" data-p="${p.k}">${p.sn}</span>`;
+    out+=POS.filter(p=>p.g==='TOWER').map(chip).join('');
+    out+='<span class="grplbl">RDR</span>'+POS.filter(p=>p.g==='RADAR').map(chip).join('');
     return `<div class="trackbar">${out}</div>`; }
   
   /* v0.8.18: VIDS/METAR strip removed — aviationweather.gov blocks browser (CORS) fetches, so it only ever showed a sample METAR. */
@@ -6803,11 +6816,41 @@ function vectorAnswerHTML(query, hits){
     const over=(profileOverAll()[base.username])||{};
     return {
       username:base.username, name:base.name, facility:base.facility, crew:base.crew, role:base.role,
+      accessCode:base.accessCode||'',
       positions:base.positions||[],
       lessonsDone:Array.isArray(over.lessonsDone)?over.lessonsDone.slice():(base.lessonsDone||[]).slice(),
       testsPassed:Array.isArray(over.testsPassed)?over.testsPassed.slice():(base.testsPassed||[]).slice(),
       hoursLog:Array.isArray(over.hoursLog)?over.hoursLog.map(h=>Object.assign({},h)):(base.hoursLog||[]).slice()
     };
+  }
+  const TRAIN_ORDER=['cd','gnd','lcl','rfd','fin','arr'];
+  function profileCurrentPos(u){
+    const by={};
+    ((u&&u.positions)||[]).forEach(p=>{ if(p&&p.code) by[p.code]=p.status||'not started'; });
+    let lastTrain=-1, lastQual=-1;
+    TRAIN_ORDER.forEach((k,i)=>{
+      if(by[k]==='in training') lastTrain=i;
+      if(by[k]==='qualified') lastQual=i;
+    });
+    if(lastTrain>=0) return TRAIN_ORDER[lastTrain];
+    if(lastQual>=0 && lastQual<TRAIN_ORDER.length-1) return TRAIN_ORDER[lastQual+1];
+    if(lastQual>=0) return TRAIN_ORDER[lastQual];
+    return TRAIN_ORDER[0];
+  }
+  function lqUnlocked(pos){
+    const u=profileUser();
+    if(!u||u.role!=='student') return true;
+    if(String(u.accessCode||'').trim()) return true;
+    const ci=TRAIN_ORDER.indexOf(profileCurrentPos(u));
+    const pi=TRAIN_ORDER.indexOf(pos);
+    if(ci<0||pi<0) return true;
+    return pi<=ci;
+  }
+  function lqLockedHTML(){
+    const u=profileUser();
+    const cur=PN[profileCurrentPos(u)]||'the current position';
+    const name=PN[S.pos]||S.pos;
+    return `<div class="qmeta"><span class="pill warn">LQs locked</span></div><h2 class="sec">${escTxt(name)}</h2><p class="log-lead">These LQs are ahead of ${escTxt(cur)}, the position on the record now. An access code opens every position so this student can study ahead.</p>`;
   }
   function profileWrite(part, list){
     const base=profileBase();
@@ -6970,18 +7013,31 @@ function vectorAnswerHTML(query, hits){
       <p class="log-lead">${profileOn()?escTxt(profileUser().name)+' · saved on this device. Not an official form.':'On this device. Not an official form. A workbook file can move these rows to a spreadsheet and back. That is not a live cloud sync.'}</p>
       ${S.logMsg?`<p class="log-lead">${escTxt(S.logMsg)}</p>`:''}
       ${logPreviewHTML()}
-      <form class="log-form" data-log="entry" onsubmit="return false">
-        <p id="log-err" class="log-err" role="alert"></p>
-        <label>Date<input id="log-date" type="date" value="${escTxt(today)}"></label>
-        <label>Position<select id="log-pos">${LOG_POS.map(p=>`<option value="${p[0]}"${picked===p[0]?' selected':''}>${escTxt(p[1])}</option>`).join('')}</select></label>
-        <label class="log-hours">Hours<input id="log-hours" inputmode="decimal" placeholder="0.00"></label>
-        <label>Note<input id="log-note" maxlength="500" autocomplete="off"></label>
-        <button type="button" class="btn" data-action="logsave">Add</button>
-      </form>
+      ${logFormHTML(today, picked)}
       <div class="log-tot"><b>${escTxt(String(tot.all.hours))} h</b></div>
       ${by}
       ${list}
-      <div class="log-tools"><button type="button" class="btn sec" data-action="logcsv">Export CSV</button><button type="button" class="btn sec" data-action="logxlsxout">Export workbook</button><label class="btn sec">Import workbook<input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" data-action="logxlsxin" hidden></label><button type="button" class="btn sec" data-action="logprint">Printable view</button><button type="button" class="btn sec" data-action="logback">Back</button></div>`;
+      ${logToolsHTML()}`;
+  }
+  function logFormHTML(today, picked){
+    const day=today||'';
+    const pos=picked||(LOG_POS.some(p=>p[0]===S.pos)?S.pos:'fin');
+    return `<form class="log-form" data-log="entry" onsubmit="return false">
+        <p id="log-err" class="log-err" role="alert"></p>
+        <label>Date<input id="log-date" type="date" value="${escTxt(day)}"></label>
+        <label>Position<select id="log-pos">${LOG_POS.map(p=>`<option value="${p[0]}"${pos===p[0]?' selected':''}>${escTxt(p[1])}</option>`).join('')}</select></label>
+        <label class="log-hours">Hours<input id="log-hours" inputmode="decimal" placeholder="0.00"></label>
+        <label>Note<input id="log-note" maxlength="500" autocomplete="off"></label>
+        <button type="button" class="btn" data-action="logsave">Add</button>
+      </form>`;
+  }
+  function logToolsHTML(){
+    return `<div class="log-tools"><button type="button" class="btn sec" data-action="logcsv">Export CSV</button><button type="button" class="btn sec" data-action="logxlsxout">Export workbook</button><label class="btn sec">Import workbook<input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" data-action="logxlsxin" hidden></label><button type="button" class="btn sec" data-action="logprint">Printable view</button><button type="button" class="btn sec" data-action="logback">Back</button></div>`;
+  }
+  function logScreen(){
+    const who=profileUser();
+    const body=who?logDeepHTML(who):(`<p class="log-lead">Sign in to see positions, lessons, ACADs, LQ progress, and the hours log for one person.</p><div class="log-tools"><button type="button" class="btn" data-action="profile">Sign in</button></div>`+logBody());
+    return `<div class="stickhead">${topbar()}${who?tabs():''}</div><div class="scrollmain" id="vatc-main" tabindex="-1"><div class="body">${body}</div>${statusbar()}</div>`;
   }
   function logReadForm(){
     return {
@@ -7017,6 +7073,98 @@ function vectorAnswerHTML(query, hits){
     const gap=Math.max(0,c-f*c).toFixed(2);
     return `<circle cx="74" cy="74" r="${r}" fill="none" stroke="${color}" stroke-width="9" stroke-opacity=".22"/><circle cx="74" cy="74" r="${r}" fill="none" stroke="${color}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${dash} ${gap}" transform="rotate(-90 74 74)"/>`;
   }
+  function profileStats(who){
+    const tests=(facilityOf(who.facility)||{}).tests||[];
+    const acadIds=[];
+    tests.forEach(t=>{(t.covers||[]).forEach(id=>{ if(acadIds.indexOf(id)<0) acadIds.push(id); });});
+    const complete=derivedComplete(who);
+    const passed=tests.filter(t=>who.testsPassed.indexOf(t.id)>=0).length;
+    const quals=(who.positions||[]).filter(p=>p.status==='qualified');
+    const qualNames=quals.map(p=>{ const named=((facilityOf(who.facility)||{}).positions||[]).find(x=>x.code===p.code); return named&&named.name||logPosName(p.code); });
+    const hours=(who.hoursLog||[]).reduce((n,h)=>n+(Number(h.hours)||0),0);
+    return {tests, acadIds, complete, passed, quals, qualNames, hours};
+  }
+  function profileCardHTML(who){
+    const s=profileStats(who);
+    const leg=(color,k,v,sub)=>`<div class="leg"><div class="sw" style="background:${color}"></div><div class="k" style="color:${color}">${k}</div><div class="v" style="color:${color}">${v}</div><div class="s">${escTxt(sub)}</div></div>`;
+    const admin=who.role==='training_chief'||who.role==='atcfo'||who.role==='admin';
+    return `<div class="idrow"><div class="avatar">${escTxt(profileInitials(who.name))}</div><div><h3>${escTxt(who.name)}</h3><div class="idmeta"><b>${escTxt(who.facility)}</b> · ${escTxt(who.crew)} · ${escTxt(PROF_ROLE[who.role]||who.role)}</div><div style="margin-top:6px"><span class="pill warn">DEMO DATA</span>${admin?' <span class="pill ok">Admin</span>':''}</div></div></div>
+      <div class="rings-card"><div class="rings"><svg viewBox="0 0 148 148">${ringArc(62,'#39f0a0',s.acadIds.length?s.complete.length/s.acadIds.length:0)}${ringArc(49,'#ffb24d',(who.positions||[]).length?s.quals.length/(who.positions||[]).length:0)}${ringArc(36,'#5fd0ff',s.tests.length?s.passed/s.tests.length:0)}</svg><div class="rings-center"><b>${escTxt(profileHrs(s.hours))}</b><span>Hours</span></div></div>
+      <div class="legend">${leg('#39f0a0','Acads',s.complete.length+'/'+s.acadIds.length,'Complete')}${leg('#ffb24d','Quals',s.quals.length+'/'+(who.positions||[]).length,s.qualNames.join(', ')||'None')}${leg('#5fd0ff','Tests',s.passed+'/'+s.tests.length,'Passed')}</div></div>`;
+  }
+  function profilePositionsHTML(who){
+    const posOrder={cd:0,gnd:1,lcl:2,rfd:3,fin:4,arr:5,oth:6};
+    const rank={qualified:0,'in training':1,'not started':2};
+    const positions=(who.positions||[]).slice().sort((a,b)=>((rank[a.status]??9)-(rank[b.status]??9))||((posOrder[a.code]??9)-(posOrder[b.code]??9)));
+    const posRows=positions.map(p=>{
+      const code=( {cd:'CD',gnd:'GND',lcl:'LCL',rfd:'RFD',fin:'FIN',arr:'ARR',oth:'OTH'} )[p.code]||String(p.code||'').toUpperCase();
+      const name=((facilityOf(who.facility)||{}).positions||[]).find(x=>x.code===p.code);
+      const label=name&&name.name||logPosName(p.code);
+      let pill='<span class="pill dim">Not started</span>';
+      let when='';
+      let tone=' style="color:#4d635a"';
+      if(p.status==='qualified'){ pill='<span class="pill ok">Qualified</span>'; when=profileDay(p.qualifiedDate,true); tone=' style="color:var(--green)"'; }
+      else if(p.status==='in training'){ pill='<span class="pill train">In training</span>'; when=p.trainingStartDate?'since '+profileDay(p.trainingStartDate,false):''; tone=' style="color:var(--amber)"'; }
+      return `<div class="pos-row"><div class="code"${tone}>${escTxt(code)}</div><div class="name">${escTxt(label)}</div>${pill}${when?`<div class="when">${escTxt(when)}</div>`:''}</div>`;
+    }).join('')||'<p class="log-lead">No positions on this record.</p>';
+    return `<h2 class="sec">Positions</h2><div class="pos-list">${posRows}</div>`;
+  }
+  function profileHoursRows(who){
+    return (who.hoursLog||[]).map(h=>`<div class="hours-row"><div class="left"><b>${escTxt(profileDay(h.date,false))} · ${escTxt(logPosName(h.position))}</b>${h.note?`<span>${escTxt(h.note)}</span>`:''}</div><div class="hrs">${escTxt(profileHrs(h.hours))}</div></div>`).join('')||'<p class="log-lead">No hours yet.</p>';
+  }
+  function profileLessonsHTML(who){
+    const done=who.lessonsDone||[];
+    const tests=who.testsPassed||[];
+    const lessonRows=done.length?done.map(id=>`<div class="pos-row"><div class="name">${escTxt(id)}</div><span class="pill ok">Done</span></div>`).join(''):'<p class="log-lead">No lessons or ACADs recorded yet.</p>';
+    const testRows=tests.length?tests.map(id=>`<div class="pos-row"><div class="name">${escTxt(id)}</div><span class="pill ok">Passed</span></div>`).join(''):'<p class="log-lead">No tests recorded yet.</p>';
+    return `<h2 class="sec">Lessons and ACADs</h2><div class="pos-list">${lessonRows}</div><h2 class="sec">Tests</h2><div class="pos-list">${testRows}</div>`;
+  }
+  function lqSheetNote(T){
+    if(!T||!T.localLq) return '';
+    const sh=lqOf(T.n).sh||{};
+    if(T.sim) return 'Sheet '+lqPercentFromStore(T);
+    if(T.checks&&T.checks.length){
+      const bag=sh.checks||{};
+      let n=0;
+      T.checks.forEach((_,i)=>{ const row=bag[i]||bag[String(i)]||{}; if(String(row.ojti||'').trim()||String(row.date||'').trim()) n++; });
+      return 'Checks '+n+'/'+T.checks.length;
+    }
+    return '';
+  }
+  function profileLqHTML(who){
+    const blocks=POS.map(p=>{
+      const list=(syllabusFor(p.k).list)||[];
+      if(!lqUnlocked(p.k)) return `<div class="crw-block"><h3>${escTxt(p.n)}</h3><p class="log-lead">Locked. This position is ahead of the one on the record. An access code opens it.</p></div>`;
+      if(!list.length) return `<div class="crw-block"><h3>${escTxt(p.n)}</h3><p class="log-lead">No LQs loaded for this position yet.</p></div>`;
+      const rows=list.map(t=>{
+        const ids=lessonIds(t, who.facility);
+        const done=!!ids.length && ids.every(id=>(who.lessonsDone||[]).indexOf(id)>=0);
+        const test=testForTopic(t, who.facility);
+        const passed=!!(test && (who.testsPassed||[]).indexOf(test.id)>=0);
+        const sheet=lqSheetNote(t);
+        return `<div class="pos-row"><div class="name"><b>${escTxt(t.id)}</b> ${escTxt(t.t)}</div>${done?'<span class="pill ok">Done</span>':'<span class="pill dim">Open</span>'}${passed?'<span class="pill ok">Test passed</span>':''}${sheet?`<div class="when">${escTxt(sheet)}</div>`:''}</div>`;
+      }).join('');
+      return `<div class="crw-block"><h3>${escTxt(p.n)}</h3>${rows}</div>`;
+    }).join('');
+    return `<h2 class="sec">LQ progress</h2>${blocks}`;
+  }
+  function logDeepHTML(who){
+    const hours=(who.hoursLog||[]).reduce((n,h)=>n+(Number(h.hours)||0),0);
+    const api=globalThis.VATC_LOG;
+    const today=api?api.localToday():'';
+    return `<h2 class="sec">Position log</h2>
+      <p class="log-lead">${escTxt(who.name)} · positions, lessons, ACADs, LQ progress, and hours on this device.</p>
+      ${S.logMsg?`<p class="log-lead">${escTxt(S.logMsg)}</p>`:''}
+      ${logPreviewHTML()}
+      ${profileCardHTML(who)}
+      ${profilePositionsHTML(who)}
+      ${profileLessonsHTML(who)}
+      ${profileLqHTML(who)}
+      <h2 class="sec">Hours log <span class="grn" style="letter-spacing:.08em">${escTxt(profileHrs(hours))} h</span></h2>
+      ${profileHoursRows(who)}
+      ${logFormHTML(today)}
+      ${logToolsHTML()}`;
+  }
   function profileScreen(){
     const who=profileUser();
     let body;
@@ -7030,39 +7178,13 @@ function vectorAnswerHTML(query, hits){
           <button type="button" class="btn" data-action="proflogin">Log in</button>
         </form>
         <p class="log-lead">Username: your operating initials. Password: last 4 of EDIPI.</p>
-        <p class="log-lead">Demo login: demo.jblake / demo123</p>`;
+        <p class="log-lead">Admin demo username: demo.harris. Student demo username: cs.</p>`;
     } else {
-      const tests=(facilityOf(who.facility)||{}).tests||[];
-      const acadIds=[];
-      tests.forEach(t=>{(t.covers||[]).forEach(id=>{ if(acadIds.indexOf(id)<0) acadIds.push(id); });});
-      const complete=derivedComplete(who);
-      const passed=tests.filter(t=>who.testsPassed.indexOf(t.id)>=0).length;
-      const quals=(who.positions||[]).filter(p=>p.status==='qualified');
-      const qualNames=quals.map(p=>{ const named=((facilityOf(who.facility)||{}).positions||[]).find(x=>x.code===p.code); return named&&named.name||logPosName(p.code); });
-      const hours=(who.hoursLog||[]).reduce((n,h)=>n+(Number(h.hours)||0),0);
-      const posOrder={cd:0,gnd:1,lcl:2,rfd:3,fin:4,arr:5,oth:6};
-      const rank={qualified:0,'in training':1,'not started':2};
-      const positions=(who.positions||[]).slice().sort((a,b)=>((rank[a.status]??9)-(rank[b.status]??9))||((posOrder[a.code]??9)-(posOrder[b.code]??9)));
-      const posRows=positions.map(p=>{
-        const code=( {cd:'CD',gnd:'GND',lcl:'LCL',rfd:'RFD',fin:'FIN',arr:'ARR',oth:'OTH'} )[p.code]||String(p.code||'').toUpperCase();
-        const name=(facilityOf(who.facility)||{positions:[]}).positions.find(x=>x.code===p.code);
-        const label=name&&name.name||logPosName(p.code);
-        let pill='<span class="pill dim">Not started</span>';
-        let when='';
-        let tone=' style="color:#4d635a"';
-        if(p.status==='qualified'){ pill='<span class="pill ok">Qualified</span>'; when=profileDay(p.qualifiedDate,true); tone=' style="color:var(--green)"'; }
-        else if(p.status==='in training'){ pill='<span class="pill train">In training</span>'; when=p.trainingStartDate?'since '+profileDay(p.trainingStartDate,false):''; tone=' style="color:var(--amber)"'; }
-        return `<div class="pos-row"><div class="code"${tone}>${escTxt(code)}</div><div class="name">${escTxt(label)}</div>${pill}${when?`<div class="when">${escTxt(when)}</div>`:''}</div>`;
-      }).join('');
-      const hourRows=(who.hoursLog||[]).map(h=>`<div class="hours-row"><div class="left"><b>${escTxt(profileDay(h.date,false))} · ${escTxt(logPosName(h.position))}</b>${h.note?`<span>${escTxt(h.note)}</span>`:''}</div><div class="hrs">${escTxt(profileHrs(h.hours))}</div></div>`).join('')||'<p class="log-lead">No hours yet.</p>';
-      const leg=(color,k,v,s)=>`<div class="leg"><div class="sw" style="background:${color}"></div><div class="k" style="color:${color}">${k}</div><div class="v" style="color:${color}">${v}</div><div class="s">${escTxt(s)}</div></div>`;
-      const admin=who.role==='training_chief'||who.role==='atcfo'||who.role==='admin';
-      body=`<div class="idrow"><div class="avatar">${escTxt(profileInitials(who.name))}</div><div><h3>${escTxt(who.name)}</h3><div class="idmeta"><b>${escTxt(who.facility)}</b> · ${escTxt(who.crew)} · ${escTxt(PROF_ROLE[who.role]||who.role)}</div><div style="margin-top:6px"><span class="pill warn">DEMO DATA</span>${admin?' <span class="pill ok">Admin</span>':''}</div></div></div>
-        <div class="rings-card"><div class="rings"><svg viewBox="0 0 148 148">${ringArc(62,'#39f0a0',acadIds.length?complete.length/acadIds.length:0)}${ringArc(49,'#ffb24d',(who.positions||[]).length?quals.length/(who.positions||[]).length:0)}${ringArc(36,'#5fd0ff',tests.length?passed/tests.length:0)}</svg><div class="rings-center"><b>${escTxt(profileHrs(hours))}</b><span>Hours</span></div></div>
-        <div class="legend">${leg('#39f0a0','Acads',complete.length+'/'+acadIds.length,'Complete')}${leg('#ffb24d','Quals',quals.length+'/'+(who.positions||[]).length,qualNames.join(', ')||'None')}${leg('#5fd0ff','Tests',passed+'/'+tests.length,'Passed')}</div></div>
-        <h2 class="sec">Positions</h2><div class="pos-list">${posRows}</div>
-        <h2 class="sec">Hours log <span class="grn" style="letter-spacing:.08em">${escTxt(profileHrs(hours))} h</span></h2>${hourRows}
-        <div class="log-tools"><button type="button" class="btn sec" data-action="openlog">Add hours</button><button type="button" class="btn sec" data-action="proflogout">Log out</button></div>
+      const hours=profileStats(who).hours;
+      body=`${profileCardHTML(who)}
+        ${profilePositionsHTML(who)}
+        <h2 class="sec">Hours log <span class="grn" style="letter-spacing:.08em">${escTxt(profileHrs(hours))} h</span></h2>${profileHoursRows(who)}
+        <div class="log-tools"><button type="button" class="btn sec" data-action="openlog">Position log</button><button type="button" class="btn sec" data-action="proflogout">Log out</button></div>
         <p class="log-lead">Saved on this device until you log out. A server comes later.</p>`;
     }
     return `<div class="stickhead">${topbar()}${who?tabs():''}</div><div class="scrollmain" id="vatc-main" tabindex="-1"><div class="body">${body}</div>${statusbar()}</div>`;
@@ -7073,8 +7195,10 @@ function vectorAnswerHTML(query, hits){
     const tile=p=>{
       const P=posProgress(p.k);
       const pending=!syllabusFor(p.k).list.length;
+      const locked=!lqUnlocked(p.k);
+      const sub=locked?'<div class="psub lock">LQs locked</div>':(pending?'<div class="psub">ACAD pending</div>':'');
       return `<div class="home-row" data-station="${escTxt(S.station)}" data-pos="${escTxt(p.k)}"><div class="pcard ptile ${S.pos===p.k?'on':''}" data-action="poslearn" data-p="${p.k}" tabindex="0" role="button">
-        <span class="pcpct">${P.pct}%</span><div class="pn">${p.n}</div>${pending?'<div class="psub">ACAD pending</div>':''}</div>${posRecHTML(p)}</div>`;
+        <span class="pcpct">${P.pct}%</span><div class="pn">${p.n}</div>${sub}</div>${posRecHTML(p)}</div>`;
     };
     const first6=POS.slice(0,6), rest=POS.slice(6);
     const quiz=`<div class="grp">KNFG Quizlets</div>
@@ -7185,6 +7309,7 @@ function vectorAnswerHTML(query, hits){
   function learnView(){
     // ACAD cite open: PDF only — no FIND / pub shelf / text overview (those stay on Reference)
     if(S.pub && S.learnReturn) return pdfPaneHTML();
+    if((S.learnMode||'acad')!=='cards' && !lqUnlocked(S.pos)) return lqLockedHTML();
     const hasAcad=!!syllabusFor(S.pos).list.length;
     let mode=S.learnMode||'acad';
     if(mode!=='acad' && mode!=='cards' && mode!=='test') mode='acad';
@@ -7756,14 +7881,12 @@ function vectorAnswerHTML(query, hits){
   const CREW_DB='vatcCrewLocal';
   const CREW_AID='Training aid only. Verify against the official current NOTAM source. Not a live status and not an operational notice.';
   /* Fictional demo roster only. Not taken from a personnel file and not stored. */
-  const CREW_DEMO_ROSTER=[
-    {id:'demo-01', label:'Demo Controller 01', crew:'1', status:'Demo', date:'2099-01-06', outcome:'Dummy outcome — sample reviewed', fictional:true},
-    {id:'demo-02', label:'Demo Controller 02', crew:'2', status:'Demo', date:'2099-01-07', outcome:'Dummy outcome — sample not started', fictional:true}
-  ];
+  const CREW_DEMO_ROSTER=[];
   function crewCanon(v){ const s=String(v==null?'':v).trim().toUpperCase(); if(s==='1'||s==='A') return '1'; if(s==='2'||s==='B') return '2'; return ''; }
   function crewDemoHTML(which){
     const id=crewCanon(which);
     const rows=id?CREW_DEMO_ROSTER.filter(r=>r.crew===id):CREW_DEMO_ROSTER;
+    if(!rows.length) return '';
     const body=rows.map(r=>`<div class="crw-demo-row"><b>${escTxt(r.label)}</b><span>Crew ${r.crew} · ${escTxt(r.status)} · ${escTxt(r.date)}</span><span>${escTxt(r.outcome)}</span></div>`).join('');
     return `<details class="crw-demo"><summary>Demo roster</summary><p>Fictional labels for this screen and for tests. Not assignments, not scores, and not saved as personnel records.</p>${body}</details>`;
   }
@@ -8163,17 +8286,28 @@ function vectorAnswerHTML(query, hits){
     const u=profileUser();
     return !!(u && (u.role==='training_chief'||u.role==='atcfo'||u.role==='admin'));
   }
+  function accessUnlockText(u){
+    const code=String(u.accessCode||'').trim();
+    if(u.role==='student') return code?'All of the LQs for every position. This student can study ahead of the position they are in now.':'Only the position this student is in now. Later positions stay locked.';
+    return code?'The Admin page. This role can already open the LQs for every position.':'The Admin page for this account.';
+  }
+  function accessCodeCard(u){
+    const code=String(u.accessCode||'').trim();
+    const role=PROF_ROLE[u.role]||u.role||'';
+    const meta=[role, u.crew||'', u.facility||''].filter(Boolean).join(' · ');
+    return `<article class="code-card"><p class="code-line"><span>Code</span><b>${escTxt(code||'None')}</b></p><p class="code-line"><span>For</span><b>${escTxt(u.name||'Unnamed')}</b></p><p class="code-for">${escTxt(meta)}</p><p class="code-line"><span>Unlocks</span></p><p class="code-unlock">${escTxt(accessUnlockText(u))}</p></article>`;
+  }
   function adminCrewHTML(){
     const id=crewCanon(S.crewId)||'1';
     const users=((MOCK_USERS&&MOCK_USERS.user)||[]).filter(u=>u.facility==='NFG' && u.crew==='Crew '+id);
-    const codes=users.length?users.map(u=>`<p class="log-posline"><b>${escTxt(u.name)}</b><span>${escTxt(u.accessCode||'No code')}</span></p>`).join(''):'<p class="log-lead">No demo codes for this crew.</p>';
-    const roster=users.length?users.map(u=>`<p class="log-posline"><b>${escTxt(u.name)}</b><span>${escTxt(PROF_ROLE[u.role]||u.role)}</span></p>`).join(''):'<p class="log-lead">No one on this crew in the demo roster.</p>';
+    const cards=users.length?users.map(accessCodeCard).join(''):`<p class="log-lead">No one is on Crew ${id} in this demo.</p>`;
+    const roster=users.length?users.map(u=>`<p class="log-posline"><b>${escTxt(u.name)}</b><span>${escTxt(PROF_ROLE[u.role]||u.role)}</span></p>`).join(''):'';
     return `<div class="crw" data-crw="board"><h2 class="sec">Admin</h2>
       <p><span class="pill warn">DEMO DATA</span></p>
-      <p class="log-lead">Crew 1 and Crew 2 for this station. These codes are demo labels. They do not sign anyone in.</p>
+      <p class="log-lead">Each code is for one person. A student code opens all of the LQs so they can study ahead. A code does not sign anyone in.</p>
       <div class="crw-seg"><button type="button" class="${id==='1'?'on':''}" data-action="crwcrew" data-c="1">Crew 1</button><button type="button" class="${id==='2'?'on':''}" data-action="crwcrew" data-c="2">Crew 2</button></div>
-      <section class="crw-block"><h3>Access codes</h3>${codes}</section>
-      <section class="crw-block"><h3>Roster</h3>${roster}</section>
+      <section class="crw-block"><h3>Access codes</h3>${cards}</section>
+      ${roster?`<section class="crw-block"><h3>Roster</h3>${roster}</section>`:''}
     </div>`;
   }
   function crewBoardHTML(){
@@ -9886,7 +10020,7 @@ function pdfPaneHTML(){
   }, true);
   fetch('data/mock-users.json',{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('roster'); return r.json(); }).then(function(j){
     MOCK_USERS=j;
-    if(profileSession()||S.screen==='profile') render();
+    if(profileSession()||S.screen==='profile'||S.screen==='log') render();
   }).catch(function(){
     MOCK_ERR='The demo roster did not load.';
     if(S.screen==='profile') render();

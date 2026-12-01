@@ -9,7 +9,7 @@ const html = fs.readFileSync(path.join(root, 'site/index.html'), 'utf8');
 assert.equal(html, fs.readFileSync(path.join(root, 'index.html'), 'utf8'), 'root/site mirror');
 assert(html.includes('TOWER_PAPER:BEGIN — v0.8.36'), 'tower packet signature kept');
 assert(html.includes('NO CONTROLLED DATA LOADED'));
-assert(html.includes("const APP_VER='0.8.52'"));
+assert(html.includes("const APP_VER='0.8.53'"));
 assert(html.includes("learn:'Your LQS ACADs with references and tests.'"));
 assert(html.includes("cards:'Study sets by position and ACAD.'"));
 assert(html.includes("reference:'7110.65, FACMAN, FLIP plates and more.'"));
@@ -158,26 +158,17 @@ check('backup import cannot grant authority or a role', () => {
   assert.equal(built.rec, null);
 });
 
-check('demo roster is a small fictional fixture', () => {
+check('generic crew demo people are gone', () => {
   const rows = C.demoRoster;
-  assert.equal(rows.length, 2);
-  assert.equal(rows[0].label, 'Demo Controller 01');
-  assert.equal(rows[0].crew, '1');
-  assert.equal(rows[0].date, '2099-01-06');
-  assert.equal(rows[0].outcome, 'Dummy outcome — sample reviewed');
-  assert.equal(rows[0].fictional, true);
-  assert.equal(rows[1].label, 'Demo Controller 02');
-  assert.equal(rows[1].crew, '2');
-  assert.equal(rows[1].fictional, true);
-  const blob = JSON.stringify(rows) + C.demoHTML('all') + C.demoHTML('1');
-  assert.match(blob, /Fictional labels/);
-  assert.match(C.demoHTML('1'), /Demo Controller 01/);
-  assert.doesNotMatch(C.demoHTML('1'), /Demo Controller 02/);
+  assert.equal(rows.length, 0);
+  assert.equal(C.demoHTML('all'), '');
+  assert.equal(C.demoHTML('1'), '');
+  assert.equal(C.demoHTML('2'), '');
+  assert.doesNotMatch(block, /Demo Controller 0/);
   assert.equal(C.canon('A'), '1');
   assert.equal(C.canon('b'), '2');
   assert.equal(C.sanitize({ id: 'c-leg', crew: 'A', reviewedText: 'typed by hand', ocrText: 'DIFFERENT OCR', ocrStatus: 'pending', reviewAck: true }).reviewedText, 'typed by hand');
   assert.equal(C.sanitize({ id: 'c-leg', crew: 'B', reviewedText: 'typed by hand', ocrStatus: 'pending' }).crew, '2');
-  assert.doesNotMatch(blob, /@|\(\d{3}\)|\bPFT\b|\bCFT\b|medical|phone|rank|email/i);
   assert.doesNotMatch(block, /CREW_DEMO_ROSTER[\s\S]{0,800}(@|\(\d{3}\)|medical)/i);
 });
 
