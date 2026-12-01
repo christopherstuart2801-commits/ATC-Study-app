@@ -1,0 +1,172 @@
+{
+  "id": "duties-fin",
+  "kind": "quiz",
+  "name": "Duties and responsibilities",
+  "pos": "fin",
+  "acad": "ACAD-0533",
+  "topic": "Duties",
+  "attach": "fin",
+  "gap": "FACMAN 6-2-1 says additional final-controller duties are outlined in NAVAIR 00-80T-114, which is not in this app. Linked to NFG ACAD 0533 (Radar Final Control).",
+  "questions": [
+    {
+      "id": "fin-d-land",
+      "q": "The final controller obtains the landing clearance from whom, and then does what?",
+      "c": [
+        "From the tower, and relays it to the pilot on final",
+        "From Arrival, and relays it to the tower",
+        "From the pilot, and relays it to Ground",
+        "From radar flight data, and posts it"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "fin",
+      "e": "FACMAN 6-2-1 a. You get it from the tower and you say it to the pilot.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "6-2-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "Obtaining landing clearance from the tower and relaying to the pilot on final approach"
+      }
+    },
+    {
+      "id": "fin-d-verbatim",
+      "q": "Traffic, clearances, restrictions, and other instructions from the tower or the Radar Supervisor are",
+      "c": [
+        "Relayed verbatim",
+        "Paraphrased into shorter GCA calls",
+        "Passed only if the pilot asks",
+        "Coordinated with SoCal before they are issued"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "fin",
+      "e": "FACMAN 6-2-1 b. Do not clean up the wording.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "6-2-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "from the tower or Radar Supervisor verbatim"
+      }
+    },
+    {
+      "id": "fin-d-clr",
+      "q": "An aircraft is on final to a towered airport. You obtain and issue",
+      "c": [
+        "A clearance to land, touch-and-go, or low approach, and the surface wind",
+        "Only the runway in use",
+        "The missed approach and no clearance",
+        "A VFR-on-top altitude"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "fin",
+      "e": "JO 7110.65 5-10-13 a. The wind goes with the clearance.",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-10-13",
+        "pa": "TOWER CLEARANCE",
+        "hl": "obtain a clearance to land, touch-and-go, or make low approach. Issue the clearance and the surface wind"
+      }
+    },
+    {
+      "id": "fin-d-noclr",
+      "q": "The tower clearance is not obtained, or it is canceled. You",
+      "c": [
+        "Tell the aircraft and issue alternative instructions",
+        "Continue and clear the aircraft to land",
+        "Send the aircraft to Ground",
+        "Hold the clearance until decision height"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "fin",
+      "e": "JO 7110.65 5-10-13 b. Do not invent a landing clearance.",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-10-13",
+        "pa": "TOWER CLEARANCE",
+        "hl": "If the clearance is not obtained or is canceled, inform the aircraft and issue alternative instructions"
+      }
+    },
+    {
+      "id": "fin-d-phrase",
+      "q": "The phraseology for a canceled or missing tower clearance begins",
+      "c": [
+        "TOWER CLEARANCE CANCELED/NOT RECEIVED",
+        "EXECUTE MISSED APPROACH, RADAR CONTACT LOST",
+        "NO GLIDEPATH INFORMATION AVAILABLE",
+        "CLEARED TO LAND"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "fin",
+      "e": "Then give the alternative instructions. The other phrases are for a different problem.",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-10-13",
+        "pa": "TOWER CLEARANCE",
+        "hl": "TOWER CLEARANCE CANCELED/NOT RECEIVED"
+      }
+    },
+    {
+      "id": "fin-d-dogleg",
+      "q": "The aircraft is on the dogleg. The final controller tells Arrival",
+      "c": [
+        "Call sign, position, RADAR CONTACT",
+        "YOUR CONTROL",
+        "BUTTON number ON THE GO",
+        "STANDBY FOR FINAL CONTROLLER"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "fin",
+      "e": "FACMAN 6-2-2 a. YOUR CONTROL is Arrival transferring the aircraft to you, not your call to Arrival.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "6-2-2",
+        "pa": "INTRAFACILITY HANDOFFS",
+        "hl": "when the aircraft is on dogleg, will advise the arrival controller of radar contact"
+      }
+    },
+    {
+      "id": "fin-d-ma",
+      "q": "On a missed approach or a waveoff, the final controller issues instructions",
+      "c": [
+        "In accordance with FACMAN paragraph 6-4-8",
+        "From the VFR pattern-altitude table",
+        "By telling the aircraft to squawk 7600",
+        "Only after the aircraft passes the threshold"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "fin",
+      "e": "FACMAN 6-2-4 points the instruction to 6-4-8. It does not restate the procedure in 6-2-4.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "6-2-4",
+        "pa": "MISSED APPROACH / WAVE OFF INSTRUCTIONS",
+        "hl": "in accordance with Paragraph 6-4-8"
+      }
+    },
+    {
+      "id": "fin-d-handoff",
+      "q": "Which action is a primary responsibility of the radar position?",
+      "c": [
+        "Accept and initiate automated handoffs",
+        "Compile statistical data",
+        "Only process and forward flight plan information",
+        "Observe and report the weather"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "fin",
+      "e": "JO 7110.65 2-10-2 radar position. Statistical data, flight-plan forwarding, and weather are flight-data duties.",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "2-10-2",
+        "pa": "TERMINAL RADAR/NONRADAR TEAM POSITION RESPONSIBILITIES",
+        "hl": "Accept and initiate automated handoffs"
+      }
+    }
+  ]
+}

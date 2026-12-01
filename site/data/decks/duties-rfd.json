@@ -1,0 +1,152 @@
+{
+  "id": "duties-rfd",
+  "kind": "quiz",
+  "name": "Duties and responsibilities",
+  "pos": "rfd",
+  "acad": "ACAD-0523/0538",
+  "topic": "Duties",
+  "attach": "rfd",
+  "gap": "FACMAN 6-3-1 says other radar flight data duties are set forth in NAVAIR 00-80T-114, which is not in this app. Linked to NFG ACAD 0523 / 0538 (Clearances and Radar Coordination) because the paragraph's primary function is coordination with the tower and final.",
+  "questions": [
+    {
+      "id": "rfd-d-fn",
+      "q": "The primary function of radar flight data is to",
+      "c": [
+        "Coordinate arrival information with the tower and the final controllers",
+        "Control the PAR final",
+        "Issue IFR clearances to departures",
+        "Separate traffic in the tower pattern"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "rfd",
+      "e": "FACMAN 6-3-1. This is radar flight data, not the tower flight data position.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "6-3-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "coordinate arrival information with the tower and final controllers"
+      }
+    },
+    {
+      "id": "rfd-d-brief",
+      "q": "What brief does the data controller get from the arrival controller?",
+      "c": [
+        "A complete brief on duty limitations",
+        "The ATIS code only",
+        "The PAR decision height",
+        "The tower crash-phone script"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "rfd",
+      "e": "Take the duty-limitation brief before you start moving traffic.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "6-3-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "receive a complete brief from the arrival controller on duty limitations"
+      }
+    },
+    {
+      "id": "rfd-d-approve",
+      "q": "Radar flight data does not initiate or accept a handoff, point out, or release unless",
+      "c": [
+        "The arrival controller or the radar supervisor approves it",
+        "Local says clear deck",
+        "The aircraft is inside 10 miles",
+        "The strip is posted"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "rfd",
+      "e": "Approval comes from Arrival or the radar supervisor, not from the strip being posted.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "6-3-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "shall not take action to initiate or accept handoffs, point outs, or releases without approval from the arrival controller or radar supervisor"
+      }
+    },
+    {
+      "id": "rfd-d-wx",
+      "q": "Receiving and posting the current weather and the runway in use is an additional duty of",
+      "c": [
+        "Radar flight data",
+        "The final controller",
+        "Clearance Delivery",
+        "Ground Control"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "rfd",
+      "e": "FACMAN 6-3-1 a.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "6-3-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "Receiving and posting current weather and runway in use"
+      }
+    },
+    {
+      "id": "rfd-d-board",
+      "q": "Who updates the Equipment Status Board as an additional duty in this paragraph?",
+      "c": [
+        "Radar flight data",
+        "The final controller",
+        "Local Control",
+        "SoCal"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "rfd",
+      "e": "FACMAN 6-3-1 b.",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "6-3-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "Updating the Equipment Status Board"
+      }
+    },
+    {
+      "id": "rfd-d-jo",
+      "q": "JO 7110.65 lists which as a radar flight data responsibility?",
+      "c": [
+        "Operate interphones, and process and forward flight plan information",
+        "Ensure separation and initiate control instructions",
+        "Issue the landing clearance on final",
+        "Monitor and operate the aircraft radios as the radar position"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "rfd",
+      "e": "2-10-2 radar flight data. Separation and the radios belong to the radar position.",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "2-10-2",
+        "pa": "TERMINAL RADAR/NONRADAR TEAM POSITION RESPONSIBILITIES",
+        "hl": "Process and forward flight plan information"
+      }
+    },
+    {
+      "id": "rfd-d-stats",
+      "q": "Compiling statistical data is listed for which terminal radar team position?",
+      "c": [
+        "Radar flight data",
+        "Radar position",
+        "Radar associate",
+        "Radar coordinator"
+      ],
+      "a": 0,
+      "tag": "Duties",
+      "pos": "rfd",
+      "e": "JO 7110.65 2-10-2, radar flight data item (c).",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "2-10-2",
+        "pa": "TERMINAL RADAR/NONRADAR TEAM POSITION RESPONSIBILITIES",
+        "hl": "Compile statistical data"
+      }
+    }
+  ]
+}
