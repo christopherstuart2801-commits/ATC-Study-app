@@ -262,6 +262,19 @@
 #vatc .findhits.slim{ display:flex; flex-direction:column; gap:6px; margin-top:8px;}
 #vatc .findhits.slim .findhit{ padding:8px 10px; text-align:left;}
 #vatc .findhits.slim .fh-quote{ display:none;}
+#vatc .ask-groups{ display:flex; flex-direction:column; gap:2px; }
+#vatc .ask-sec{ display:flex; align-items:baseline; justify-content:space-between; margin:14px 0 6px; font-family:var(--fd); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--green); }
+#vatc .ask-sec span{ font-family:var(--fm); font-size:11px; letter-spacing:.04em; text-transform:none; color:var(--muted); }
+#vatc .askrow .ask-k{ font-family:var(--fd); font-size:15px; letter-spacing:.03em; color:var(--text); line-height:1.25; }
+#vatc .askrow .ask-k b{ color:var(--green); font-weight:600; margin-right:8px; }
+#vatc .askrow .fh-quote{ display:block; margin-top:4px; }
+#vatc mark{ background:rgba(255,178,77,.28); color:inherit; border-radius:2px; padding:0 1px; }
+#vatc .ask-empty{ padding:6px 2px 8px; color:var(--muted); font-size:13px; line-height:1.45; }
+#vatc .ask-empty p{ margin:0 0 8px; }
+#vatc .ask-recent-h{ display:flex; align-items:center; justify-content:space-between; margin:10px 0 0; font-family:var(--fd); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--amber); }
+#vatc .ask-recent-h button{ background:transparent; border:0; color:var(--muted); font-family:var(--fm); font-size:12px; letter-spacing:.04em; text-transform:none; min-height:36px; padding:6px; cursor:pointer; }
+#vatc .ask-recent button{ display:flex; align-items:center; width:100%; text-align:left; background:transparent; border:0; border-bottom:1px solid var(--line); color:var(--text); font-family:var(--fm); font-size:15px; padding:12px 2px; min-height:48px; cursor:pointer; }
+#vatc .ask-recent button:active{ color:var(--green); }
 #vatc .lkempty.vector{ border:1px dashed var(--line); border-radius:12px; padding:14px; font-size:13px; line-height:1.45; color:var(--muted);}
 /* flashcard — Quizlet tap-to-reveal (memorization) · v0.8.14 quizlet-3part · reveal-lock kept */
 #vatc .fcard{ margin-bottom:12px; position:relative; height:min(48vh,320px); min-height:240px; cursor:pointer; -webkit-tap-highlight-color:transparent; user-select:none;}
@@ -1010,7 +1023,7 @@
 <script>
 (function(){
   const root=document.getElementById('app');
-  const APP_VER='0.8.51'; /* log-xlsx */
+  const APP_VER='0.8.52'; /* ask-books */
   const I={
     radar:'<svg viewBox="0 0 24 24" fill="none" stroke="#39f0a0" stroke-width="1.6"><path d="M19.07 4.93A10 10 0 1 0 22 12"/><path d="M12 12 19 5"/><circle cx="12" cy="12" r="1.6" fill="#39f0a0"/></svg>',
     home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',
@@ -4811,6 +4824,108 @@ function vectorAnswerHTML(query, hits){
     return empty;
   }
 
+  const ASK_RECENT_KEY='vatc.askRecent.v1';
+  function askRecent(){
+    try{ const a=JSON.parse(localStorage.getItem(ASK_RECENT_KEY)||'[]'); return Array.isArray(a)?a.filter(x=>typeof x==='string'&&x.trim()).slice(0,8):[]; }catch(e){ return []; }
+  }
+  function askRemember(q){
+    const s=String(q||'').replace(/\s+/g,' ').trim();
+    if(s.length<2) return;
+    const next=[s].concat(askRecent().filter(x=>x.toLowerCase()!==s.toLowerCase())).slice(0,8);
+    try{ localStorage.setItem(ASK_RECENT_KEY, JSON.stringify(next)); }catch(e){}
+  }
+  function askMark(text, query){
+    let out=escTxt(text);
+    const toks=String(query||'').toLowerCase().split(/[^a-z0-9-]+/).filter(t=>t.length>1);
+    const seen={};
+    toks.forEach(t=>{
+      if(seen[t]) return; seen[t]=1;
+      const re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');
+      out=out.replace(re,'<mark>$1</mark>');
+    });
+    return out;
+  }
+  function askSnippet(book, query){
+    const raw=String((book&&book.text)||'').replace(/\s+/g,' ').trim();
+    if(!raw) return '';
+    const toks=String(query||'').toLowerCase().split(/[^a-z0-9-]+/).filter(t=>t.length>2);
+    let at=-1;
+    for(let i=0;i<toks.length;i++){ at=raw.toLowerCase().indexOf(toks[i]); if(at>=0) break; }
+    if(at<0) return raw.slice(0,150);
+    const start=Math.max(0, at-36);
+    const end=Math.min(raw.length, at+110);
+    return (start?'…':'')+raw.slice(start, end)+(end<raw.length?'…':'');
+  }
+  function askGroupName(h){
+    if(h.band==='PCG' || /PCG/i.test((h.book&&(h.book.cite||h.book.pg))||'')) return 'Pilot/Controller Glossary';
+    const doc=(h.book&&h.book.doc)||(h.e&&h.e.src&&h.e.src.doc)||'';
+    if(/7110\.65/i.test(doc)) return 'JO 7110.65';
+    if(/FACMAN/i.test(doc)) return 'NFG FACMAN';
+    if(/\bAIM\b/i.test(doc)) return 'AIM';
+    return doc?doc.replace(/\s+/g,' ').trim():'Other';
+  }
+  function askRowHTML(h, query){
+    const b=h.book;
+    if(b){
+      const num=b.pg||b.cite||'';
+      const title=b.title||b.pa||'';
+      const pub=pubIdForDoc(b.doc)||'';
+      const needle=escTxt(findNeedleFromBook(b)).replace(/"/g,'&quot;');
+      const snip=askSnippet(b, query);
+      return `<button type="button" class="findhit askrow" data-action="openfindhit" data-pub="${pub}" data-doc="${escTxt(b.doc||'')}" data-needle="${needle}" data-cite="${escTxt(b.cite||'')}"><div class="ask-k"><b>${escTxt(num)}</b>${escTxt(title)}</div>${snip?`<div class="fh-quote">${askMark(snip, query)}</div>`:''}</button>`;
+    }
+    if(h.e){
+      const e=h.e, src=e.src||{};
+      const pub=pubIdForDoc(src.doc)||'';
+      const needle=escTxt(shortQuote(e.a||e.q||'', 60)).replace(/"/g,'&quot;');
+      return `<button type="button" class="findhit askrow" data-action="openfindhit" data-pub="${pub}" data-doc="${escTxt(src.doc||'')}" data-needle="${needle}"><div class="ask-k"><b>${escTxt(src.pg||'')}</b>${escTxt(src.pa||src.doc||'')}</div><div class="fh-quote">${askMark(shortQuote(e.a||'', 150), query)}</div></button>`;
+    }
+    return '';
+  }
+  function askTitleScore(h, query){
+    const b=h.book; if(!b) return 0;
+    const bag=((b.title||'')+' '+(b.pa||'')+' '+(b.pg||'')).toLowerCase().replace(/[−–—]/g,'-');
+    const words=bag.split(/[^a-z0-9-]+/).filter(Boolean);
+    const skip={'what':1,'when':1,'where':1,'which':1,'how':1,'does':1,'the':1,'for':1,'and':1,'with':1};
+    const toks=String(query||'').toLowerCase().replace(/[−–—]/g,'-').split(/[^a-z0-9-]+/).filter(t=>t.length>2 && !skip[t]);
+    let n=0;
+    toks.forEach(t=>{ if(words.some(w=>w===t || (t.length>=6 && w.indexOf(t)===0))) n++; });
+    const pg=String(b.pg||'').toLowerCase().replace(/[−–—]/g,'-');
+    const q=String(query||'').toLowerCase().replace(/[−–—]/g,'-').trim();
+    if(pg && (q===pg || q.endsWith(' '+pg))) n+=3;
+    return n;
+  }
+  function askBooksHTML(query, hits){
+    const order=['JO 7110.65','NFG FACMAN','Pilot/Controller Glossary','AIM'];
+    const ranked=(hits||[]).slice().sort((a,b)=>(askTitleScore(b,query)-askTitleScore(a,query)) || ((b.s||0)-(a.s||0)));
+    const groups={};
+    ranked.forEach(h=>{
+      const name=askGroupName(h);
+      (groups[name]=groups[name]||[]).push(h);
+    });
+    const names=Object.keys(groups).sort((a,b)=>{
+      const ta=askTitleScore(groups[a][0], query), tb=askTitleScore(groups[b][0], query);
+      return (tb-ta) || ((groups[b][0].s||0)-(groups[a][0].s||0)) || ((order.indexOf(a)<0?99:order.indexOf(a))-(order.indexOf(b)<0?99:order.indexOf(b)));
+    });
+    if(!names.length) return askNoneHTML(query);
+    return `<div class="ask-groups">${names.map(name=>{
+      const rows=groups[name].slice(0,8).map(h=>askRowHTML(h, query)).join('');
+      return `<div class="ask-sec">${escTxt(name)} <span>${groups[name].length}</span></div>${rows}`;
+    }).join('')}</div>`;
+  }
+  function askNoneHTML(query){
+    return `<div class="ask-empty"><p>No matches for “${escTxt(query)}”.</p><p>Try a paragraph number, like 2-1-6, or fewer words.</p></div>`;
+  }
+  function askIdleHTML(){
+    const rows=askRecent().map(q=>`<button type="button" data-action="askrecent" data-q="${escTxt(q)}">${escTxt(q)}</button>`).join('');
+    const recent=rows?`<div class="ask-recent-h">Recent<button type="button" data-action="askrecentclear">Clear</button></div><div class="ask-recent">${rows}</div>`:'';
+    return `<div class="ask-empty"><p>Type a couple of words, or the section you know a publication by. Matches show the paragraph number, the title, and a short snippet.</p>${recent}</div>`;
+  }
+  let askDeepTimer=null;
+  function scheduleAskDeep(q){
+    clearTimeout(askDeepTimer);
+    askDeepTimer=setTimeout(()=>{ if((S.refQ||'').trim()===q && !S.pub && S.tab==='ask') queueCrossPubFind(q); }, 480);
+  }
     function drawLookup(query){
     const box=document.getElementById('refhits'); if(!box) return;
     const q=(query||'').trim();
@@ -4823,9 +4938,10 @@ function vectorAnswerHTML(query, hits){
     const toolsBack=document.querySelector('#vatc [data-action="findback"]');
     if(toolsClear) toolsClear.hidden=!(q||S.pub);
     if(toolsBack) toolsBack.hidden=!(q||S.pub);
-    if(!q){ box.innerHTML=''; return; }
+    if(S.tab==='ask') S.askDoneQ=q;
+    if(!q){ box.innerHTML=S.tab==='ask'?askIdleHTML():''; return; }
     if(S.pub){
-      box.innerHTML='<div class="note">PDF open — ← BACK returns to hits · CLEAR resets.</div>';
+      box.innerHTML='<div class="note">'+(S.tab==='ask'?'Open in the publication. ← RESULTS returns to this list.':'PDF open — ← BACK returns to hits · CLEAR resets.')+'</div>';
       return;
     }
     /* v0.8.22: paragraph-number lookup first — a pure number query (557, FACMAN 5-5-7, TBL 5-3) shows section headings only */
@@ -4860,23 +4976,23 @@ function vectorAnswerHTML(query, hits){
     }).join('');
     const crossMount='<div id="crosspubhits" class="findhits" aria-live="polite"></div>';
     if(!hits.length){
-      box.innerHTML=sjHTML+pxHTML+(pxHTML?'':(S.tab==='ask' ? vectorAnswerHTML(q, []) : '<div class="lkempty">No matching passages.</div>'))+crossMount;
+      box.innerHTML=sjHTML+pxHTML+(pxHTML?'':(S.tab==='ask' ? askNoneHTML(q) : '<div class="lkempty">No matching passages.</div>'))+crossMount;
+    } else if(S.tab==='ask'){
+      box.innerHTML=sjHTML+askBooksHTML(q, hits)+pxHTML+crossMount;
     } else {
-      const srcHead=S.tab==='ask'?'<div class="muted" style="font-size:10px;letter-spacing:.14em;margin:8px 0 4px">SOURCES</div>':'';
-      box.innerHTML=sjHTML+(S.tab==='ask'?vectorAnswerHTML(q, hits):'')+pxHTML+srcHead+'<div class="findhits slim">'+support+'</div>'+crossMount;
+      const srcHead='';
+      box.innerHTML=sjHTML+pxHTML+srcHead+'<div class="findhits slim">'+support+'</div>'+crossMount;
     }
     // Ask always scans the full Reference shelf (AIM/AOM/OPNAV/Chg2/archives), even when BOOK already hit.
     // Reference Find still scans when local BOOK is empty (type-as-you-go) so we do not thrash PDFs on every key.
-    if(!pxHTML && (S.tab==='ask' || !hits.length)) queueCrossPubFind(q);
+    if(S.tab==='ask') scheduleAskDeep(q);
+    else if(!pxHTML && !hits.length) queueCrossPubFind(q);
   }
   function onLookupInput(){
     const inp=document.getElementById('reflk'); if(!inp) return;
     S.refQ=inp.value;
-    // Ask: type freely — no live Find / PDF scan / hit updates until ASK or Enter.
-    // Reference keeps Find-as-you-type.
-    if(S.tab==='ask') return;
     clearTimeout(lkTimer);
-    lkTimer=setTimeout(()=>drawLookup(inp.value),150);
+    lkTimer=setTimeout(()=>drawLookup(inp.value), S.tab==='ask'?80:150);
   }
   function bindLookup(){
     const inp=document.getElementById('reflk'); if(!inp) return;
@@ -4886,7 +5002,7 @@ function vectorAnswerHTML(query, hits){
       if(e.key==='Enter'){
         e.preventDefault();
         clearTimeout(lkTimer);
-        if(S.tab==='ask') return doAsk();
+        if(S.tab==='ask'){ askRemember(inp.value); return doAsk(); }
         drawLookup(inp.value);
       }
       if(e.key==='Escape'){
@@ -4912,11 +5028,11 @@ function vectorAnswerHTML(query, hits){
     return `<div class="lkwrap${(S.refQ||'').trim()?' hasq':''}${S.pub?' haspdf':''}">
       <div class="qmeta"><span class="pill warn">VECTOR · ASK</span></div>
       <div class="findtools">
-        <button type="button" class="btn-back" data-action="findback"${deep?'':' hidden'} title="Back one level">← BACK</button>
+        <button type="button" class="btn-back" data-action="findback"${deep?'':' hidden'} title="Back to results">${S.pub?'← RESULTS':'← BACK'}</button>
         <button type="button" class="btn-ghost" data-action="findclear"${deep?'':' hidden'}>CLEAR</button>
       </div>
-      <div class="findbar"><input id="reflk" placeholder="Ask VECTOR" autocomplete="off" spellcheck="false" value="${q}"><button class="btn" data-action="findgo">ASK</button></div>
-      <div id="refhits">${(S.refQ||'').trim()?'':''}</div>
+      <div class="findbar"><input id="reflk" placeholder="crash phone or 2-1-6" autocomplete="off" spellcheck="false" enterkeyhint="search" value="${q}"><button class="btn" data-action="findgo">ASK</button></div>
+      <div id="refhits">${(S.refQ||'').trim()?'':askIdleHTML()}</div>
     </div>`;
   }
   function refConsole(){
@@ -7045,6 +7161,7 @@ function vectorAnswerHTML(query, hits){
       push({kind:'lk', e, s:h.s, band:h.band, id:'e:'+(e.origin||'')+'|'+(e.q||'')});
     });
     hits.sort((a,b)=>b.s-a.s);
+    if(typeof S!=='undefined' && S.tab==='ask') return hits.slice(0, 28);
     return diversifyAskHits(hits, 8);
   }
   function askResultHTML(r,query){
@@ -9580,7 +9697,20 @@ function pdfPaneHTML(){
     }
     if(a==='qrcite'){ const info=citePubAndSec(el.dataset.cite||''); if(!info.pub) return; openSecHit({pub:info.pub, sec:info.sec||'', page:pageForCite(info.pub, info.sec), title:el.dataset.title||''}); return; }
     if(a==='opensec'){ openSecHit({pub:el.dataset.pub, sec:el.dataset.sec, page:el.dataset.page, sub:el.dataset.sub||'', title:el.dataset.title||''}); return; }
+    if(a==='askrecent'){
+      const q=el.dataset.q||'';
+      S.refQ=q; S.askDoneQ=q;
+      const inp=document.getElementById('reflk'); if(inp) inp.value=q;
+      drawLookup(q);
+      return;
+    }
+    if(a==='askrecentclear'){
+      try{ localStorage.removeItem(ASK_RECENT_KEY); }catch(e){}
+      drawLookup('');
+      return;
+    }
     if(a==='openfindhit'){
+      if(S.tab==='ask') askRemember(S.refQ);
       openFindHit({pub:el.dataset.pub, doc:el.dataset.doc, needle:el.dataset.needle, page:el.dataset.page, cite:el.dataset.cite, title:el.dataset.title||'', q:S.refQ});
       return;
     }
