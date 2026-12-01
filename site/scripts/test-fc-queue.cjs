@@ -206,6 +206,33 @@ const mkIds = n => Array.from({ length: n }, (_, i) => 'c' + i);
   ok('grade: empty answer wrong', !g('', 'COYOTE').ok);
 }
 
+/* ---------- QUIZ sample without replacement ---------- */
+{
+  const ids = mkIds(12);
+  const st = FCQ.quizStart(ids, 5, rngFrom(4));
+  ok('quiz: sample is 5 unique ids from the deck', st.queue.length === 5 && new Set(st.queue).size === 5 && st.queue.every(id => ids.includes(id)));
+  const all = FCQ.quizStart(ids, 0, rngFrom(4));
+  ok('quiz: sample 0 takes the whole deck once', all.queue.length === 12 && new Set(all.queue).size === 12);
+  const stats = {};
+  let cur = FCQ.quizStart(['a','b','c','d'], 0, rngFrom(9));
+  const seen = [];
+  while (!cur.done) {
+    const id = FCQ.quizCurrent(cur);
+    seen.push(id);
+    FCQ.quizAnswer(cur, stats, id === 'a' || id === 'b', 5);
+    FCQ.quizContinue(cur);
+  }
+  ok('quiz: each sampled id is asked once', seen.length === 4 && new Set(seen).size === 4);
+  ok('quiz: a miss is still learning and counted', cur.missed.slice().sort().join() === 'c,d' && cur.missed.every(id => FCQ.status(stats, id) === 'STILL_LEARNING' && stats[id].times_missed === 1));
+  ok('quiz: a correct answer does not mark the card known', cur.correct.slice().sort().join() === 'a,b' && cur.correct.every(id => FCQ.status(stats, id) !== 'KNOWN'));
+  const again = FCQ.quizReview(cur, rngFrom(2));
+  ok('quiz: review missed is those misses, once each', again.review && again.queue.length === cur.missed.length && new Set(again.queue).size === again.queue.length && again.queue.every(id => cur.missed.includes(id)));
+  const known = { c3: { status: 'KNOWN', times_correct: 2, times_missed: 0, last_seen: 1, mc_ok: true, written_ok: true } };
+  const hold = FCQ.quizStart(['c3'], 1, rngFrom(1));
+  FCQ.quizAnswer(hold, known, true, 9);
+  ok('quiz: a correct answer keeps an already-known card known', known.c3.status === 'KNOWN' && known.c3.times_correct === 3);
+}
+
 console.log(`\n${passes} passed, ${fails} failed`);
 if (fails) process.exit(1);
 console.log('ALL QUEUE TESTS PASSED');

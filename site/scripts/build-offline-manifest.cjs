@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const VERSION = '0.8.54';
+const VERSION = '0.8.55';
 const SITE = path.join(__dirname, '..');
 
 const SHELL = [
@@ -40,6 +40,12 @@ function pdfHrefs(html) {
   return [...new Set(out)].sort();
 }
 
+function deckJson() {
+  const dir = path.join(SITE, 'data', 'decks');
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter(name => name.endsWith('.json')).sort().map(name => 'data/decks/' + name);
+}
+
 function enumerate() {
   const html = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
   const missing = [];
@@ -57,7 +63,8 @@ function enumerate() {
     throw err;
   }
   const banned = /(^|\/)[^/]+\.(md|txt)$|\.\.|supabase|\/api\/|^api\//i;
-  const all = SHELL.concat(lazy);
+  const decks = deckJson();
+  const all = SHELL.concat(decks, lazy);
   all.forEach(rel => {
     if (banned.test(rel) || /^https?:/i.test(rel) || rel.indexOf('*') >= 0) {
       throw new Error('refusing offline path ' + rel);
@@ -65,7 +72,7 @@ function enumerate() {
   });
   return {
     version: VERSION,
-    precache: SHELL.slice(),
+    precache: SHELL.concat(deckJson()),
     lazy: lazy
   };
 }

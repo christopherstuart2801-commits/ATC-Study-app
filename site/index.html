@@ -245,6 +245,24 @@
 #vatc .ch.wrong{border-color:var(--red); background:rgba(255,99,99,.08);} #vatc .ch.wrong .key{background:var(--red); color:#150404;} #vatc .ch[disabled]{cursor:default;}
 #vatc .explain{ margin-top:16px; border-left:2px solid var(--green2); padding:11px 14px; background:rgba(57,240,160,.04); border-radius:0 9px 9px 0; font-size:12.5px; line-height:1.6;}
 #vatc .srcchip{ display:inline-flex; align-items:center; gap:7px; margin-top:11px; font-family:var(--fm); font-size:10.5px; border:1px solid var(--green-dim); color:var(--green); background:rgba(57,240,160,.06); padding:6px 10px; border-radius:7px; cursor:pointer;}
+#vatc .qz-filt,#vatc .qz-subf{ display:flex; gap:6px; overflow-x:auto; -webkit-overflow-scrolling:touch; padding:2px 0 8px; scrollbar-width:none; }
+#vatc .qz-filt .chip,#vatc .qz-subf .chip{ flex:0 0 auto; min-height:44px; display:inline-flex; align-items:center; }
+#vatc .qz-subf .muted{ align-self:center; font-size:11px; }
+#vatc .qz-panel .ch{ min-height:48px; height:auto; white-space:normal; }
+#vatc .qz-quote{ margin:10px 0 0; padding:8px 10px; border-left:3px solid var(--green); color:var(--text); font-size:13px; line-height:1.4; }
+#vatc .qz-aid{ font-size:11px; color:var(--muted); margin:0 0 8px; line-height:1.35; }
+#vatc .qz-gap{ font-size:12px; line-height:1.4; color:var(--amber); border:1px solid #5a431d; background:rgba(255,178,77,.06); border-radius:8px; padding:8px 10px; margin:0 0 8px; }
+#vatc .qz-gap summary{ cursor:pointer; min-height:44px; display:flex; align-items:center; }
+#vatc .qz-gap p{ margin:6px 0 0; color:var(--text); }
+#vatc .qz-nav{ display:flex; gap:8px; margin-top:12px; }
+#vatc .qz-nav .btn{ flex:1; min-height:48px; justify-content:center; }
+#vatc .qz-attach{ display:flex; flex-direction:column; gap:8px; margin:0 0 10px; }
+#vatc .qz-attach .btn{ width:100%; min-height:48px; white-space:normal; text-align:left; }
+#vatc .qz-panel .srcchip,#vatc .fc-panel .srcchip{ max-width:100%; white-space:normal; text-align:left; min-height:44px; height:auto; }
+@media(max-width:640px){
+  #vatc .fc-mark{ flex-direction:column; }
+  #vatc .fc-mark .btn{ width:100%; min-height:48px; }
+}
 #vatc .navrow{ display:flex; align-items:center; justify-content:space-between; margin-top:18px;}
 #vatc .btn{ font-family:var(--fd); letter-spacing:.14em; text-transform:uppercase; font-size:12px; background:var(--green); color:#04150d; border:none; border-radius:9px; padding:11px 18px; cursor:pointer; font-weight:600; display:flex; align-items:center; gap:8px;}
 #vatc .btn:hover{filter:brightness(1.1);} #vatc .btn.sec{background:transparent; border:1px solid var(--line); color:var(--muted);} #vatc .btn.sec:hover{color:var(--green); border-color:var(--green2);}
@@ -1039,7 +1057,7 @@
 <script>
 (function(){
   const root=document.getElementById('app');
-  const APP_VER='0.8.54'; /* monthly currency */
+  const APP_VER='0.8.55'; /* quizlet-acad */
   const I={
     radar:'<svg viewBox="0 0 24 24" fill="none" stroke="#39f0a0" stroke-width="1.6"><path d="M19.07 4.93A10 10 0 1 0 22 12"/><path d="M12 12 19 5"/><circle cx="12" cy="12" r="1.6" fill="#39f0a0"/></svg>',
     home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',
@@ -2097,7 +2115,7 @@
       fcCard('ts-10-18','Boxes 10–18','Enter data as specified by a facility directive. Arrival/radar: need not enter except when nonradar procedures are used or radio recording equipment is inoperative. Departure items may include departure time, runway used for takeoff, check marks for information forwarded or relayed.','Strip','termstrip',SRC_TBL234)
     ]
   };
-  function activeFcDeck(){ const d=S.fcDeck; let deck; if(d && /^my:/.test(d)) return myDeck(d); if(d && /^pk:/.test(d)){ const ps=pkFind(d); if(ps) return ps.cards; } if(d && /^uc-/.test(d)) deck=ucDeck(d)||posDeck(S.pos); else if(d && d!=='pos' && QZ_DECKS[d]) deck=QZ_DECKS[d]; else if(d && d!=='pos' && FC_SETS[d]) deck=FC_SETS[d]; else deck=posDeck(S.pos); return isSqDeck(d)?sqFilter(deck):deck; }
+  function activeFcDeck(){ const d=S.fcDeck; let deck; if(d && /^qz:/.test(d)){ const ps=pkFind(d); return ps?ps.cards:[]; } if(d && /^my:/.test(d)) return myDeck(d); if(d && /^pk:/.test(d)){ const ps=pkFind(d); if(ps) return ps.cards; } if(d && /^uc-/.test(d)) deck=ucDeck(d)||posDeck(S.pos); else if(d && d!=='pos' && QZ_DECKS[d]) deck=QZ_DECKS[d]; else if(d && d!=='pos' && FC_SETS[d]) deck=FC_SETS[d]; else deck=posDeck(S.pos); return isSqDeck(d)?sqFilter(deck):deck; }
   function fcDeckKey(){ const b=(S.fcDeck && S.fcDeck!=='pos') ? (/^uc-/.test(S.fcDeck)?S.fcDeck+'@'+S.pos:S.fcDeck) : S.pos; return isSqDeck(S.fcDeck)?b+'|'+(S.sqShow||'cs')+'|'+(S.sqType||'')+'|'+(S.sqTbl||''):b; }
   function fcOrderedDeck(){
     const deck=activeFcDeck()||[];
@@ -5106,7 +5124,7 @@ function vectorAnswerHTML(query, hits){
       const head=pack.demo
         ?`<div class="qmeta"><span class="pill warn">ACAD · ${posLab} (SAMPLE)</span><span class="muted" style="font-size:10px">Topics → checklist → PDF cite</span></div>`
         :`<div class="muted" style="font-size:10px;margin:0 0 8px">Topics → checklist → PDF cite</div>`;
-      return `${demoBanner}${head}
+      return `${demoBanner}${qzAttachHTML(S.pos)}${head}
         ${cards}`;
     }
     const isHdr=r=>r && r[2]==='hdr';
@@ -5253,12 +5271,12 @@ function vectorAnswerHTML(query, hits){
   function loadFcStats(){ try{ const o=JSON.parse(localStorage.getItem(FC_STATS_KEY)||'{}'); return (o&&typeof o==='object')?o:{}; }catch(_){ return {}; } }
   function saveFcStats(){ try{ localStorage.setItem(FC_STATS_KEY, JSON.stringify(S.fcStats||{})); }catch(_){} }
   const S={ screen:'app', station:'KNFG', pos:'fin', tab:'home', trainMode:'practice', learnMode:'acad',
-    pIdx:0,pSel:null,pAns:false, qIdx:0,qSel:null,qAns:[],qDone:false,quizBest:0, fcIdx:0,fcFlip:false,fcDeck:'pos',fcGrp:'',fcOpen:{},fcOrder:null,fcMode:'cards',fcOnlyNot:false,fcStats:loadFcStats(),fcSess:null,fcLastId:null,fcSetsOpen:false,sqShow:'cs',sqType:'',sqTbl:'',
+    pIdx:0,pSel:null,pAns:false, qIdx:0,qSel:null,qAns:[],qDone:false,quizBest:0, fcIdx:0,fcFlip:false,fcDeck:'pos',fcGrp:'',fcOpen:{},fcOrder:null,fcMode:'cards',fcOnlyNot:false,fcStats:loadFcStats(),fcSess:null,fcLastId:null,fcSetsOpen:false,sqShow:'cs',sqType:'',sqTbl:'', qzFilt:'all',qzPos:'',qzAcad:'',qzTopic:'',qzN:10,
     lessonsDone:loadLessonsDone(), simStats:{land:0,conf:0,lost:0,runs:0}, scnIdx:0,scnAns:false,scnSel:null,scnScore:0, source:null, refQ:'', askDoneQ:'', rfcTopic:0, rfcChk:loadRfcChk(), rfcQi:0, rfcReveal:false, lkFocus:false, posOpen:null, pub:null, pubPage:1, pubQ:'', pubGuessNote:'', pubCiteLab:'', pubCiteQuote:'', learnReturn:null, aaFocus:'', crewView:'board', crewId:'1', crewFilt:'all', crewDraft:null, crewReadId:'', crewSel:{}, crewAsk:null, crewMsg:'', crewRolesOpen:false, logPos:'all', logMsg:'', profileErr:'' };
   /* ===== v0.8.30 NAV: in-app + browser/phone back via history.pushState/popstate.
      Each history entry = snapshot of navigational S keys + UI (scroll, open <details>, search inputs). ===== */
   const NAV_KEYS=['screen','tab','learnMode','trainMode','pos','rfcTopic','pub','pubPage','pubQ','pubGuessNote','pubCiteLab','pubCiteQuote','pubPreferPage','pubCiteSec','pubSecBan','learnReturn','learnBlockedNote',
-    'fcPick','fcDeck','fcIdx','fcFlip','fcOrder','fcMode','fcGrp','fcOpen','tst','tstNote','refQ','askDoneQ','aaFocus','posOpen','hitsScroll','sqShow','sqType','sqTbl','crewView','crewId','crewFilt','crewDraft','crewReadId','crewRolesOpen','logPos'];
+    'fcPick','fcDeck','fcIdx','fcFlip','fcOrder','fcMode','fcGrp','fcOpen','tst','tstNote','refQ','askDoneQ','aaFocus','posOpen','hitsScroll','sqShow','sqType','sqTbl','crewView','crewId','crewFilt','crewDraft','crewReadId','crewRolesOpen','logPos','qzFilt','qzPos','qzAcad','qzTopic','qzN'];
   const NAV={n:0, restoring:false, ready:false};
   function navKey(){ const t=S.tst; const d=S.crewDraft; return [S.screen,S.tab,S.learnMode,S.pos,S.rfcTopic,S.pub||'',S.fcPick?1:0,S.fcPick?'':S.fcDeck,t?(t.pos+t.n+t.kind+(t.phase==='done'?'d':'')):'',S.crewView||'',S.crewId||'',S.crewReadId||'',d&&d.token?d.token:'',S.logPos||''].join('|'); }
   function navSnapS(){ const o={}; NAV_KEYS.forEach(k=>{ o[k]=(S[k]===undefined)?null:S[k]; }); try{ return JSON.parse(JSON.stringify(o)); }catch(e){ return {}; } }
@@ -7425,7 +7443,7 @@ function vectorAnswerHTML(query, hits){
     if(mode==='test') return seg+tstBody();
     if(!hasAcad){
       return seg+`<div class="qmeta"><span class="pill warn">ACADs · ${(PN[S.pos]||S.pos).toUpperCase()}</span></div>`+
-        `<div class="explain">No ACAD packet for this position yet.</div>`;
+        `<div class="explain">No ACAD packet for this position yet.</div>`+qzAttachHTML(S.pos);
     }
     if(S.trainMode==='rfc') return seg+rfcExerciseBody();
     return seg+rfcLearn();
@@ -7608,9 +7626,147 @@ function vectorAnswerHTML(query, hits){
       const sim=1-lev(la,lu)/Math.max(la.length,lu.length);
       return sim>=0.8?{ok:true, typo:true, strict:false, sim}:{ok:false, typo:false, strict:false, sim};
     }
-    return {NEW, SL, KN, ROUND, shuffle, blank, stat, status, counts, touch, avoidFirst, sortStart, sortCurrent, sortMark, sortSkip, sortBack, sortJump, sortNextRound, stageOf, learnPick, learnStart, learnCurrent, learnAnswer, learnOverride, learnContinue, learnNextRound, mcChoices, normAns, lev, isStrict, grade};
+
+    function quizStart(ids, n, rng){
+      const seen=new Set(); const pool=[];
+      (ids||[]).forEach(id=>{ if(id!=null && !seen.has(id)){ seen.add(id); pool.push(id); } });
+      const take=(n==null||n<=0||n>=pool.length)?pool.length:(n|0);
+      const queue=shuffle(pool, rng).slice(0, take);
+      return {mode:'quiz', queue:queue, i:0, missed:[], correct:[], fb:null, done:queue.length===0, finished:queue.length===0, review:false};
+    }
+    function quizCurrent(st){ return (!st||st.done||st.fb)?null:st.queue[st.i]; }
+    function quizAnswer(st, stats, correct, now){
+      const id=quizCurrent(st); if(id==null) return st;
+      const s=stat(stats,id);
+      if(correct){ st.correct.push(id); touch(stats,id,{times_correct:s.times_correct+1},now); }
+      else { st.missed.push(id); touch(stats,id,{status:SL, times_missed:s.times_missed+1},now); }
+      st.fb={id:id, correct:!!correct}; st.i++;
+      if(st.i>=st.queue.length) st.done=true;
+      return st;
+    }
+    function quizContinue(st){
+      if(!st) return st;
+      st.fb=null;
+      if(st.i>=st.queue.length){ st.done=true; st.finished=st.missed.length===0; }
+      return st;
+    }
+    function quizReview(st, rng){
+      const q=shuffle((st&&st.missed||[]).slice(), rng);
+      return {mode:'quiz', queue:q, i:0, missed:[], correct:[], fb:null, done:q.length===0, finished:q.length===0, review:true};
+    }
+    return {NEW, SL, KN, ROUND, shuffle, blank, stat, status, counts, touch, avoidFirst, sortStart, sortCurrent, sortMark, sortSkip, sortBack, sortJump, sortNextRound, stageOf, learnPick, learnStart, learnCurrent, learnAnswer, learnOverride, learnContinue, learnNextRound, mcChoices, normAns, lev, isStrict, grade, quizStart, quizCurrent, quizAnswer, quizContinue, quizReview};
   })();
   /* FCQ:END */
+
+  /* QZ:BEGIN — v0.8.52 quizlets linked to NFG ACAD ids. Progress stays in vatc.fcStats (same fields). */
+  const QZ_FILES=[
+    'data/decks/duties-cd.json','data/decks/duties-gnd.json','data/decks/duties-lcl.json',
+    'data/decks/duties-rfd.json','data/decks/duties-fin.json','data/decks/duties-arr.json',
+    'data/decks/approach-abnormal.json','data/decks/rfc-study.json'];
+  let QZ_EXT=[];
+  function nfgAcad(code){
+    const parts=String(code||'').split(/\s*\/\s*/).map(p=>p.replace(/^ACAD-?/i,'').trim()).filter(Boolean);
+    if(!parts.length) return '';
+    return 'NFG ACAD '+parts.join(' / ');
+  }
+  function qzAsCards(d){
+    const pos=d.pos||'', topic=d.topic||'';
+    const out=[];
+    (d.cards||[]).forEach(c=>{ if(c&&c.id&&c.q&&c.a) out.push({id:c.id,q:c.q,a:c.a,tag:c.tag||topic,pos:c.pos||pos,src:c.src||null}); });
+    (d.questions||[]).forEach(q=>{
+      if(!q||!q.id||!q.q||!q.c||q.c.length<2||q.a==null||!q.c[q.a]) return;
+      out.push({id:q.id,q:q.q,a:q.c[q.a],c:q.c.slice(),e:q.e||'',tag:q.tag||topic,pos:q.pos||pos,src:q.src||null});
+    });
+    return out;
+  }
+  function qzIngest(list){
+    QZ_EXT=(list||[]).filter(d=>d&&d.id&&(d.cards||d.questions));
+    PK_CACHE=null;
+  }
+  function qzLoad(){
+    Promise.all(QZ_FILES.map(rel=>fetch(assetUrl(rel),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null))).then(arr=>{
+      qzIngest(arr.filter(Boolean));
+      if(S.tab==='home'||S.tab==='learn'||S.learnMode==='cards') render();
+    }).catch(()=>{});
+  }
+  function qzCiteHTML(card){
+    const src=card&&card.src; if(!src||!(src.doc||src.pg)) return '';
+    const cite=fcCiteStr(src);
+    const lab=`${src.doc||''}${src.pg?' · '+src.pg:''}${src.pa?' · '+src.pa:''}`;
+    const quote=src.hl?`<blockquote class="qz-quote">${escTxt(src.hl)}</blockquote>`:'';
+    const btn=cite?`<button type="button" class="srcchip" data-action="fccite" data-needle="${escTxt(src.hl||'')}" data-cite="${escTxt(cite)}" data-title="${escTxt(src.pa||'')}">${I.ext} ${escTxt(lab)}</button>`:`<span class="srcchip">${escTxt(lab)}</span>`;
+    return `<div class="qz-cite">${quote}${btn}</div>`;
+  }
+  function qzFiltSets(sets){
+    const f=S.qzFilt||'all';
+    if(f==='pos'&&S.qzPos) return (sets||[]).filter(s=>(s.pos||'')===S.qzPos||String(s.k||'').indexOf(':'+S.qzPos+':')>=0);
+    if(f==='acad'&&S.qzAcad){ const want=nfgAcad(S.qzAcad); return (sets||[]).filter(s=>s.acad&&nfgAcad(s.acad)===want); }
+    if(f==='topic'&&S.qzTopic) return (sets||[]).filter(s=>(s.topic||'')===S.qzTopic);
+    return sets||[];
+  }
+  function qzFiltBar(sets){
+    const f=S.qzFilt||'all';
+    const top=[['all','All'],['pos','Position'],['acad','ACAD'],['topic','Topic']].map(([id,lab])=>`<button type="button" class="chip ${f===id?'on':''}" data-action="qzfilt" data-f="${id}">${lab}</button>`).join('');
+    let sub='';
+    if(f==='pos') sub=POS.map(p=>`<button type="button" class="chip ${S.qzPos===p.k?'on':''}" data-action="qzfilt" data-f="pos" data-pos="${p.k}">${escTxt(p.sn)}</button>`).join('');
+    else if(f==='acad'){
+      const seen=new Set(), codes=[];
+      (sets||[]).forEach(s=>{ if(s.acad&&!seen.has(s.acad)){ seen.add(s.acad); codes.push(s.acad); } });
+      codes.sort((a,b)=>nfgAcad(a).localeCompare(nfgAcad(b)));
+      sub=codes.map(c=>`<button type="button" class="chip ${nfgAcad(S.qzAcad)===nfgAcad(c)?'on':''}" data-action="qzfilt" data-f="acad" data-acad="${escTxt(c)}">${escTxt(nfgAcad(c))}</button>`).join('')||'<span class="muted">No ACAD-linked set.</span>';
+    } else if(f==='topic'){
+      const seen=new Set(), topics=[];
+      (sets||[]).forEach(s=>{ if(s.topic&&!seen.has(s.topic)){ seen.add(s.topic); topics.push(s.topic); } });
+      topics.sort();
+      sub=topics.map(t=>`<button type="button" class="chip ${S.qzTopic===t?'on':''}" data-action="qzfilt" data-f="topic" data-topic="${escTxt(t)}">${escTxt(t)}</button>`).join('');
+    }
+    return `<div class="qz-filt" role="group" aria-label="Filter quizlets">${top}</div>${sub?`<div class="qz-subf">${sub}</div>`:''}`;
+  }
+  function qzAttachHTML(pos){
+    const sets=pkSets().filter(s=>/^qz:/.test(s.k)&&(s.pos===pos||s.attach===pos||(Array.isArray(s.attach)&&s.attach.indexOf(pos)>=0)));
+    if(!sets.length) return '';
+    return `<div class="qz-attach">${sets.map(s=>`<button type="button" class="btn sec" data-action="fcdeck" data-d="${escTxt(s.k)}">${escTxt(s.name)}</button>`).join('')}</div>`;
+  }
+  function qzSampleNow(){ return S.qzN==null?10:S.qzN; }
+  function fcQuizHTML(ids, byId, key, deckCards, lab){
+    const ss=fcSession('quiz', ids, key), st=ss.st;
+    const now=qzSampleNow();
+    const sizes=[5,10,0].map(n=>`<button type="button" class="chip ${now===n?'on':''}" data-action="qzn" data-n="${n}">${n===0?'ALL':n}</button>`).join('');
+    const sizeRow=`<div class="qz-subf" aria-label="Sample size"><span class="muted">Sample</span>${sizes}</div>`;
+    const aid=`<div class="qz-aid">Study aid. Not a test answer key.</div>`;
+    if(st.fb){
+      const card=byId[st.fb.id]||{};
+      const choices=(ss.choices||[]).map((c,i)=>{
+        let cls='ch'; if(c===card.a) cls+=' correct'; else if(i===ss.pick) cls+=' wrong';
+        return `<button type="button" class="${cls}" disabled><span class="key">${String.fromCharCode(65+i)}</span>${escTxt(c)}</button>`;
+      }).join('');
+      const verdict=st.fb.correct?'<div class="fbk ok">Correct</div>':'<div class="fbk no">Missed — saved for review</div>';
+      return `${aid}<div class="fc-prog">QUIZ · ${escTxt(lab)} · ${st.review?'MISSED · ':''}${st.i} / ${st.queue.length}</div>
+        <div class="fc-panel left qz-panel"><div class="tag2">${escTxt(card.tag||'')}</div><div class="qbig">${escTxt(card.q||'')}</div>
+        <div class="choices">${choices}</div>${verdict}${card.e?`<div class="explain">${escTxt(card.e)}</div>`:''}${qzCiteHTML(card)}
+        <div class="qz-nav"><button type="button" class="btn" data-action="qzcont" id="fccont">${st.done?'SCORE':'NEXT'} ${I.arrow}</button></div></div>`;
+    }
+    if(st.done){
+      const tot=st.correct.length+st.missed.length;
+      const miss=st.missed.map(id=>{ const c=byId[id]||{}; return `<div class="lesson"><div style="font-size:13px;margin-bottom:6px">${escTxt(c.q||'')}</div><div class="grn">${escTxt(c.a||'')}</div>${qzCiteHTML(c)}</div>`; }).join('');
+      return `${aid}<div class="fc-panel"><div class="score">${st.correct.length}/${tot||0}</div><div class="muted">${st.missed.length?st.missed.length+' to review':'Nothing missed in this sample'}</div></div>
+        ${miss?`<h2 class="sec">MISSED</h2>${miss}`:''}
+        <div class="qz-nav">${st.missed.length?`<button type="button" class="btn" data-action="qzmiss">REVIEW MISSED</button>`:''}<button type="button" class="btn sec" data-action="qznew">NEW SAMPLE</button></div>${sizeRow}`;
+    }
+    const id=st.queue[st.i], card=byId[id];
+    if(!card) return `${aid}<div class="explain">This set has no items.</div>`;
+    if(ss.chId!==id){
+      ss.choices=(card.c&&card.c.length>=2)?FCQ.shuffle(card.c.slice(), null):FCQ.mcChoices(id, deckCards, null);
+      if(card.c&&ss.choices.indexOf(card.a)<0) ss.choices=card.c.slice();
+      ss.chId=id; ss.pick=-1;
+    }
+    if(!ss.choices||ss.choices.length<2) return `${aid}<div class="explain">Not enough different answers in this set for multiple choice. Use Cards.</div>`;
+    return `${aid}${sizeRow}<div class="fc-prog">QUIZ · ${escTxt(lab)} · ${st.review?'MISSED · ':''}${st.i+1} / ${st.queue.length}</div>
+      <div class="fc-panel left qz-panel"><div class="tag2">${escTxt(card.tag||'')}</div><div class="qbig">${escTxt(card.q||'')}</div>
+      <div class="choices">${ss.choices.map((c,i)=>`<button type="button" class="ch" data-action="qzpick" data-i="${i}"><span class="key">${String.fromCharCode(65+i)}</span>${escTxt(c)}</button>`).join('')}</div></div>`;
+  }
+  /* QZ:END */
+
   /* ===== v0.8.18 brief-polish: flashcard progress (localStorage per card id) + Cards / Sort / Learn ===== */
   /* Squadrons (FACMAN TBL C-2 / C-3 only): filter the existing cards by pairing / type / table — no new content. */
   const SQ_SHOW=[
@@ -7660,12 +7816,12 @@ function vectorAnswerHTML(query, hits){
     return `<div class="fcard${S.fcFlip?' is-revealed':''}" data-action="fcflip">${front}${back}</div>`;
   }
   function fcSession(mode, ids, key){
-    const k=key+'|'+mode+(mode==='cards'?'|'+(S.fcOnlyNot?1:0)+'|'+ids.join('.'):'');
+    const k=key+'|'+mode+(mode==='cards'?'|'+(S.fcOnlyNot?1:0)+'|'+ids.join('.'):(mode==='quiz'?'|n'+qzSampleNow():''));
     /* one live session per set+mode, so CARDS ↔ PRACTICE keeps each one's place; fcSess:null = reset request */
     if(S.fcSess===null || !S.fcSessMap) S.fcSessMap={};
     let ss=S.fcSessMap[k];
     if(!ss){
-      const st=mode==='cards'?FCQ.sortStart(ids, S.fcStats, null, S.fcLastId, {keepOrder:true, includeKnown:!S.fcOnlyNot}):FCQ.learnStart(ids, S.fcStats, null, S.fcLastId, 1);
+      const st=mode==='quiz'?FCQ.quizStart(ids, qzSampleNow(), null):mode==='cards'?FCQ.sortStart(ids, S.fcStats, null, S.fcLastId, {keepOrder:true, includeKnown:!S.fcOnlyNot}):FCQ.learnStart(ids, S.fcStats, null, S.fcLastId, 1);
       ss={k, st, choices:null, chId:null, pick:-1, typed:'', grade:null};
       S.fcSessMap[k]=ss;
     }
@@ -7708,7 +7864,7 @@ function vectorAnswerHTML(query, hits){
       const choices=(st.fb.stage==='mc'&&ss.choices)?`<div class="choices fc-mc">${ss.choices.map((c,i)=>`<button type="button" class="ch ${c===card.a?'correct':(i===ss.pick?'wrong':'')}" disabled><span class="key">${String.fromCharCode(65+i)}</span>${escTxt(c)}</button>`).join('')}</div>`:'';
       const over=(!st.fb.correct && st.fb.stage==='written' && ss.typed)?`<button type="button" class="btn-ghost fc-over" data-action="fcoverride">Override: I was right</button>`:'';
       return `<div class="fc-prog">PRACTICE · ROUND ${st.round} · ${st.fb.stage==='mc'?'MULTIPLE CHOICE':'WRITTEN'}</div>
-        <div class="fc-panel left"><div class="qsm2">${escTxt(card.q||'')}</div>${choices}${msg}<div class="fc-row2">${over}<button type="button" class="btn" data-action="fclearncont" id="fccont">CONTINUE ${I.arrow}</button></div></div>`;
+        <div class="fc-panel left"><div class="qsm2">${escTxt(card.q||'')}</div>${choices}${msg}${qzCiteHTML(card)}<div class="fc-row2">${over}<button type="button" class="btn" data-action="fclearncont" id="fccont">CONTINUE ${I.arrow}</button></div></div>`;
     }
     if(st.done){
       return `<div class="fc-panel"><div class="fc-cap">ROUND ${st.round} COMPLETE</div>${prog}<div class="fc-row2"><button type="button" class="btn" data-action="fclearnnext">NEXT ROUND ${I.arrow}</button></div></div>`;
@@ -7784,17 +7940,32 @@ function vectorAnswerHTML(query, hits){
     PK_QUICK.forEach(([k,name,kw])=>{
       if(k==='ql-sqdn'){ if(sq.length) out.push({k:'ql-sqdn',grp:'quick',name:'Squadrons',sub:'Callsigns, squadrons, modex (filters inside)',kw:'squadrons callsigns modex',cards:sq}); return; }
       const src=k==='ql-freq'?freqSrc:(QZ_DECKS[k]||FC_SETS[k]); push('quick',k,name,kw,take(src)); });
-    { const n0=out.findIndex(s=>s.grp==='quick'&&s.k!=='pk:ql-freq'); const n1=out.length; push('quick','core','Station Basics','station basics core runway elevation tacan field sids papa initial',take(FC_CORE)); if(out.length>n1&&n0>=0){ const b=out.splice(n1); out.splice(n0,0,...b); } }
+    { const n0=out.findIndex(s=>s.grp==='quick'&&s.k!=='pk:ql-freq'); const n1=out.length; push('quick','core','General terms','general terms station basics core runway elevation tacan field sids papa initial',take(FC_CORE)); if(out.length>n1&&n0>=0){ const b=out.splice(n1); out.splice(n0,0,...b); } }
     PK_ONPOS.forEach(([k,name,kw])=>push('onpos',k,name,kw,take(k==='qt-ops'?(FC_SETS.taxi||QZ_DECKS.taxi||[]).concat(QZ_DECKS['qt-ops']||[]):(QZ_DECKS[k]||FC_SETS[k]))));
     POS.forEach(p=>{ const pos=p.k, ids=new Set(), facts=new Set(); const P=FC_UC[pos];
       if(P&&P['uc-test']){ const topics=SYLLABUS[pos]||[]; const by={}; P['uc-test'].forEach(c=>{ const o=c.o||''; (by[o]=by[o]||[]).push(c); });
         Object.keys(by).forEach(code=>{ const t=topics.find(x=>(x.ids||[x.id]).includes(code)||x.id===code);
-          const n0=out.length; push('acad',pos+':'+code,`${PN[pos]} · ${code}`,`${PN[pos]} ${code} ${(t&&t.t)||''} acad`,take(by[code],ids,facts),pos);
-          if(t) out.slice(n0).forEach(s=>s.sub=t.t); }); }
+          const n0=out.length; push('acad',pos+':'+code,`${nfgAcad(code)}${t&&t.t?' · '+t.t:''}`,`${PN[pos]} ${code} ${(t&&t.t)||''} acad nfg`,take(by[code],ids,facts),pos);
+          out.slice(n0).forEach(s=>{ s.acad=code; s.topic=(t&&t.t)||'ACAD'; if(t) s.sub=PN[pos]+' · '+t.t; }); }); }
       /* radar positions: what is left of the position essentials after dedupe opens the Live on position set */
       if(!P) push('onpos','pos:'+pos,`${PN[pos]} essentials`,(PN[pos]+' position essentials'),take(posDeck(pos),ids,facts),pos);
       if(P){ push('onpos',pos+':live',`${PN[pos]} · Live on position`,`${PN[pos]} live on position essentials`,take(posDeck(pos).concat(P['uc-live']||[]),ids,facts),pos);
              push('onpos',pos+':new',`${PN[pos]} · New to station`,`${PN[pos]} new to station`,take(P['uc-new'],ids,facts),pos); }
+    });
+    (QZ_EXT||[]).forEach(d=>{
+      const cards=qzAsCards(d); if(!cards.length) return;
+      const acad=d.acad||''; const who=PN[d.pos]||'';
+      const name=[acad?nfgAcad(acad):who, d.name].filter(Boolean).join(' · ');
+      out.push({k:'qz:'+d.id, grp:acad?'acad':(d.pos?'onpos':'quick'), name:name, sub:d.topic||'', kw:(name+' '+(d.topic||'')+' '+(d.pos||'')+' '+(acad||'')+' '+(d.gap||'')).toLowerCase(), cards:cards, pos:d.pos||'', acad:acad, topic:d.topic||d.name||'', attach:d.attach||d.pos||'', gap:d.gap||'', kind:d.kind||(d.questions&&d.questions.length?'quiz':'cards')});
+    });
+    out.forEach(s=>{
+      if(s.k==='pk:core'||String(s.k).indexOf('pk:core:')===0){ s.topic='General terms'; s.acad=''; s.name=s.name.replace(/^Station Basics/,'General terms'); }
+      else if(!s.topic){
+        if(/:live/.test(s.k)) s.topic='Live on position';
+        else if(/:new/.test(s.k)) s.topic='New to station';
+        else if(s.grp==='acad') s.topic=s.sub||'ACAD';
+        else s.topic=s.name;
+      }
     });
     PK_STATS.raw=raw; PK_STATS.kept=kept; PK_STATS.dropped=raw-kept;
     PK_CACHE=out; return out;
@@ -7882,10 +8053,18 @@ function vectorAnswerHTML(query, hits){
     ['radar','RADAR','RFD · Final/GCA · Arrival',['pk:rfd:live','pk:fin:live','pk:arr:live','pk:asrmile','pk:parmile','pk:gcafinal','pk:qr-missed','pk:handoff','pk:qr-wakesep','pk:radio','pk:qr-strips','pk:termstrip','pk:scratchpad','pk:fixes','pk:gca','pk:arrcomp','pk:abbrev']],
     ['general','GENERAL','Frequencies · station facts',['pk:ql-freq','pk:core','pk:idents','pk:ql-phone','pk:diverts','pk:ql-field','ql-sqdn']]];
   function homeQuizHTML(){
-    const sets=pkSets(), PKO=pkOpenLoad();
-    const parts=HQ_PARTS.map(([id,lab,sub,keys])=>{ const ss=sets.filter(s=>keys.some(k=>s.k===k||s.k.indexOf(k+':')===0)); if(!ss.length) return '';
+    const all=pkSets(), PKO=pkOpenLoad();
+    const sets=qzFiltSets(all);
+    const bar=qzFiltBar(all);
+    const narrowed=(S.qzFilt||'all')!=='all' && ((S.qzFilt==='pos'&&S.qzPos)||(S.qzFilt==='acad'&&S.qzAcad)||(S.qzFilt==='topic'&&S.qzTopic));
+    if(narrowed){
+      return `<div class="fc-picker hq">${bar}${sets.length?`<div class="pk-list">${sets.map(pkRowHTML).join('')}</div>`:'<div class="muted">No set matches.</div>'}</div>`;
+    }
+    const parts=HQ_PARTS.map(([id,lab,sub,keys])=>{ const ss=all.filter(s=>keys.some(k=>s.k===k||s.k.indexOf(k+':')===0)); if(!ss.length) return '';
       return `<details class="pk-dd hq-dd" data-dd="home:${id}"${PKO['home:'+id]?' open':''} ontoggle="globalThis.vatcPkToggle&&globalThis.vatcPkToggle(this)"><summary data-g="${id}"><span>${lab} <small class="hq-sub">${sub}</small></span><span class="pk-n">${ss.length}</span></summary><div class="pk-list">${ss.map(pkRowHTML).join('')}</div></details>`; }).join('');
-    return `<div class="fc-picker hq">${parts}</div>`;
+    const study=all.filter(s=>/^qz:/.test(s.k));
+    const studyBlock=study.length?`<details class="pk-dd hq-dd" data-dd="home:study" open><summary data-g="study"><span>POSITION STUDY <small class="hq-sub">Duties · abnormalities · radar final</small></span><span class="pk-n">${study.length}</span></summary><div class="pk-list">${study.map(pkRowHTML).join('')}</div></details>`:'';
+    return `<div class="fc-picker hq">${bar}${parts}${studyBlock}</div>`;
   }
   function pkRowHTML(s){ const ids=s.cards.map(c=>c.id); const c=FCQ.counts(ids,S.fcStats); const pct=ids.length?Math.round(c.KNOWN/ids.length*100):0;
       return `<button type="button" class="pk-set" data-action="fcdeck" data-d="${escTxt(s.k)}" data-s="${escTxt((s.name+' '+s.kw+' '+s.sub).toLowerCase())}"><span class="pk-t"><b>${escTxt(s.name)}</b><span class="pk-n">${ids.length}</span></span><span class="pk-sub">${escTxt(s.sub)}</span><span class="pk-bar"><i style="width:${pct}%"></i></span></button>`; }
@@ -8788,7 +8967,9 @@ function vectorAnswerHTML(query, hits){
   /* CREW_NOTICES:END */
 
   function fcPickerHTML(){
-    const sets=pkSets();
+    const allSets=pkSets();
+    const narrowed=(S.qzFilt||'all')!=='all' && ((S.qzFilt==='pos'&&S.qzPos)||(S.qzFilt==='acad'&&S.qzAcad)||(S.qzFilt==='topic'&&S.qzTopic));
+    const sets=narrowed?qzFiltSets(allSets):allSets;
     const row=s=>{ const ids=s.cards.map(c=>c.id); const c=FCQ.counts(ids,S.fcStats); const pct=ids.length?Math.round(c.KNOWN/ids.length*100):0;
       return `<button type="button" class="pk-set" data-action="fcdeck" data-d="${escTxt(s.k)}" data-s="${escTxt((s.name+' '+s.kw+' '+s.sub).toLowerCase())}"><span class="pk-t"><b>${escTxt(s.name)}</b><span class="pk-n">${ids.length}</span></span><span class="pk-sub">${escTxt(s.sub)}</span><span class="pk-bar"><i style="width:${pct}%"></i></span></button>`; };
     const PKO=pkOpenLoad();
@@ -8801,7 +8982,9 @@ function vectorAnswerHTML(query, hits){
     const posAll=posBlocks+(other.length?dd('pos:other','Phraseology & procedures (all radar / tower)',list(other),other.length,'sub'):'');
     const acadBlocks=POS.map(p=>{ const ss=sets.filter(s=>s.grp==='acad'&&posOf(s)===p.k); return ss.length?dd('acad:'+p.k,PN[p.k],list(ss),ss.length,'sub'):''; }).join('');
     const grp=dd('quick','General · Quick lookup',list(quick),quick.length)+dd('bypos','By position',posAll,sets.filter(s=>s.grp==='onpos').length)+dd('acad','ACADs',acadBlocks,sets.filter(s=>s.grp==='acad').length);
-    return `<div id="fcwrap" class="fc-picker"><input id="pkq" class="pk-q" placeholder="Find a set — buttons, idents, completion…" autocomplete="off" spellcheck="false" oninput="vatcPkFilter(this.value)">${myPickerHTML()}${grp}<div class="pk-none muted" hidden>No set matches.</div></div>`;
+    const bar=qzFiltBar(allSets);
+    const flat=narrowed?(sets.length?list(sets):'<div class="pk-none muted">No set matches.</div>'):grp;
+    return `<div id="fcwrap" class="fc-picker">${bar}<input id="pkq" class="pk-q" placeholder="Find a set — ACAD, position, topic…" autocomplete="off" spellcheck="false" oninput="vatcPkFilter(this.value)">${myPickerHTML()}${flat}<div class="pk-none muted" hidden>No set matches.</div></div>`;
   }
   const PKO_KEY='vatc.pkOpen.v1';
   function pkOpenLoad(){ try{ const o=JSON.parse(localStorage.getItem(PKO_KEY)||'null'); return o||{quick:true}; }catch(e){ return {quick:true}; } }
@@ -8827,7 +9010,7 @@ function vectorAnswerHTML(query, hits){
     const partId=named&&!uc?qzPartOf(S.fcDeck):'';
     const partLab=partId?(QZ_PARTS.find(p=>p.id===partId)||{}).lab:'';
     const deckLab=uc?((PN[S.pos]||S.pos).toUpperCase()+' · '+UC_LAB[S.fcDeck]):named?(QZ_LAB[S.fcDeck]||FC_SET_LAB[S.fcDeck]||S.fcDeck):((PN[S.pos]||S.pos).toUpperCase());
-    const pkS=(/^pk:/.test(S.fcDeck||'')||S.fcDeck==='ql-sqdn')?pkFind(S.fcDeck):null;
+    const pkS=(/^pk:/.test(S.fcDeck||'')||/^qz:/.test(S.fcDeck||'')||S.fcDeck==='ql-sqdn')?pkFind(S.fcDeck):null;
     const myS=/^my:/.test(S.fcDeck||'')?myGet(S.fcDeck.slice(3)):null;
     const lab=myS?('MY · '+myS.name):pkS?pkS.name:((partLab && !/^q-/.test(S.fcDeck) && QZ_LAB[S.fcDeck])?(partLab+' · '+deckLab):deckLab);
     const sets=`<div class="fc-sets pk-back"><button type="button" class="btn-back" data-action="fcall">← ALL SETS</button> <b>${escTxt(lab)}</b></div>`;
@@ -8835,8 +9018,8 @@ function vectorAnswerHTML(query, hits){
     const ids=deckCards.map(c=>c.id);
     const byId={}; deckCards.forEach(c=>{ byId[c.id]=c; });
     const cnt=FCQ.counts(ids, S.fcStats);
-    const mode=S.fcMode==='practice'?'practice':'cards';
-    const seg=`<div class="seg fc-modes">${[['cards','CARDS'],['practice','PRACTICE']].map(m=>`<button type="button" class="${mode===m[0]?'on':''}" data-action="fcmode" data-m="${m[0]}">${m[1]}</button>`).join('')}</div>`;
+    const mode=S.fcMode==='quiz'?'quiz':S.fcMode==='practice'?'practice':'cards';
+    const seg=`<div class="seg fc-modes">${[['cards','CARDS'],['quiz','QUIZ'],['practice','PRACTICE']].map(m=>`<button type="button" class="${mode===m[0]?'on':''}" data-action="fcmode" data-m="${m[0]}">${m[1]}</button>`).join('')}</div>`;
     const head=`<div class="fc-head"><div class="fc-counts">${fcCountsHTML(cnt)}</div>${seg}</div>`;
     const sq=sqBarHTML()+fcGuideHTML();
     if(!deckCards.length){
@@ -8845,7 +9028,7 @@ function vectorAnswerHTML(query, hits){
     const orderedIds=fcUniq(ordered).map(c=>c.id);
     const start=orderedIds.length?((S.fcIdx%orderedIds.length)+orderedIds.length)%orderedIds.length:0;
     const roundIds=orderedIds.slice(start).concat(orderedIds.slice(0,start));
-    const main=mode==='practice'?fcLearnHTML(ids, byId, key, cnt, deckCards):fcCardsHTML(roundIds, byId, key, cnt, lab);
+    const main=mode==='quiz'?fcQuizHTML(ids, byId, key, deckCards, lab):mode==='practice'?fcLearnHTML(ids, byId, key, cnt, deckCards):fcCardsHTML(roundIds, byId, key, cnt, lab);
     const tools=`<div class="fc-tools">${mode==='cards'?`<label class="fc-chk"><input type="checkbox" data-action="fconlynot"${S.fcOnlyNot?' checked':''}> Not known only</label>`:'<span></span>'}<button type="button" class="btn-ghost" data-action="fcresetset">Reset set progress</button></div>`;
     const listCards=fcUniq(ordered);
     const st=S.fcSess&&S.fcSess.st;
@@ -8856,7 +9039,9 @@ function vectorAnswerHTML(query, hits){
     }).join('');
     const list=`<div class="fc-listhd"><span>ALL CARDS IN THIS SET · ${listCards.length}</span><span class="muted">✓ known · ◐ learning · ○ new</span></div><div class="fc-list">${rows}</div>`;
     const note=S.fcNote?`<div class="pill warn fc-note">${escTxt(S.fcNote)}</div>`:'';
-    return `<div id="fcwrap">${sets}${head}${sq}${note}${main}${tools}${list}</div>`;
+    const gap=pkS&&pkS.gap?`<details class="qz-gap"><summary>What this set leaves out</summary><p>${escTxt(pkS.gap)}</p></details>`:'';
+    const listShown=mode==='quiz'?'':list;
+    return `<div id="fcwrap">${sets}${head}${sq}${gap}${note}${main}${tools}${listShown}</div>`;
   }
   function fcEnsureCardVisible(smooth){
     const sm=document.querySelector('#vatc .scrollmain');
@@ -8877,6 +9062,14 @@ function vectorAnswerHTML(query, hits){
     }
     const cont=document.getElementById('fccont');
     if(cont){ try{ cont.focus({preventScroll:true}); }catch(_){} }
+    const cite=document.querySelector('#vatc .qz-cite');
+    const sm=document.querySelector('#vatc .scrollmain');
+    if(cite && sm){
+      const cr=cite.getBoundingClientRect(), sr=sm.getBoundingClientRect();
+      if(cr.top<sr.top+8 || cr.bottom>sr.bottom-12){
+        sm.scrollTop += cr.top - sr.top - 12;
+      }
+    }
   }
   function fcLearnIds(){ const {deck}=fcOrderedDeck(); return fcUniq(deck).map(c=>c.id); }
   function fcWrittenSubmit(dontKnow){
@@ -9719,7 +9912,20 @@ function pdfPaneHTML(){
   });
   /* ===== flashcard actions (CARDS · PRACTICE) ===== */
   function fcAction(a, el){
-    if(a==='fcmode'){ fcKeep({fcMode:el.dataset.m==='practice'?'practice':'cards', fcFlip:false}); return true; }
+    if(a==='fcmode'){ const m=el.dataset.m==='quiz'?'quiz':el.dataset.m==='practice'?'practice':'cards'; fcKeep({fcMode:m, fcFlip:false}); return true; }
+    if(a==='qzfilt'){ return set({qzFilt:el.dataset.f||'all', qzPos:el.dataset.pos||'', qzAcad:el.dataset.acad||'', qzTopic:el.dataset.topic||''}); }
+    if(a==='qzn'){ return fcKeep({qzN:+el.dataset.n, fcSess:null, fcFlip:false}); }
+    if(a==='qzpick'){
+      const ss=S.fcSess; if(!ss||!ss.st||ss.st.fb) return true;
+      const id=FCQ.quizCurrent(ss.st); if(id==null) return true;
+      const card=fcUniq(fcOrderedDeck().deck).find(c=>c.id===id); if(!card) return true;
+      const pick=+el.dataset.i; ss.pick=pick;
+      FCQ.quizAnswer(ss.st, S.fcStats, ss.choices&&ss.choices[pick]===card.a);
+      S.fcLastId=id; saveFcStats(); fcKeep({}); return true;
+    }
+    if(a==='qzcont'){ const ss=S.fcSess; if(ss&&ss.st){ FCQ.quizContinue(ss.st); ss.pick=-1; ss.chId=null; } fcKeep({}); return true; }
+    if(a==='qzmiss'){ const ss=S.fcSess; if(ss&&ss.st){ ss.st=FCQ.quizReview(ss.st); ss.pick=-1; ss.chId=null; ss.choices=null; } fcKeep({}); return true; }
+    if(a==='qznew'){ fcKeep({fcSess:null, fcFlip:false}); return true; }
     if(a==='fcsets'){ setTimeout(()=>{ const d=document.querySelector('#vatc details.fc-sets'); S.fcSetsOpen=!!(d&&d.open); },0); return true; }
     if(a==='fcguide'){ setTimeout(()=>{ const d=document.querySelector('#vatc details.fc-guide'); if(/^pk:/.test(String(S.fcDeck||''))) S.fcGuidePkOpen=!!(d&&d.open); else S.fcGuideShut=!(d&&d.open); },0); return true; }
     const ss=S.fcSess;
@@ -10047,7 +10253,7 @@ function pdfPaneHTML(){
     if(a==='tstcite'){ const cite=el.dataset.cite||''; if(!cite) return; openLearnCite(cite,{title:el.dataset.title||'', needle:el.dataset.needle||'', from:'test'}); return; }
     if(/^my/.test(a)){ myAction(a, el); return; }
     if(a==='fcall'){ if(navBackIf(p=>p.fcPick&&p.learnMode==='cards'&&p.tab==='learn')) return; return set({fcPick:true, fcSess:null}); }
-    if(a==='fcdeck'){const d0=el.dataset.d||'pos'; const pkp=/^pk:pos:(\w+)$/.exec(d0); if(pkp){ return set({tab:'learn',learnMode:'cards',trainMode:'cards',pos:pkp[1],fcDeck:d0,fcPick:false,fcIdx:0,fcFlip:false,fcOrder:null,fcSess:null}); } const d=d0; const g=fcDeckGroup(d); const o=Object.assign({}, S.fcOpen||{}); if(g) o[g]=true; return set({tab:'learn',learnMode:'cards',trainMode:'cards',fcDeck:d,fcPick:false,fcIdx:0,fcFlip:false,fcGrp:g,fcOpen:o,fcOrder:null,fcSess:null,fcSetsOpen:false});}
+    if(a==='fcdeck'){const d0=el.dataset.d||'pos'; const pkp=/^pk:pos:(\w+)$/.exec(d0); if(pkp){ return set({tab:'learn',learnMode:'cards',trainMode:'cards',pos:pkp[1],fcDeck:d0,fcPick:false,fcIdx:0,fcFlip:false,fcOrder:null,fcSess:null}); } if(/^qz:/.test(d0)){ const ps=pkFind(d0); const o={tab:'learn',learnMode:'cards',trainMode:'cards',fcDeck:d0,fcPick:false,fcIdx:0,fcFlip:false,fcOrder:null,fcSess:null,fcSetsOpen:false,fcMode:ps&&ps.kind==='quiz'?'quiz':'cards'}; if(ps&&ps.pos) o.pos=ps.pos; return set(o); } const d=d0; const g=fcDeckGroup(d); const o=Object.assign({}, S.fcOpen||{}); if(g) o[g]=true; return set({tab:'learn',learnMode:'cards',trainMode:'cards',fcDeck:d,fcPick:false,fcIdx:0,fcFlip:false,fcGrp:g,fcOpen:o,fcOrder:null,fcSess:null,fcSetsOpen:false});}
     if(a==='jumptbl'){ jumpTblRef(el.dataset.tbl||el.textContent||''); return; }
     if(a==='fcgrp'){ const g=el.dataset.g||'tower'; setTimeout(()=>{ const o=Object.assign({tower:false,radar:false,local:false},S.fcOpen||{}); document.querySelectorAll('#vatc details.fc-crt summary[data-g]').forEach(s=>{ const dd=s.closest('details'); if(dd) o[s.dataset.g]=dd.open; }); S.fcOpen=o; S.fcGrp=g; },0); return; }
     if(a==='openpub'){const page=Math.max(1,parseInt(el.dataset.page,10)||1);const same=S.pub===el.dataset.id; if(!same){resetCitePdfFind();} return set({tab:'reference',pub:el.dataset.id,pubPage:page,pubQ:same?S.pubQ:'',pubGuessNote:'',pubPreferPage:page,pubCiteSec:same?S.pubCiteSec:''});}
@@ -10180,6 +10386,7 @@ function pdfPaneHTML(){
     MOCK_ERR='The demo roster did not load.';
     if(S.screen==='profile') render();
   });
+  qzLoad();
   render();
   navInit();
   render();
