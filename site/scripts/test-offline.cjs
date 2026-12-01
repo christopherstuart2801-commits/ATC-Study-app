@@ -34,7 +34,7 @@ const sandbox = { self: {} };
 vm.runInNewContext(fs.readFileSync(path.join(site, 'offline', 'manifest.js'), 'utf8'), sandbox);
 const manifest = sandbox.self.VATC_MANIFEST;
 
-ok('manifest version matches builder', manifest.version === VERSION && manifest.version === '0.8.55');
+ok('manifest version matches builder', manifest.version === VERSION && manifest.version === '0.8.56');
 ok('committed manifest matches enumeration', JSON.stringify(manifest) === JSON.stringify(built));
 ok('precache is an explicit list', Array.isArray(manifest.precache) && manifest.precache.every(p => typeof p === 'string' && !/[*?]/.test(p)));
 ok('lazy list is explicit pdfs only', manifest.lazy.length === 25 && manifest.lazy.every(p => p.startsWith('docs/') && p.endsWith('.pdf') && !/[*?]/.test(p)));
@@ -74,6 +74,7 @@ ok('supabase path is not cached', offline.classify(scope, manifest, req(scope + 
 ok('reload bypasses the cache', offline.classify(scope, manifest, req(scope + 'index.html', { cache: 'reload' })) === 'passthrough');
 ok('network header bypasses the cache', offline.classify(scope, manifest, req(scope + 'index.html', { headers: { get: (n) => n === 'x-vatc-net' ? '1' : null } })) === 'passthrough');
 ok('demo roster is network-first', offline.classify(scope, manifest, req(scope + 'data/mock-users.json')) === 'roster');
+  ok('remote config is network-first', offline.classify(scope, manifest, req(scope + 'data/vector-config.js')) === 'roster');
 ok('demo roster stays network-first when the page skips the HTTP cache', offline.classify(scope, manifest, req(scope + 'data/mock-users.json', { cache: 'no-store' })) === 'roster');
 ok('canonical url keeps the project prefix', offline.canonical(scope, 'docs/JO-7110.65BB.pdf') === scope + 'docs/JO-7110.65BB.pdf');
 
@@ -239,12 +240,12 @@ function envFor(fetchImpl, caches) {
 
   ok('page links the manifest and icons', /rel="manifest" href="manifest\.webmanifest"/.test(html) && /apple-touch-icon/.test(html) && /theme-color/.test(html));
   ok('page loads the guide and backup without a server', /src="offline\/head-guide\.js"/.test(html) && /src="offline\/backup\.js"/.test(html) && /src="offline\/client\.js"/.test(html));
-  ok('page version is 0.8.55 and progress stamp is unchanged', /const APP_VER='0\.8\.55'/.test(html) && /PROGRESS_VER='2026-10-21'/.test(html));
+  ok('page version is 0.8.56 and progress stamp is unchanged', /const APP_VER='0\.8\.56'/.test(html) && /PROGRESS_VER='2026-10-21'/.test(html));
   const roster = JSON.parse(fs.readFileSync(path.join(site, 'data/mock-users.json'), 'utf8'));
   const initials = (roster.user || []).find(u => u.username === 'cs');
   ok('initials account stores a hash and not a password', initials && /^[a-f0-9]{64}$/.test(initials.passwordHash) && !Object.prototype.hasOwnProperty.call(initials, 'password'));
   ok('other demo accounts keep a plaintext password', (roster.user || []).filter(u => u.username !== 'cs').every(u => typeof u.password === 'string' && u.password.length && !u.passwordHash));
-  ok('login hint names initials and the two demo usernames', /Username: your operating initials\. Password: last 4 of EDIPI\./.test(html) && /Admin demo username: demo\.harris/.test(html) && /Student demo username: cs/.test(html) && !/demo\.jblake/.test(html) && !/demo123/.test(html) && /passwordHash/.test(html) && /subtle\.digest\('SHA-256'/.test(html));
+  ok('login hint names initials and the two demo usernames', /Username: your operating initials\./.test(html) && !/EDIPI/.test(html) && /Admin demo username: demo\.harris/.test(html) && /Student demo username: cs/.test(html) && !/demo\.jblake/.test(html) && !/demo123/.test(html) && /passwordHash/.test(html) && /subtle\.digest\('SHA-256'/.test(html));
   ok('demo roster is Harris and Stuart only', (roster.user || []).map(u => u.username).join(',') === 'demo.harris,cs');
   const harris = (roster.user || []).find(u => u.username === 'demo.harris');
   ok('harris is the master sergeant admin', harris && harris.name === 'MSgt Harris (Demo)' && harris.role === 'training_chief' && typeof harris.password === 'string' && harris.password.length > 0 && !harris.passwordHash);

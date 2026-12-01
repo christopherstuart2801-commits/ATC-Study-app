@@ -48,7 +48,7 @@
     var rel = loc.rel;
     var lower = rel.toLowerCase();
     /* Demo roster changes between versions. Online, always take the network copy and refresh the cache. Offline, the saved copy is the fallback. */
-    if (lower === 'data/mock-users.json') return 'roster';
+    if (lower === 'data/mock-users.json' || lower === 'data/vector-config.js') return 'roster';
     if (req.cache === 'reload' || req.cache === 'no-store') return 'passthrough';
     if (lower === 'sw.js' || lower.indexOf('sw.js?') === 0) return 'passthrough';
     if (/^api\//.test(lower) || lower.indexOf('/api/') >= 0 || lower.indexOf('supabase') >= 0) return 'passthrough';

@@ -1054,10 +1054,12 @@
 <script src="offline/backup.js"></script>
 <script src="offline/head-guide.js"></script>
 <script src="offline/client.js"></script>
+<script src="data/vector-config.js"></script>
+<script src="offline/data-api.js"></script>
 <script>
 (function(){
   const root=document.getElementById('app');
-  const APP_VER='0.8.55'; /* quizlet-acad */
+  const APP_VER='0.8.56'; /* station-account */
   const I={
     radar:'<svg viewBox="0 0 24 24" fill="none" stroke="#39f0a0" stroke-width="1.6"><path d="M19.07 4.93A10 10 0 1 0 22 12"/><path d="M12 12 19 5"/><circle cx="12" cy="12" r="1.6" fill="#39f0a0"/></svg>',
     home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',
@@ -6823,7 +6825,7 @@ function vectorAnswerHTML(query, hits){
   }
   const PROF_SESS='vatc.demoSession.v1';
   const PROF_OVER='vatc.demoOverlay.v1';
-  const PROF_ROLE={student:'Student', vector_crew_rep:'VECTOR crew rep', training_chief:'Training chief', atcfo:'ATCFO'};
+  const PROF_ROLE={student:'Student', vector_crew_rep:'VECTOR crew rep', training_chief:'Training chief', atcfo:'ATCFO', trainer:'Trainer', station_admin:'Station admin', owner:'Owner'};
   let MOCK_USERS=null;
   let MOCK_ERR='';
   function profileSession(){
@@ -6847,13 +6849,16 @@ function vectorAnswerHTML(query, hits){
     const buf=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(text||'')));
     return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
   }
+  function profileRemote(){ return !!(globalThis.VATC_DATA&&VATC_DATA.enabled&&VATC_DATA.enabled()); }
   function profileBase(){
+    if(profileRemote()) return VATC_DATA.base();
     const name=profileSession();
     if(!name||!MOCK_USERS) return null;
     return profileFindUser(name);
   }
   function profileOn(){ return !!profileBase(); }
   function profileUser(){
+    if(profileRemote()) return VATC_DATA.base();
     const base=profileBase();
     if(!base) return null;
     const over=(profileOverAll()[base.username])||{};
@@ -6975,6 +6980,7 @@ function vectorAnswerHTML(query, hits){
     return `<div class="qmeta"><span class="pill warn">LQs locked</span></div><h2 class="sec">${escTxt(name)}</h2><p class="log-lead">These LQs are ahead of ${escTxt(cur)}, the position on the record now. An access code opens every position so this student can study ahead.</p>`;
   }
   function profileWrite(part, list){
+    if(profileRemote()){ VATC_DATA.write(part, list); return; }
     const base=profileBase();
     if(!base) return;
     const all=profileOverAll();
@@ -7055,6 +7061,7 @@ function vectorAnswerHTML(query, hits){
     }));
   }
   async function profileLogin(user, pass){
+    if(profileRemote()) return VATC_DATA.login(user, pass);
     if(!MOCK_USERS) return MOCK_ERR||'The demo roster did not load.';
     const row=profileFindUser(user);
     if(!row) return 'That username or password does not match.';
@@ -7209,8 +7216,8 @@ function vectorAnswerHTML(query, hits){
   function profileCardHTML(who){
     const s=profileStats(who);
     const leg=(color,k,v,sub)=>`<div class="leg"><div class="sw" style="background:${color}"></div><div class="k" style="color:${color}">${k}</div><div class="v" style="color:${color}">${v}</div><div class="s">${escTxt(sub)}</div></div>`;
-    const admin=who.role==='training_chief'||who.role==='atcfo'||who.role==='admin';
-    return `<div class="idrow"><div class="avatar">${escTxt(profileInitials(who.name))}</div><div><h3>${escTxt(who.name)}</h3><div class="idmeta"><b>${escTxt(who.facility)}</b> · ${escTxt(who.crew)} · ${escTxt(PROF_ROLE[who.role]||who.role)}</div><div style="margin-top:6px"><span class="pill warn">DEMO DATA</span>${admin?' <span class="pill ok">Admin</span>':''}</div></div></div>
+    const admin=who.role==='training_chief'||who.role==='atcfo'||who.role==='admin'||who.role==='station_admin'||who.role==='owner';
+    return `<div class="idrow"><div class="avatar">${escTxt(profileInitials(who.name))}</div><div><h3>${escTxt(who.name)}</h3><div class="idmeta"><b>${escTxt(who.stationId||who.facility)}</b> · ${escTxt(who.crew)} · ${escTxt(PROF_ROLE[who.role]||who.role)}</div><div style="margin-top:6px"><span class="pill warn">DEMO DATA</span>${admin?' <span class="pill ok">Admin</span>':''}</div></div></div>
       <div class="rings-card"><div class="rings"><svg viewBox="0 0 148 148">${ringArc(62,'#39f0a0',s.acadIds.length?s.complete.length/s.acadIds.length:0)}${ringArc(49,'#ffb24d',(who.positions||[]).length?s.quals.length/(who.positions||[]).length:0)}${ringArc(36,'#5fd0ff',s.tests.length?s.passed/s.tests.length:0)}</svg><div class="rings-center"><b>${escTxt(profileHrs(s.hours))}</b><span>Hours</span></div></div>
       <div class="legend">${leg('#39f0a0','Acads',s.complete.length+'/'+s.acadIds.length,'Complete')}${leg('#ffb24d','Quals',s.quals.length+'/'+(who.positions||[]).length,s.qualNames.join(', ')||'None')}${leg('#5fd0ff','Tests',s.passed+'/'+s.tests.length,'Passed')}</div></div>`;
   }
@@ -7300,7 +7307,7 @@ function vectorAnswerHTML(query, hits){
           <label>Password<input id="prof-pass" type="password" autocomplete="current-password" maxlength="80"></label>
           <button type="button" class="btn" data-action="proflogin">Log in</button>
         </form>
-        <p class="log-lead">Username: your operating initials. Password: last 4 of EDIPI.</p>
+        <p class="log-lead">Username: your operating initials.</p>
         <p class="log-lead">Admin demo username: demo.harris. Student demo username: cs.</p>`;
     } else {
       const hours=profileStats(who).hours;
@@ -7309,7 +7316,7 @@ function vectorAnswerHTML(query, hits){
         ${currencyPanelHTML(who)}
         <h2 class="sec">Hours log <span class="grn" style="letter-spacing:.08em">${escTxt(profileHrs(hours))} h</span></h2>${profileHoursRows(who)}
         <div class="log-tools"><button type="button" class="btn sec" data-action="openlog">Position log</button><button type="button" class="btn sec" data-action="proflogout">Log out</button></div>
-        <p class="log-lead">Saved on this device until you log out. A server comes later.</p>`;
+        <p class="log-lead">${profileRemote()?'Signed in to this station. Drafts stay hidden until a station admin approves them.':'Saved on this device until you log out. A server comes later.'}</p>`;
     }
     return `<div class="stickhead">${topbar()}${who?tabs():''}</div><div class="scrollmain" id="vatc-main" tabindex="-1"><div class="body">${body}</div>${statusbar()}</div>`;
   }
@@ -7331,7 +7338,7 @@ function vectorAnswerHTML(query, hits){
       <div class="log-open"><button type="button" class="btn sec" data-action="openlog">Position log</button></div>
       <div class="pos6" id="posgrid">${first6.map(tile).join('')}</div>
       ${rest.length?`<div class="pos6">${rest.map(tile).join('')}</div>`:''}
-      ${quiz}`; }
+      ${quiz}${(globalThis.VATC_DATA&&VATC_DATA.studyBlock)?VATC_DATA.studyBlock(escTxt):''}`; }
 
   function askView(){
     return askConsole()+pdfPaneHTML();
@@ -8569,7 +8576,7 @@ function vectorAnswerHTML(query, hits){
   }
   function profileIsAdmin(){
     const u=profileUser();
-    return !!(u && (u.role==='training_chief'||u.role==='atcfo'||u.role==='admin'));
+    return !!(u && (u.role==='training_chief'||u.role==='atcfo'||u.role==='admin'||u.role==='station_admin'||u.role==='owner'));
   }
   function accessUnlockText(u){
     const code=String(u.accessCode||'').trim();
@@ -8584,7 +8591,10 @@ function vectorAnswerHTML(query, hits){
   }
   function adminCrewHTML(){
     const id=crewCanon(S.crewId)||'1';
-    const users=((MOCK_USERS&&MOCK_USERS.user)||[]).filter(u=>u.facility==='NFG' && u.crew==='Crew '+id);
+    const mine=profileUser();
+    const fac=mine&&mine.facility||'NFG';
+    const source=(profileRemote()&&VATC_DATA.roster)?VATC_DATA.roster():((MOCK_USERS&&MOCK_USERS.user)||[]);
+    const users=source.filter(u=>u.facility===fac && u.crew==='Crew '+id);
     const cards=users.length?users.map(accessCodeCard).join(''):`<p class="log-lead">No one is on Crew ${id} in this demo.</p>`;
     const roster=users.length?users.map(u=>`<p class="log-posline"><b>${escTxt(u.name)}</b><span>${escTxt(PROF_ROLE[u.role]||u.role)}</span></p>`).join(''):'';
     return `<div class="crw" data-crw="board"><h2 class="sec">Admin</h2>
@@ -9989,7 +9999,7 @@ function pdfPaneHTML(){
       });
       return;
     }
-    if(a==='proflogout'){ profileSetSession(''); set({screen:'app', tab:'home', profileErr:''}); return; }
+    if(a==='proflogout'){ if(profileRemote()) VATC_DATA.logout(); profileSetSession(''); set({screen:'app', tab:'home', profileErr:''}); return; }
     if(a==='profpass'){
       profileToggleTest(el.dataset.test||'');
       render();
@@ -10387,6 +10397,7 @@ function pdfPaneHTML(){
     if(S.screen==='profile') render();
   });
   qzLoad();
+  if(profileRemote()&&VATC_DATA.restore) VATC_DATA.restore().then(function(){ render(); });
   render();
   navInit();
   render();
