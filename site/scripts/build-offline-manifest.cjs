@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const VERSION = '0.8.55';
+const VERSION = '0.8.56';
 const SITE = path.join(__dirname, '..');
 
 const SHELL = [
@@ -17,6 +17,7 @@ const SHELL = [
   'offline/local-lq.js',
   'offline/backup.js',
   'offline/client.js',
+  'offline/data-api.js',
   'offline/head-guide.js',
   'offline/manifest.js',
   'icons/icon-192.png',
@@ -27,6 +28,7 @@ const SHELL = [
   'data/ref-span.json',
   'data/ask-aliases.json',
   'data/mock-users.json',
+  'data/vector-config.js',
   'vendor/pdfjs/pdf.min.js',
   'vendor/pdfjs/pdf.worker.min.js'
 ];
