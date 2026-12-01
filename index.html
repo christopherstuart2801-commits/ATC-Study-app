@@ -505,15 +505,15 @@
   transform-origin:0 0;
 }
 #vatc .pdftext span, #vatc .pdftext br{ color:transparent; position:absolute; white-space:pre; cursor:text; transform-origin:0% 0%; }
-/* Selection wash sits on the white publication page. Dark chrome uses the theme note, not this blue. */
+/* Cited lines get a thin left edge. No fill over the publication text. */
 #vatc .pdftext span.src-hl{
-  background-color:rgba(47,116,214,.30);
-  box-decoration-break:clone; -webkit-box-decoration-break:clone;
-  border-radius:1px;
+  background:transparent;
+  box-shadow:inset 3px 0 0 #1f9c66;
+  border-radius:0;
 }
-#vatc .pdftext span.src-ul{ box-shadow:inset 0 -1.5px 0 rgba(12,68,148,.95); }
+#vatc .pdftext span.src-ul{ box-shadow:inset 3px 0 0 #39f0a0; }
 #vatc .pdftext:focus,
-#vatc .pdftext:focus-visible{ outline:2px solid #0b3d91; outline-offset:2px; }
+#vatc .pdftext:focus-visible{ outline:2px solid var(--green2); outline-offset:2px; }
 #vatc .pdfsrcnote{
   font-size:13px; line-height:1.45; padding:8px 12px; color:var(--text);
   background:var(--panel2); border-bottom:1px solid var(--line); border-left:3px solid var(--line);
@@ -526,13 +526,13 @@
   #vatc .pdfbar .btn-ghost, #vatc .pdfbar .btn-back{ min-height:40px; }
 }
 @media (prefers-contrast: more){
-  #vatc .pdftext span.src-hl{ background-color:rgba(20,78,170,.45); }
-  #vatc .pdftext span.src-ul{ box-shadow:inset 0 -2px 0 #041a40; }
+  #vatc .pdftext span.src-hl{ background:transparent; box-shadow:inset 4px 0 0 #39f0a0; }
+  #vatc .pdftext span.src-ul{ box-shadow:inset 4px 0 0 #39f0a0; }
   #vatc .pdftext:focus-visible{ outline-width:3px; }
 }
 @media (forced-colors: active){
-  #vatc .pdftext span.src-hl{ background:Highlight; forced-color-adjust:none; }
-  #vatc .pdftext span.src-ul{ box-shadow:inset 0 -2px 0 CanvasText; }
+  #vatc .pdftext span.src-hl{ background:transparent; box-shadow:inset 4px 0 0 Highlight; forced-color-adjust:none; }
+  #vatc .pdftext span.src-ul{ box-shadow:inset 4px 0 0 CanvasText; }
   #vatc .pdfsrcnote{ color:CanvasText; background:Canvas; border-color:CanvasText; }
 }
 
@@ -589,6 +589,135 @@
 #vatc .cite-dd-wrap .muted{font-size:9px;letter-spacing:.1em}
 #vatc .cite-dd{flex:1;min-width:0;max-width:100%;font-family:var(--fm);font-size:11px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:#0a1211;color:var(--ink)}
 #vatc .citestep-aa{width:100%}
+/* LEARN reader — full-screen, dark green, page under chrome that hides on tap. */
+#vatc.is-reading .stickhead,
+#vatc.is-reading .trackbar,
+#vatc.is-reading .status{ display:none !important; }
+#vatc.is-reading .scrollmain{ display:flex; flex-direction:column; overflow:hidden; }
+#vatc.is-reading .body{ flex:1; min-height:0; display:flex; flex-direction:column; padding:0; }
+#vatc.is-reading .reader{
+  flex:1; min-height:0; margin:0; border:0; border-radius:0;
+  display:flex; flex-direction:column; position:relative; background:#070d0c; overflow:hidden;
+}
+#vatc .reader .pdfstage{ flex:1; min-height:0; max-height:none; background:#070d0c; touch-action:pan-y; }
+#vatc .reader-chrome{
+  position:absolute; left:0; right:0; z-index:4;
+  background:rgba(7,13,12,.94); transition:transform .22s ease;
+}
+#vatc .reader-top{
+  top:0; border-bottom:1px solid var(--line);
+  padding:calc(8px + env(safe-area-inset-top)) 10px 8px;
+  display:flex; flex-direction:column; gap:8px;
+}
+#vatc .reader-foot{
+  bottom:0; border-top:1px solid var(--line);
+  padding:6px 14px calc(8px + env(safe-area-inset-bottom));
+  display:flex; flex-direction:column; gap:2px;
+}
+#vatc .reader.is-immersive .reader-top{ transform:translateY(-110%); }
+#vatc .reader.is-immersive .reader-foot{ transform:translateY(120%); }
+#vatc .reader-toprow{ display:flex; align-items:center; gap:8px; min-width:0; }
+#vatc .reader-kicker{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+#vatc .reader .citestep-lab{
+  font-family:var(--fm); font-size:13px; color:var(--green); letter-spacing:.01em; line-height:1.25;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+#vatc .reader-count{ font-family:var(--fd); font-size:11px; letter-spacing:.14em; color:var(--muted); }
+#vatc .reader-btn{
+  min-width:48px; min-height:48px; padding:0 12px; border-radius:10px;
+  border:1px solid var(--green-dim); background:#0c1614; color:var(--green);
+  font-family:var(--fd); letter-spacing:.08em; text-transform:uppercase; font-size:13px; cursor:pointer;
+}
+#vatc .reader-btn:disabled{ opacity:.35; }
+#vatc .reader-step{ flex:1; }
+#vatc .reader .mkdone{ min-height:48px; width:100%; justify-content:center; font-size:12px; }
+#vatc .reader-zlab, #vatc .reader .pdfpg{ font-family:var(--fm); color:var(--text); min-width:0; text-align:center; font-size:12px; flex:1; }
+#vatc .reader-tip{
+  position:absolute; bottom:calc(100% + 8px); transform:translateX(-50%);
+  background:#102019; color:var(--text); border:1px solid var(--green2);
+  border-radius:10px; padding:8px 12px; font-family:var(--fm); font-size:12px;
+  white-space:nowrap; max-width:88vw; overflow:hidden; text-overflow:ellipsis; pointer-events:none;
+}
+#vatc .reader-tip[hidden]{ display:none; }
+#vatc .reader-scrub{
+  -webkit-appearance:none; appearance:none; width:100%; height:44px; background:transparent; margin:0; touch-action:none; display:block;
+}
+#vatc .reader-scrub::-webkit-slider-runnable-track{ height:4px; background:#1b2f29; border-radius:99px; }
+#vatc .reader-scrub::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none; width:28px; height:28px; margin-top:-12px;
+  border-radius:50%; background:var(--green); border:3px solid #04150d;
+}
+#vatc .reader-scrub::-moz-range-track{ height:4px; background:#1b2f29; border-radius:99px; }
+#vatc .reader-scrub::-moz-range-thumb{ width:28px; height:28px; border-radius:50%; background:var(--green); border:3px solid #04150d; }
+#vatc .reader-meter{ height:3px; background:#1b2f29; border-radius:99px; overflow:hidden; margin:0 0 4px; }
+#vatc .reader-meter > i{ display:block; height:100%; background:var(--green); width:0; }
+#vatc .reader-prog{ font-size:11px; color:var(--muted); text-align:center; font-family:var(--fm); }
+#vatc .reader .pdfsrcnote{
+  position:static; padding:2px 0 4px; font-size:11px; line-height:1.3;
+  background:transparent; border:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+#vatc .reader-toc{ position:absolute; inset:0; z-index:6; display:flex; align-items:flex-end; }
+#vatc .reader-toc[hidden]{ display:none; }
+#vatc .reader-toc-bg{ position:absolute; inset:0; background:rgba(0,0,0,.55); border:0; }
+#vatc .reader-sheet{
+  position:relative; z-index:1; width:100%; max-height:min(86%, 640px);
+  background:#0c1614; border-radius:16px 16px 0 0; border-top:1px solid var(--line);
+  display:flex; flex-direction:column; padding:8px 12px calc(12px + env(safe-area-inset-bottom));
+}
+#vatc .reader-sheet-h{
+  display:flex; align-items:center; justify-content:space-between;
+  font-family:var(--fd); letter-spacing:.14em; color:var(--green); text-transform:uppercase;
+}
+#vatc .reader-sheet input[type="search"]{
+  width:100%; margin:8px 0; min-height:48px; border-radius:10px;
+  border:1px solid var(--line); background:#070d0c; color:var(--text);
+  font-family:var(--fm); font-size:16px; padding:0 12px;
+}
+#vatc .reader-list{ list-style:none; overflow:auto; min-height:0; max-height:58vh; }
+#vatc .reader-sec{
+  padding:14px 4px 4px; font-family:var(--fd); letter-spacing:.12em;
+  text-transform:uppercase; font-size:11px; color:var(--amber);
+}
+#vatc .reader-item{ display:flex; align-items:stretch; gap:8px; border-bottom:1px solid var(--line); }
+#vatc .reader-item[hidden]{ display:none; }
+#vatc .reader-item.is-current{ background:rgba(57,240,160,.08); }
+#vatc .reader-item.is-done .reader-num{ color:#04150d; background:var(--green); border-color:var(--green); }
+#vatc .reader-jump{
+  flex:1; min-height:52px; min-width:0; display:flex; gap:10px; align-items:center;
+  background:transparent; border:0; color:var(--text); text-align:left; padding:8px 4px; cursor:pointer;
+}
+#vatc .reader-num{
+  flex:none; width:36px; height:36px; border-radius:8px; border:1px solid var(--line);
+  display:grid; place-items:center; font-family:var(--fd); color:var(--green);
+}
+#vatc .reader-it{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+#vatc .reader-it b{ font-weight:500; font-size:12px; color:var(--green); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#vatc .reader-it span{ font-size:14px; color:var(--text); }
+#vatc .reader-tick{ display:grid; place-items:center; min-width:48px; }
+#vatc .reader-tick input{ width:22px; height:22px; accent-color:#39f0a0; }
+#vatc .pdfsheet{ background:#fff; }
+#vatc .pdfsheet.is-loading{
+  width:min(100%, 900px); aspect-ratio:8.5 / 11; min-height:240px;
+  background:#f4f1ea; margin-left:auto; margin-right:auto;
+}
+#vatc .pdfsheet.is-loading canvas{ opacity:0; }
+#vatc .pdfsheet.is-loading::before{
+  content:''; position:absolute; z-index:1; left:10%; right:10%; top:14%; height:8px; border-radius:4px;
+  background:rgba(20,40,32,.10); pointer-events:none;
+  box-shadow:0 22px 0 rgba(20,40,32,.08), 0 44px 0 rgba(20,40,32,.08), 0 66px 0 rgba(20,40,32,.06), 0 96px 0 rgba(20,40,32,.05);
+}
+@keyframes reader-turn-next{ from{ transform:translateX(22%); opacity:.4; } to{ transform:none; opacity:1; } }
+@keyframes reader-turn-prev{ from{ transform:translateX(-22%); opacity:.4; } to{ transform:none; opacity:1; } }
+#vatc .pdfsheet.turn-next{ animation:reader-turn-next .28s ease; }
+#vatc .pdfsheet.turn-prev{ animation:reader-turn-prev .28s ease; }
+#vatc .reader-resume{
+  width:100%; text-align:left; margin:0 0 10px; padding:12px 14px; min-height:64px;
+  border-radius:12px; border:1px solid var(--green2); background:rgba(57,240,160,.08);
+  color:var(--text); cursor:pointer; display:flex; flex-direction:column; gap:3px;
+}
+#vatc .reader-resume-k{ font-family:var(--fd); letter-spacing:.12em; color:var(--green); font-size:12px; }
+#vatc .reader-resume-t{ font-size:15px; }
+#vatc .reader-resume-p{ font-size:11px; color:var(--muted); font-family:var(--fm); }
 /* ===== v0.8.18 brief-polish ===== */
 #vatc .seg{ max-width:100%; }
 #vatc .seg button{ min-height:40px; }
@@ -1060,7 +1189,7 @@
 <script>
 (function(){
   const root=document.getElementById('app');
-  const APP_VER='0.8.57'; /* station-build */
+  const APP_VER='0.8.58'; /* learn-reader */
   const I={
     radar:'<svg viewBox="0 0 24 24" fill="none" stroke="#39f0a0" stroke-width="1.6"><path d="M19.07 4.93A10 10 0 1 0 22 12"/><path d="M12 12 19 5"/><circle cx="12" cy="12" r="1.6" fill="#39f0a0"/></svg>',
     home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',
@@ -4571,6 +4700,8 @@
       :{pos:S.pos, rfcTopic:S.rfcTopic, cite:rawCite, from:(opts.from||'acad'), learnMode:S.learnMode, trainMode:S.trainMode, scroll:(smNow&&smNow.scrollTop)||0};
     // Every checklist cite click: clear stale Find hits / in-flight scan so 2nd+ cites re-jump.
     resetCitePdfFind();
+    if((lr.from||'acad')==='acad') saveLearnRead(lr.pos, lr.rfcTopic, rawCite);
+    readerTurn=opts.turn==='next'||opts.turn==='prev'?opts.turn:'';
     set({tab:'learn', learnMode:'acad', pub, pubPage:page, pubQ:needle, pubGuessNote:guessNote, pubCiteLab:ban.lab, pubCiteQuote:ban.quote, pubPreferPage:page, pubCiteSec:info.sec||'', learnReturn:lr, learnBlockedNote:'', lkFocus:false, refQ:''});
   }
   function acadTopicRefs(pos, topicN){
@@ -4593,7 +4724,53 @@
     if(n<0 || n>=pack.refs.length) return;
     const r=pack.refs[n];
     S.pos=lr.pos; S.rfcTopic=lr.rfcTopic;
-    openLearnCite(r[0], {title:r[1]||''});
+    openLearnCite(r[0], {title:r[1]||'', turn:delta>0?'next':'prev'});
+  }
+  const LEARN_READ_KEY='vatc.learnRead.v1';
+  function loadLearnRead(){
+    try{ const o=JSON.parse(localStorage.getItem(LEARN_READ_KEY)||'{}'); return (o && typeof o==='object')?o:{}; }catch(_){ return {}; }
+  }
+  function saveLearnRead(pos, topic, cite){
+    if(!pos || !cite) return;
+    const all=loadLearnRead();
+    all[pos]={topic:topic||0, cite:String(cite)};
+    try{ localStorage.setItem(LEARN_READ_KEY, JSON.stringify(all)); }catch(_){}
+  }
+  function learnResumeFor(pos){
+    const e=loadLearnRead()[pos];
+    if(!e || !e.cite) return null;
+    const pack=acadTopicRefs(pos, e.topic);
+    if(!pack) return null;
+    const i=pack.refs.findIndex(r=>String(r[0])===String(e.cite));
+    if(i<0) return null;
+    return {topic:e.topic, cite:e.cite, title:pack.refs[i][1]||'', i:i, tot:pack.refs.length};
+  }
+  function posCiteProgress(pos){
+    const list=(syllabusFor(pos).list)||[];
+    let done=0, tot=0;
+    list.forEach(T=>{
+      const refs=(T.refs||[]).filter(r=>r && r[2]!=='hdr' && r[2]!=='blocked');
+      tot+=refs.length;
+      done+=refs.filter(r=>S.rfcChk[acadRefKey(T, r[0])]).length;
+    });
+    return {done, tot};
+  }
+  function learnResumeHTML(){
+    const e=learnResumeFor(S.pos);
+    if(!e) return '';
+    const p=posCiteProgress(S.pos);
+    return `<button type="button" class="reader-resume" data-action="learnresume"><span class="reader-resume-k">CONTINUE · ${e.i+1}/${e.tot}</span><span class="reader-resume-t">${escTxt(e.title||e.cite)}</span><span class="reader-resume-p">${p.done}/${p.tot} marked in this position</span></button>`;
+  }
+  function jumpLearnCite(i){
+    const lr=S.learnReturn; if(!lr) return;
+    const pack=acadTopicRefs(lr.pos, lr.rfcTopic); if(!pack) return;
+    i=Math.max(0, Math.min(pack.refs.length-1, i|0));
+    let cur=pack.refs.findIndex(r=>String(r[0])===String(lr.cite||''));
+    if(cur<0) cur=0;
+    if(i===cur) return;
+    const r=pack.refs[i]; if(!r) return;
+    S.pos=lr.pos; S.rfcTopic=lr.rfcTopic;
+    openLearnCite(r[0], {title:r[1]||'', turn:i>cur?'next':'prev'});
   }
   function leavePdfToLearn(){
     const lr=S.learnReturn||{};
@@ -5127,7 +5304,7 @@ function vectorAnswerHTML(query, hits){
       const head=pack.demo
         ?`<div class="qmeta"><span class="pill warn">ACAD · ${posLab} (SAMPLE)</span><span class="muted" style="font-size:10px">Topics → checklist → PDF cite</span></div>`
         :`<div class="muted" style="font-size:10px;margin:0 0 8px">Topics → checklist → PDF cite</div>`;
-      return `${demoBanner}${qzAttachHTML(S.pos)}${head}
+      return `${demoBanner}${learnResumeHTML()}${qzAttachHTML(S.pos)}${head}
         ${cards}`;
     }
     const isHdr=r=>r && r[2]==='hdr';
@@ -5165,7 +5342,7 @@ function vectorAnswerHTML(query, hits){
     }).join('');
     const refDd=`<label class="cite-dd-wrap"><span class="muted">REFS</span><select class="cite-dd" data-action="citesel" data-n="${T.n}" aria-label="All references"><option value="">Jump to reference…</option>${refOpts}</select></label>`;
     /* Topic detail: AA chips + refs dropdown stay reachable; Topics button returns to list */
-    return `${demoBanner}<div class="lesson"><div class="lh"><div class="lt"><span class="rfc-n">${T.n}</span> <span class="rfc-acad">${T.id}</span><span class="muted rfc-prog" data-topic="${T.n}">${T.towerPaper?`${done}/${trackedRefs.length}${citeRefs.length>trackedRefs.length?` · ${citeRefs.length-trackedRefs.length} blocked`:""}`:`${done}/${citeRefs.length}`}</span>${mkDoneHTML(tk)}${profileTestBox(T)}</div><button class="mc" data-action="rfclist">Topics</button></div>
+    return `${demoBanner}${learnResumeHTML()}<div class="lesson"><div class="lh"><div class="lt"><span class="rfc-n">${T.n}</span> <span class="rfc-acad">${T.id}</span><span class="muted rfc-prog" data-topic="${T.n}">${T.towerPaper?`${done}/${trackedRefs.length}${citeRefs.length>trackedRefs.length?` · ${citeRefs.length-trackedRefs.length} blocked`:""}`:`${done}/${citeRefs.length}`}</span>${mkDoneHTML(tk)}${profileTestBox(T)}</div><button class="mc" data-action="rfclist">Topics</button></div>
         <div class="rfc-tt rfc-tt-slim">${T.full}</div>
         <div class="muted" style="font-size:10px;margin:0 0 8px;line-height:1.35">${T.req}</div>
         <div class="learn-sticky">${aaChips}${refDd}</div>
@@ -5231,6 +5408,19 @@ function vectorAnswerHTML(query, hits){
     if(profileOn() && String(k||'').indexOf('topic:')===0){ const T=topicFromKey(k); on=!!(T&&topicLessonsOn(T)); }
     return `<label class="mkdone"><input type="checkbox" data-action="mkdone" data-k="${escTxt(k)}"${on?' checked':''}> Mark complete</label>`;
   }
+  function paintReaderProg(){
+    const el=document.querySelector('#vatc .reader-prog');
+    if(!el) return;
+    const pos=el.getAttribute('data-pos')||S.pos;
+    const topic=+(el.getAttribute('data-topic')||0);
+    const pack=acadTopicRefs(pos, topic);
+    const p=posCiteProgress(pos);
+    let td=0, tt=0;
+    if(pack){ tt=pack.refs.length; td=pack.refs.filter(r=>S.rfcChk[acadRefKey(pack.T, r[0])]).length; }
+    el.textContent=td+'/'+tt+' this ACAD · '+p.done+'/'+p.tot+' '+String(PN[pos]||pos||'').toUpperCase();
+    const bar=document.getElementById('readermeter');
+    if(bar) bar.style.width=(p.tot?Math.round(p.done/p.tot*100):0)+'%';
+  }
   /* Update every check-off for key k in place (no re-render → no scroll jump) */
   function syncChk(k){
     const on=!!S.rfcChk[k];
@@ -5238,7 +5428,8 @@ function vectorAnswerHTML(query, hits){
       if(el.dataset.k!==k) return;
       if(el.classList.contains('rfc-check')){ el.classList.toggle('on',on); el.textContent=on?'✓':''; }
       if(el.classList.contains('rfc-item')) el.classList.toggle('on',on);
-      if(el.matches('input[data-action="mkdone"]')) el.checked=on;
+      if(el.matches && el.matches('input[data-action="mkdone"]')) el.checked=on;
+      if(el.closest){ const row=el.closest('.reader-item'); if(row) row.classList.toggle('is-done', on); }
     });
     const m=/^(?:tower-paper:)?(\d+):/.exec(String(k||''));
     if(m){
@@ -5249,6 +5440,7 @@ function vectorAnswerHTML(query, hits){
         document.querySelectorAll('#vatc .rfc-prog[data-topic="'+n+'"]').forEach(sp=>{ sp.textContent=done+'/'+refs.length+(T.towerPaper&&T.refs.some(r=>r[2]==='blocked')?' · '+T.refs.filter(r=>r[2]==='blocked').length+' blocked':''); });
       }
     }
+    paintReaderProg();
   }
   function markRfcChk(k, on){
     if(!k) return;
@@ -9163,8 +9355,13 @@ function vectorAnswerHTML(query, hits){
     if(!p||!p.plate) return '';
     return `<div class="plate-meta" style="font-size:11px;margin:2px 0 6px"><b>${escTxt(p.lab)}</b> <span class="muted">· ${escTxt(p.amdt)} · d-TPP cycle ${FLIP_CYCLE} · </span><a class="muted" style="color:#8a8f98" href="${escTxt(p.src)}" target="_blank" rel="noopener">faa.gov source</a><div class="muted" style="font-size:10px">${escTxt(FLIP_NOTE)}</div></div>`;
   }
-  let pdfDoc=null, pdfSrc='', pdfHits=[], pdfHitI=0, pdfTextIndex=null, pdfDrawGen=0, pdfFindGen=0, pdfHlGen=0, pdfHlTask=null;
+  let pdfDoc=null, pdfSrc='', pdfHits=[], pdfHitI=0, pdfTextIndex=null, pdfDrawGen=0, pdfFindGen=0, pdfHlGen=0, pdfHlTask=null, pdfRenderTask=null;
   let pdfZoom=1, pdfZoomTouched=false, pdfZoomKey='', pdfFocusFit='';
+  let readerTurn='', readerImmersive=false;
+  try{
+    const savedZoom=parseFloat(localStorage.getItem('vatc.learnZoom')||'');
+    if(savedZoom>=0.75 && savedZoom<=2.25){ pdfZoom=savedZoom; pdfZoomTouched=true; }
+  }catch(_){}
   function pubShelfHTML(){
     const editionBlock=(p)=>{
       const secs=pubSectionsFor(p.id);
@@ -9314,6 +9511,40 @@ function vectorAnswerHTML(query, hits){
       learnReturn:keepLearn||null });
   }
 
+  function learnReaderBits(pack){
+    const cite=String((S.learnReturn&&S.learnReturn.cite)||'');
+    let i=pack.refs.findIndex(r=>String(r[0])===cite);
+    if(i<0) i=0;
+    const tot=pack.refs.length;
+    const cur=pack.refs[i]||[cite,''];
+    const labText=String(cur[1]||cur[0]||'');
+    const key=acadRefKey(pack.T, cur[0]);
+    const pos=S.learnReturn.pos||S.pos;
+    const posLab=String(PN[pos]||pos||'').toUpperCase();
+    const topicDone=pack.refs.filter(r=>S.rfcChk[acadRefKey(pack.T, r[0])]).length;
+    const posP=posCiteProgress(pos);
+    const pct=posP.tot?Math.round(posP.done/posP.tot*100):0;
+    const turn=readerTurn==='next'?' turn-next':readerTurn==='prev'?' turn-prev':'';
+    readerTurn='';
+    let ix=-1;
+    const rows=(pack.allRefs||pack.refs).map(r=>{
+      if(!r) return '';
+      if(r[2]==='hdr') return `<li class="reader-sec">${escTxt(String(r[0]||'').replace(/^ACAD-/,''))} ${escTxt(r[1]||'')}</li>`;
+      if(r[2]==='blocked') return '';
+      ix++;
+      const on=!!S.rfcChk[acadRefKey(pack.T, r[0])];
+      const k=acadRefKey(pack.T, r[0]);
+      const hay=escTxt(((ix+1)+' '+(r[0]||'')+' '+(r[1]||'')).toLowerCase());
+      return `<li class="reader-item${ix===i?' is-current':''}${on?' is-done':''}" data-q="${hay}"><button type="button" class="reader-jump" data-action="citejump" data-i="${ix}"><span class="reader-num">${ix+1}</span><span class="reader-it"><b>${escTxt(r[0]||'')}</b><span>${escTxt(r[1]||'')}</span></span></button><label class="reader-tick"><input type="checkbox" data-action="mkdone" data-k="${escTxt(k)}"${on?' checked':''} aria-label="Mark complete"></label></li>`;
+    }).join('');
+    const prevDis=i<=0?' disabled':'';
+    const nextDis=i>=tot-1?' disabled':'';
+    const z=Math.round((pdfZoom||1)*100);
+    const top=`<div class="reader-chrome reader-top"><div class="reader-toprow"><button type="button" class="reader-btn" data-action="findback" title="Back to Learn checklist" aria-label="Back">←</button><div class="reader-kicker"><span class="citestep-lab">${escTxt(labText)}</span><span class="reader-count">${i+1}/${tot} · ${escTxt(cur[0]||'')}</span></div><button type="button" class="reader-btn pdfz" data-action="pdfzoomout" title="Zoom out" aria-label="Zoom out">−</button><button type="button" class="reader-btn pdfz" data-action="pdfzoomin" title="Zoom in" aria-label="Zoom in">+</button></div><div class="reader-toprow"><button type="button" class="reader-btn reader-step" data-action="citeprev"${prevDis}>PREV</button><button type="button" class="reader-btn reader-step" data-action="citenext"${nextDis}>NEXT</button><button type="button" class="reader-btn" data-action="readertoc">REFS</button></div><div class="reader-toprow"><button type="button" class="reader-btn" data-action="pdfprev" aria-label="Previous publication page">‹</button><span class="pdfpg" id="pdfpglbl">—</span><span class="reader-zlab" id="readerzlab">${z}%</span><button type="button" class="reader-btn" data-action="pdfnext" aria-label="Next publication page">›</button></div>${mkDoneHTML(key)}<input id="pdffind" type="hidden" value="${escTxt(S.pubQ||'')}"><span class="muted" id="pdfhits" style="display:none"></span></div>`;
+    const foot=`<div class="reader-chrome reader-foot"><div class="reader-tip" id="readertip" hidden></div><div class="reader-meter"><i id="readermeter" style="width:${pct}%"></i></div><input type="range" class="reader-scrub" id="readerscrub" min="0" max="${Math.max(0,tot-1)}" value="${i}" aria-label="Section scrubber"><div class="reader-prog" data-pos="${escTxt(pos)}" data-topic="${pack.T.n}">${topicDone}/${tot} this ACAD · ${posP.done}/${posP.tot} ${escTxt(posLab)}</div></div>`;
+    const toc=`<div class="reader-toc" id="readertoc" hidden><button type="button" class="reader-toc-bg" data-action="readertocclose" aria-label="Close contents"></button><div class="reader-sheet" role="dialog" aria-label="Contents"><div class="reader-sheet-h"><span>Contents</span><button type="button" class="reader-btn" data-action="readertocclose">Done</button></div><input type="search" id="readertocq" placeholder="Search number or title" autocomplete="off" aria-label="Search sections"><ol class="reader-list">${rows}</ol></div></div>`;
+    return {top, foot, toc, turn};
+  }
 function pdfPaneHTML(){
     if(!S.pub) return '';
     const p=pubById(S.pub)||PUBS[0];
@@ -9322,31 +9553,10 @@ function pdfPaneHTML(){
     const learnCite=!!S.learnReturn;
     const backTitle=learnCite?(S.learnReturn.from==='fc'?'Back to flashcards':S.learnReturn.from==='test'?'Back to test':'Back to Learn checklist'):'Back to hits';
     let citeStep='';
+    let readerBits=null;
     if(learnCite && S.learnReturn.from!=='fc'){
       const pack=acadTopicRefs(S.learnReturn.pos, S.learnReturn.rfcTopic);
-      if(pack){
-        const cite=String(S.learnReturn.cite||'');
-        let i=pack.refs.findIndex(r=>String(r[0])===cite);
-        if(i<0) i=0;
-        const at=i+1, tot=pack.refs.length;
-        const prevDis=i<=0?' disabled':'';
-        const nextDis=i>=tot-1?' disabled':'';
-        const cur=pack.refs[i]||[cite,''];
-        const lab=(S.pubCiteLab||(cur[0]+(cur[1]?' · '+cur[1]:'')));
-        const aaHdrs=(pack.allRefs||[]).filter(r=>r&&r[2]==='hdr');
-        const aaChips=aaHdrs.map(h=>{
-          let jump='', seen=false;
-          (pack.allRefs||[]).forEach(r=>{
-            if(r&&r[2]==='hdr'){ seen=(r[0]===h[0]); }
-            else if(seen && !jump) jump=String(r[0]||'');
-          });
-          if(!jump) return '';
-          const title=(pack.refs.find(r=>r[0]===jump)||['',''])[1]||'';
-          return `<button type="button" class="chip aa-chip" data-action="citeaa" data-cite="${escTxt(jump).replace(/"/g,'&quot;')}" data-title="${escTxt(title).replace(/"/g,'&quot;')}">${escTxt(String(h[0]).replace(/^ACAD-/,''))}</button>`;
-        }).join('');
-        const opts=pack.refs.map((r,ix)=>`<option value="${escTxt(r[0]).replace(/"/g,'&quot;')}" ${ix===i?'selected':''}>${escTxt(r[0])} · ${escTxt(r[1]||'')}</option>`).join('');
-        citeStep=`<div class="citestep"><button type="button" class="btn-ghost" data-action="citeprev"${prevDis}>PREV</button><span class="muted">${at}/${tot}</span><button type="button" class="btn-ghost" data-action="citenext"${nextDis}>NEXT</button><label class="cite-dd-wrap"><span class="muted">REFS</span><select class="cite-dd" data-action="citesel" aria-label="All references">${opts}</select></label>${aaChips?`<div class="aa-nav citestep-aa">${aaChips}</div>`:''}<span class="citestep-lab">${escTxt(lab)}</span>${mkDoneHTML(pack.T.n+':'+cur[0])}</div>`;
-      }
+      if(pack) readerBits=learnReaderBits(pack);
     }
     // Learn ACAD cite: clean PDF-only (no FIND / tables bar). Reference keeps FIND + dropdowns.
     const findBits=learnCite?'':`<input id="pdffind" placeholder="Find in this pub (Enter / Shift+Enter)" autocomplete="off" spellcheck="false"><button class="btn-ghost" data-action="pdffindgo">FIND</button><span class="muted" id="pdfhits"></span>`;
@@ -9366,8 +9576,12 @@ function pdfPaneHTML(){
         <button class="btn-ghost" data-action="pdfclose">CLOSE</button>
       </div>`;
     const note=`<div id="pdfsrcnote" class="pdfsrcnote" role="status" aria-live="polite" hidden></div>`;
-    const stage=`<div class="pdfstage"><div class="pdfsheet" id="pdfsheet"><canvas id="pdfcanvas"></canvas><div id="pdftext" class="pdftext"></div></div></div>`;
-    /* Learn cite: page sits under the card header. Viewer controls and the verify note follow the page. */
+    const sheetCls='pdfsheet is-loading'+(readerBits?readerBits.turn:'');
+    const stage=`<div class="pdfstage"><div class="${sheetCls}" id="pdfsheet"><canvas id="pdfcanvas"></canvas><div id="pdftext" class="pdftext"></div></div></div>`;
+    if(readerBits){
+      const foot=readerBits.foot.replace('<div class="reader-chrome reader-foot">','<div class="reader-chrome reader-foot">'+note);
+      return `<div class="pdfbox learn-cite reader${readerImmersive?' is-immersive':''}">${readerBits.top}${secBan}${stage}${foot}${readerBits.toc}</div>`;
+    }
     if(learnCite) return `<div class="pdfbox learn-cite">${guess}${secBan}${citeStep}${stage}${bar}${note}</div>`;
     return `<div class="pdfbox">${guess}${secBan}${citeStep}${tblBits}${bar}${note}${stage}</div>`;
   }
@@ -9525,30 +9739,35 @@ function pdfPaneHTML(){
     if(!n) return null;
     return {top, bottom, left, right, width:right-left, height:bottom-top};
   }
+  function readerPad(stage){
+    const root=stage && stage.closest ? stage.closest('.reader') : null;
+    if(!root || root.classList.contains('is-immersive')) return 16;
+    const pad=parseFloat(stage.style && stage.style.paddingTop)||0;
+    return Math.max(16, pad+8);
+  }
+  /* Scroll the cited lines under the chrome. Never pad the sheet: a margin
+     shows the dark stage as a black gap above the page. */
   function placeSourceBand(stage, spans){
     if(!stage || !stage.getBoundingClientRect) return;
     const sheet=document.getElementById('pdfsheet');
     if(sheet && sheet.style) sheet.style.marginTop='0px';
-    let band=sourceBand(spans);
-    let sr=stage.getBoundingClientRect();
-    if(!band || !(sr.height>40)) return;
-    const tall=band.height>sr.height*0.72;
-    if(!tall && stage.scrollHeight<=stage.clientHeight+4 && sheet && sheet.style){
-      const mid=(band.top+band.bottom)/2;
-      const want=sr.top+sr.height*0.42;
-      const shift=Math.round(want-mid);
-      if(shift>12 && shift<sr.height){
-        sheet.style.marginTop=shift+'px';
-        band=sourceBand(spans)||band;
-        sr=stage.getBoundingClientRect();
-      }
-    }
-    if(tall){
-      stage.scrollTop += (band.top-sr.top) - Math.max(16, sr.height*0.12);
-    } else {
-      stage.scrollTop += ((band.top+band.bottom)/2) - (sr.top+sr.height*0.42);
-    }
-    stage.scrollLeft += ((band.left+band.right)/2) - (sr.left+sr.width/2);
+    const canvas=document.getElementById('pdfcanvas');
+    if(!canvas || !canvas.getBoundingClientRect) return;
+    const cr=canvas.getBoundingClientRect();
+    if(!(cr.height>40) || !(cr.width>40)) return;
+    const band=sourceBand(spans);
+    if(!band || !(band.height>0) || !(band.width>0)) return;
+    const onPage=band.bottom>cr.top+2 && band.top<cr.bottom-2 && band.right>cr.left+2 && band.left<cr.right-2;
+    if(!onPage) return;
+    const sr=stage.getBoundingClientRect();
+    if(!(sr.height>40)) return;
+    stage.scrollTop += (band.top-sr.top) - readerPad(stage);
+    if(band.width<sr.width*0.92) stage.scrollLeft += ((band.left+band.right)/2) - (sr.left+sr.width/2);
+  }
+  function placeSourceBandSoon(stage, spans, gen){
+    const run=()=>{ if(gen!=null && gen!==pdfDrawGen) return; placeSourceBand(stage, spans); };
+    run();
+    if(typeof requestAnimationFrame==='function') requestAnimationFrame(run);
   }
   function maybeReadableZoom(stage, spans){
     if(!stage || !stage.dataset) return;
@@ -9568,25 +9787,50 @@ function pdfPaneHTML(){
   function sourceNote(kind, text){
     const note=document.getElementById('pdfsrcnote');
     if(!note) return;
-    if(!kind){ note.hidden=true; note.textContent=''; note.className='pdfsrcnote'; return; }
+    if(!kind){ note.hidden=true; note.textContent=''; note.className='pdfsrcnote'; const reader=document.querySelector('#vatc .reader'); if(reader) syncReaderInsets(reader); return; }
     note.hidden=false;
     note.className='pdfsrcnote '+(kind==='hit'?'is-hit':'is-verify');
     note.textContent=text;
+    const reader=document.querySelector('#vatc .reader');
+    if(reader && typeof syncReaderInsets==='function') syncReaderInsets(reader);
   }
+  function markPdfLoading(on){
+    const sheet=document.getElementById('pdfsheet');
+    const canvas=document.getElementById('pdfcanvas');
+    if(sheet && sheet.classList) sheet.classList.toggle('is-loading', !!on);
+    if(canvas && canvas.style) canvas.style.opacity=on?'0':'1';
+  }
+  /* One draw owns the canvas. A newer section cancels the in-flight render
+     before the bitmap is resized, so a stale task cannot clear the page to
+     the dark stage or paint after the latest section. */
   async function pdfDraw(){
     if(!pdfDoc) return;
     const canvas=document.getElementById('pdfcanvas'); if(!canvas) return;
     const n=pdfDoc.numPages;
     S.pubPage=Math.min(Math.max(1,S.pubPage||1), n);
+    const pageNum=S.pubPage;
     const gen=++pdfDrawGen;
     const hlGen=++pdfHlGen;
+    const prev=pdfRenderTask;
+    pdfRenderTask=null;
+    if(prev && prev.cancel){ try{ prev.cancel(); }catch(_){} }
     if(pdfHlTask && pdfHlTask.cancel){ try{ pdfHlTask.cancel(); }catch(_){} pdfHlTask=null; }
-    const page=await pdfDoc.getPage(S.pubPage);
+    if(prev && prev.promise){ try{ await prev.promise; }catch(_){} }
     if(gen!==pdfDrawGen) return;
+    markPdfLoading(true);
+    let page;
+    try{ page=await pdfDoc.getPage(pageNum); }
+    catch(err){ if(gen!==pdfDrawGen) return; throw err; }
+    if(gen!==pdfDrawGen) return;
+    const live=document.getElementById('pdfcanvas');
+    if(!live || live!==canvas) return;
     const sheet=canvas.parentElement;
     const stage=(sheet && sheet.classList && sheet.classList.contains('pdfsheet')) ? sheet.parentElement : sheet;
+    if(sheet && sheet.style) sheet.style.marginTop='0px';
+    if(stage && stage.closest) syncReaderInsets(stage.closest('.reader'));
+    if(stage){ stage.scrollTop=0; stage.scrollLeft=0; }
     const maxW=Math.max(280, Math.min(900, (stage&&stage.clientWidth)||720));
-    const zkey=(S.pub||'')+'|'+(S.pubPage||'')+'|'+((S.pubHl&&S.pubHl.sec)||'');
+    const zkey=(S.pub||'')+'|'+(pageNum||'')+'|'+((S.pubHl&&S.pubHl.sec)||'');
     if(pdfZoomKey!==zkey){
       pdfZoomKey=zkey;
       if(!pdfZoomTouched) pdfZoom=1;
@@ -9598,15 +9842,28 @@ function pdfPaneHTML(){
     const vp0=page.getViewport({scale:1});
     const cssScale=(maxW/vp0.width)*pdfZoom;
     const cssVp=page.getViewport({scale:cssScale});
+    if(gen!==pdfDrawGen) return;
     canvas.width=Math.floor(cssVp.width*dpr);
     canvas.height=Math.floor(cssVp.height*dpr);
     canvas.style.width=cssVp.width+'px';
     canvas.style.height=cssVp.height+'px';
-    const ctx=canvas.getContext('2d');
-    await page.render({canvasContext:ctx, viewport:cssVp, transform:[dpr,0,0,dpr,0,0]}).promise;
+    const ctx=canvas.getContext('2d',{alpha:false}) || canvas.getContext('2d');
+    if(!ctx) throw new Error('canvas');
+    const task=page.render({canvasContext:ctx, viewport:cssVp, transform:[dpr,0,0,dpr,0,0]});
+    pdfRenderTask=task;
+    try{ await task.promise; }
+    catch(err){
+      if(gen!==pdfDrawGen) return;
+      if(/cancel/i.test(String(err&&(err.name||err.message)||err||''))) return;
+      throw err;
+    }
     if(gen!==pdfDrawGen) return;
+    if(pdfRenderTask===task) pdfRenderTask=null;
+    markPdfLoading(false);
     const lab=document.getElementById('pdfpglbl');
-    if(lab) lab.textContent=S.pubPage+' / '+n;
+    if(lab) lab.textContent=pageNum+' / '+n;
+    const zlab=document.getElementById('readerzlab');
+    if(zlab) zlab.textContent=Math.round((pdfZoom||1)*100)+'%';
     await paintPdfTextLayer(page, cssVp, gen, hlGen);
   }
   async function paintPdfTextLayer(page, cssVp, gen, hlGen){
@@ -9658,11 +9915,11 @@ function pdfPaneHTML(){
       });
       textDiv.tabIndex=0;
       textDiv.setAttribute('role','group');
-      textDiv.setAttribute('aria-label', match.extended?'Highlighted source passage':'Highlighted source heading');
-      sourceNote('hit', match.extended?'Source passage highlighted':'Source heading highlighted');
+      textDiv.setAttribute('aria-label', 'Cited paragraph');
+      sourceNote('hit', 'Cited paragraph');
       const stage=document.querySelector('#vatc .pdfstage');
       const spans=match.items.map(i=>divs[i]).filter(sp=>sp&&sp.getBoundingClientRect);
-      placeSourceBand(stage, spans);
+      placeSourceBandSoon(stage, spans, gen);
       maybeReadableZoom(stage, spans);
     });
   }
@@ -9869,9 +10126,82 @@ function pdfPaneHTML(){
     if(out) out.innerHTML=askResultHTML(r,inp.value);
   }
 
+  function syncReaderInsets(root){
+    if(!root || !root.querySelector) return;
+    const stage=root.querySelector('.pdfstage');
+    if(!stage) return;
+    const top=root.querySelector('.reader-top');
+    const foot=root.querySelector('.reader-foot');
+    const hide=root.classList.contains('is-immersive');
+    const prev=parseFloat(stage.style.paddingTop)||0;
+    const next=hide?0:(top?top.offsetHeight:0);
+    const prevB=parseFloat(stage.style.paddingBottom)||0;
+    const nextB=hide?0:(foot?foot.offsetHeight:0);
+    stage.style.paddingTop=next+'px';
+    stage.style.paddingBottom=nextB+'px';
+    if(prev!==next) stage.scrollTop += prev-next;
+  }
+  function bindReader(){
+    const root=document.querySelector('#vatc .reader');
+    if(!root || typeof root.querySelector!=='function') return;
+    syncReaderInsets(root);
+    const stage=root.querySelector('.pdfstage');
+    const scrub=document.getElementById('readerscrub');
+    const tip=document.getElementById('readertip');
+    const q=document.getElementById('readertocq');
+    if(q) q.addEventListener('input', ()=>{
+      const n=String(q.value||'').toLowerCase().trim();
+      root.querySelectorAll('.reader-item').forEach(li=>{
+        const hay=li.getAttribute('data-q')||'';
+        li.hidden=!!(n && hay.indexOf(n)<0);
+      });
+    });
+    if(scrub && tip){
+      const items=root.querySelectorAll('.reader-item');
+      const show=()=>{
+        const i=+scrub.value||0;
+        const li=items[i];
+        const name=li?((li.querySelector('.reader-it span')||{}).textContent||''):'';
+        const cite=li?((li.querySelector('.reader-it b')||{}).textContent||''):'';
+        tip.hidden=false;
+        tip.textContent=(i+1)+'/'+items.length+'  '+(name||cite);
+        const max=Math.max(1, +scrub.max||1);
+        tip.style.left=((+scrub.value||0)/max*100)+'%';
+      };
+      scrub.addEventListener('pointerdown', show);
+      scrub.addEventListener('input', show);
+      scrub.addEventListener('change', ()=>{ tip.hidden=true; jumpLearnCite(+scrub.value||0); });
+      scrub.addEventListener('pointerup', ()=>{ tip.hidden=true; });
+      scrub.addEventListener('pointercancel', ()=>{ tip.hidden=true; });
+    }
+    if(!stage || !stage.addEventListener) return;
+    let sx=0, sy=0, t0=0, down=false, lock=null;
+    stage.addEventListener('pointerdown', e=>{
+      if(e.pointerType==='mouse' && e.button!==0) return;
+      down=true; lock=null; sx=e.clientX; sy=e.clientY; t0=Date.now();
+    });
+    stage.addEventListener('pointermove', e=>{
+      if(!down || lock) return;
+      const dx=e.clientX-sx, dy=e.clientY-sy;
+      if(Math.abs(dx)<14 && Math.abs(dy)<14) return;
+      lock=Math.abs(dx)>Math.abs(dy)*1.2?'x':'y';
+    });
+    stage.addEventListener('pointerup', e=>{
+      if(!down) return;
+      down=false;
+      const dx=e.clientX-sx, dy=e.clientY-sy;
+      if(lock==='x' && Math.abs(dx)>64 && Date.now()-t0<800){ stepLearnCite(dx<0?1:-1); return; }
+      if(lock!=='y' && Math.abs(dx)<12 && Math.abs(dy)<12){
+        readerImmersive=!readerImmersive;
+        root.classList.toggle('is-immersive', readerImmersive);
+        syncReaderInsets(root);
+      }
+    });
+    stage.addEventListener('pointercancel', ()=>{ down=false; });
+  }
   /* Same view re-rendered (check-off, card mark, reveal…) → keep the scroll position instead of jumping to top */
   let lastViewKey='';
-  function viewKey(){ return [S.screen,S.tab,S.learnMode,S.trainMode,S.rfcTopic,S.pub,S.pos,S.fcDeck,S.aaFocus,S.rfcQi,S.qIdx,S.pIdx,S.scnIdx,S.qDone,S.crewView||'',S.crewReadId||'',(S.crewDraft&&S.crewDraft.token)||''].join('|'); }
+  function viewKey(){ return [S.screen,S.tab,S.learnMode,S.trainMode,S.rfcTopic,S.pub,S.pos,S.fcDeck,S.aaFocus,S.rfcQi,S.qIdx,S.pIdx,S.scnIdx,S.qDone,S.crewView||'',S.crewReadId||'',(S.crewDraft&&S.crewDraft.token)||'',(S.learnReturn&&S.learnReturn.cite)||'',S.pubPage||''].join('|'); }
   function render(){
     const paint=()=>{ if(globalThis.VATC_DEVICE&&VATC_DEVICE.paint) VATC_DEVICE.paint(); };
     if(S.screen==='station'||S.screen==='guide'||S.screen==='feedback'||S.screen==='log'||S.screen==='profile'){
@@ -9887,6 +10217,9 @@ function pdfPaneHTML(){
     lastViewKey=vk;
     if(S.tab==='ask'||S.tab==='reference'){ bindLookup(); bindPdf(); if(S.tab==='reference'&&!S.pub){ document.querySelectorAll('#vatc .scrollmain details.pos-acads').forEach(d=>{ d.open=false; }); } if(S.tab==='ask'||S.lkFocus){ S.lkFocus=false; setTimeout(()=>focusLookup(),20); } if(S.tab==='reference'&&(S.refQ||'').trim()) drawLookup(S.refQ); }
     if(S.tab==='learn'&&S.pub&&S.learnReturn){ bindPdf(); }
+    const host=document.getElementById('vatc');
+    if(host && host.classList) host.classList.toggle('is-reading', !!(S.tab==='learn' && S.pub && S.learnReturn && S.learnReturn.from!=='fc' && acadTopicRefs(S.learnReturn.pos, S.learnReturn.rfcTopic)));
+    bindReader();
     bindFcGroups(); if(document.getElementById('fcwr')) fcAfterPaint(); if(S.tab==='crew'){ try{ crewHydrateThumbs(); }catch(e){} }
     keepDeviceFocus(); paint();
   }
@@ -10226,6 +10559,26 @@ function pdfPaneHTML(){
     if(a==='markul'){ toggleStudyMark('ul'); return; }
     if(a==='citeprev'){ stepLearnCite(-1); return; }
     if(a==='citenext'){ stepLearnCite(1); return; }
+    if(a==='citejump'){ jumpLearnCite(+el.dataset.i); return; }
+    if(a==='learnresume'){
+      const saved=learnResumeFor(S.pos); if(!saved) return;
+      S.rfcTopic=saved.topic;
+      openLearnCite(saved.cite,{title:saved.title||''});
+      return;
+    }
+    if(a==='readertoc'){
+      const sheet=document.getElementById('readertoc'); if(!sheet) return;
+      sheet.hidden=!sheet.hidden;
+      if(!sheet.hidden){
+        const q=document.getElementById('readertocq');
+        if(q){ q.value=''; q.focus(); }
+        document.querySelectorAll('#vatc .reader-item').forEach(li=>{ li.hidden=false; });
+        const cur=document.querySelector('#vatc .reader-item.is-current');
+        if(cur && cur.scrollIntoView) cur.scrollIntoView({block:'center'});
+      }
+      return;
+    }
+    if(a==='readertocclose'){ const sheet=document.getElementById('readertoc'); if(sheet) sheet.hidden=true; return; }
     if(a==='aafocus'){ return set({aaFocus:String(el.dataset.aa||''),tab:'learn',learnMode:'acad'}); }
     if(a==='citeaa'){ const cite=el.dataset.cite||''; if(!cite) return; openLearnCite(cite,{title:el.dataset.title||''}); return; }
     if(a==='citesel'){ return; }
@@ -10276,6 +10629,8 @@ function pdfPaneHTML(){
     if(a==='pdfzoomout'||a==='pdfzoomin'){
       pdfZoomTouched=true;
       pdfZoom=Math.round(Math.min(2.25, Math.max(0.75, (pdfZoom||1)+(a==='pdfzoomin'?0.25:-0.25)))*100)/100;
+      try{ localStorage.setItem('vatc.learnZoom', String(pdfZoom)); }catch(_){}
+      const zlab=document.getElementById('readerzlab'); if(zlab) zlab.textContent=Math.round(pdfZoom*100)+'%';
       pdfDraw();
       return;
     }
@@ -10336,7 +10691,13 @@ function pdfPaneHTML(){
       if(S.screen!=='app'||(S.tab!=='reference'&&S.tab!=='ask')) return set({screen:'app',tab:'ask',lkFocus:true});
       return focusLookup();
     }
+    if(!typing && document.querySelector('#vatc .reader')){
+      if(e.key==='ArrowRight'){ e.preventDefault(); stepLearnCite(1); return; }
+      if(e.key==='ArrowLeft'){ e.preventDefault(); stepLearnCite(-1); return; }
+    }
     if(e.key==='Escape'){
+      const toc=document.getElementById('readertoc');
+      if(toc && !toc.hidden){ e.preventDefault(); toc.hidden=true; return; }
       if(S.deviceOpen){ e.preventDefault(); S.deviceOpen=false; render(); restoreAfterDevice(); return; }
       if((S.tab==='reference'||S.tab==='ask') && S.pub && document.activeElement && document.activeElement.id==='pdffind'){
         e.preventDefault(); document.activeElement.value=''; S.pubQ=''; pdfHits=[]; pdfHitI=0; const h=document.getElementById('pdfhits'); if(h)h.textContent=''; return;
