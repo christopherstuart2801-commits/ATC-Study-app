@@ -140,6 +140,7 @@
 /* v0.8.13 home-slim · v0.8.14 quizlet-3part · v0.8.15 asr-par-by-mile · v0.8.16 fac2026-sync · v0.8.17 fac2026-reader · v0.8.18 brief-polish · v0.8.19 fqr-trim · v0.8.20 fc-clean-answers · v0.8.21 fc-answer-only · v0.8.22 ask-section-jump · v0.8.23 pos-usecase · v0.8.24 fin-usecase · v0.8.25 arr-usecase · v0.8.26 flip-tpp · v0.8.27 arr-acad · v0.8.28 fc-picker */
 #vatc .stnbar{ font-family:var(--fd); font-size:12px; letter-spacing:.12em; color:var(--muted); text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 2px 10px; margin-bottom:12px; border-bottom:1px solid var(--line); }
 #vatc .pos6{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:6px; }
+#vatc .home-row:has(details[open]){ grid-column:1 / -1; }
 @media(max-width:640px){ #vatc .pos6{ grid-template-columns:1fr 1fr; } }
 #vatc .pcard.ptile{ cursor:pointer; min-height:92px; padding:12px; display:flex; flex-direction:column; justify-content:flex-end; }
 #vatc .pcard.ptile .pn{ font-size:16px; line-height:1.2; padding-right:0; }
@@ -920,14 +921,17 @@
 #vatc .skip{ position:absolute; left:8px; top:8px; z-index:70; transform:translateY(-140%); background:#e7fff4; color:#04150d; padding:8px 12px; border-radius:8px; font-size:14px; font-weight:700; }
 #vatc .skip:focus{ transform:none; }
 #vatc .home-row{ display:flex; flex-direction:column; min-width:0; }
-#vatc .prec{ margin:6px 0 0; }
+#vatc .prec-row{ display:flex; align-items:flex-start; gap:8px; margin:6px 0 0; }
+#vatc .prec{ margin:0; flex:1; min-width:0; }
 #vatc .prec > summary{ display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; min-height:32px; padding:0; border:1px solid var(--line); border-radius:8px; background:transparent; color:var(--green); font-family:var(--fd); font-size:20px; line-height:1; cursor:pointer; list-style:none; }
 #vatc .prec > summary::-webkit-details-marker{ display:none; }
 #vatc .prec[open] > summary{ border-color:var(--green); }
 #vatc .prec-body{ padding:0 0 12px; display:grid; gap:8px; max-width:420px; }
 #vatc .prec-body label{ display:block; font-size:12px; color:#c5d9cf; }
 #vatc .prec-body select,
-#vatc .prec-body input[type="date"]{ display:block; width:100%; margin-top:4px; min-height:44px; font-family:var(--sans); font-size:16px; color:var(--text); background:#102019; border:1px solid var(--line); border-radius:2px; padding:8px; }
+#vatc .prec-body input[type="date"],
+#vatc .prec-body input[type="text"]{ display:block; width:100%; margin-top:4px; min-height:44px; font-family:var(--sans); font-size:16px; color:var(--text); background:#102019; border:1px solid var(--line); border-radius:2px; padding:8px; }
+#vatc .prec-stat{ margin-top:4px; }
 #vatc .prec-note{ font-size:12px; line-height:1.4; color:#c5d9cf; margin:0; }
 #vatc .prec-note b{ color:#f4fbf7; font-weight:700; }
 #vatc .prec-err{ font-size:13px; color:#ffb4b4; min-height:0; }
@@ -1035,7 +1039,7 @@
 <script>
 (function(){
   const root=document.getElementById('app');
-  const APP_VER='0.8.53'; /* admin roster */
+  const APP_VER='0.8.54'; /* monthly currency */
   const I={
     radar:'<svg viewBox="0 0 24 24" fill="none" stroke="#39f0a0" stroke-width="1.6"><path d="M19.07 4.93A10 10 0 1 0 22 12"/><path d="M12 12 19 5"/><circle cx="12" cy="12" r="1.6" fill="#39f0a0"/></svg>',
     home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',
@@ -6763,20 +6767,41 @@ function vectorAnswerHTML(query, hits){
     const store=api.load(localStorage);
     return store.items[api.itemKey(station, pos)]||null;
   }
+  function posFormStatus(raw){
+    if(raw==='qualified'||raw==='in training') return raw==='qualified'?'qualified':'training';
+    if(raw==='training') return 'training';
+    return 'none';
+  }
+  function posStatusLabel(st){
+    if(st==='qualified') return {text:'Qualified', cls:'ok'};
+    if(st==='training') return {text:'In training', cls:'train'};
+    return {text:'Not started', cls:'dim'};
+  }
+  function posRecView(p){
+    const who=profileUser();
+    const prof=who&&(who.positions||[]).find(x=>x.code===p.k);
+    if(prof){
+      const st=posFormStatus(prof.status);
+      const hit=currencyHit(who, currencyNow(), p.k);
+      return {status:st, started:prof.trainingStartDate||'', qualified:st==='qualified'?(prof.qualifiedDate||''):'', monthHours:hit?String(hit.hours):'', signedIn:true};
+    }
+    const rec=posRecOf(S.station, p.k);
+    return {status:rec&&rec.status||'none', started:rec&&rec.started||'', qualified:rec&&rec.qualified||'', monthHours:rec&&rec.monthHours!=null?String(rec.monthHours):'', signedIn:false};
+  }
   function posRecHTML(p){
     const api=globalThis.VATC_POSREC;
     const key=(S.station||'KNFG')+':'+p.k;
-    const rec=posRecOf(S.station, p.k);
-    const sum=api?api.summary(rec):{headline:'No record', lines:[], note:'', add:true};
+    const view=posRecView(p);
     const open=S.precOpen===key?' open':'';
-    const st=rec&&rec.status||'none';
-    const started=rec&&rec.started||'';
-    const qualified=rec&&rec.qualified||'';
     const id=escTxt(p.k);
     const dayMax=api?api.today():'';
-    const lines=sum.lines.map(l=>`<p class="prec-note">${escTxt(l)}</p>`).join('');
-    const note=sum.note?`<p class="prec-note"><b>${escTxt(sum.note)}</b></p>`:'';
-    return `<details class="prec" data-station="${escTxt(S.station)}" data-pos="${id}"${open}><summary aria-label="Add record for ${escTxt(p.n)}"><span aria-hidden="true">+</span></summary><div class="prec-body"><p class="prec-note">Official signoffs stay in the training process. This note does not grant a qualification. Study percent is separate and does not set this status.</p><p class="prec-note">Dates cannot be in the future. A qualified date must be on or after the started date.</p>${lines}${note}<p id="prec-err-${id}" class="prec-err" role="alert"></p><label for="prec-st-${id}">Status<select id="prec-st-${id}">${[['none','No record'],['training','In training'],['qualified','Recorded qualified']].map(([v,l])=>`<option value="${v}"${st===v?' selected':''}>${l}</option>`).join('')}</select></label><label for="prec-sd-${id}">Started date<input id="prec-sd-${id}" type="date" max="${escTxt(dayMax)}" value="${escTxt(started)}"></label><label for="prec-qd-${id}">Qualified date<input id="prec-qd-${id}" type="date" max="${escTxt(dayMax)}" value="${escTxt(qualified)}"></label><button type="button" class="btn" data-action="precsave" data-pos="${id}">Save record</button></div></details>`;
+    const lab=posStatusLabel(view.status);
+    const showLab=view.signedIn||view.status!=='none';
+    const month=currencyNow();
+    const missing=view.signedIn&&view.status!=='none'&&!currencyHit(profileUser(), month, p.k);
+    const logBtn=view.signedIn?`<button type="button" class="btn sec" data-action="curlog" data-pos="${id}">Log this month</button>`:'';
+    const missingNote=missing?'<p class="prec-stat"><span class="pill warn">Not logged this month</span></p>':'';
+    return `<div class="prec-row">${showLab?`<span class="pill ${lab.cls} prec-stat">${lab.text}</span>`:''}<details class="prec" data-station="${escTxt(S.station)}" data-pos="${id}"${open}><summary aria-label="Position record for ${escTxt(p.n)}"><span aria-hidden="true">+</span></summary><div class="prec-body">${missingNote}<p id="prec-err-${id}" class="prec-err" role="alert"></p><label for="prec-st-${id}">Status<select id="prec-st-${id}">${[['none','Not started'],['training','In training'],['qualified','Qualified']].map(([v,l])=>`<option value="${v}"${view.status===v?' selected':''}>${l}</option>`).join('')}</select></label><label for="prec-sd-${id}">Started date<input id="prec-sd-${id}" type="date" max="${escTxt(dayMax)}" value="${escTxt(view.started)}"></label><label for="prec-qd-${id}">Qualified date<input id="prec-qd-${id}" type="date" max="${escTxt(dayMax)}" value="${escTxt(view.qualified)}"></label><label for="prec-mh-${id}">Monthly hours<input id="prec-mh-${id}" type="text" inputmode="decimal" maxlength="8" value="${escTxt(view.monthHours)}" autocomplete="off"></label><button type="button" class="btn" data-action="precsave" data-pos="${id}">Save record</button>${logBtn}</div></details></div>`;
   }
   const PROF_SESS='vatc.demoSession.v1';
   const PROF_OVER='vatc.demoOverlay.v1';
@@ -6817,11 +6842,90 @@ function vectorAnswerHTML(query, hits){
     return {
       username:base.username, name:base.name, facility:base.facility, crew:base.crew, role:base.role,
       accessCode:base.accessCode||'',
-      positions:base.positions||[],
+      positions:Array.isArray(over.positions)?over.positions.map(p=>Object.assign({},p)):(base.positions||[]).map(p=>Object.assign({},p)),
       lessonsDone:Array.isArray(over.lessonsDone)?over.lessonsDone.slice():(base.lessonsDone||[]).slice(),
       testsPassed:Array.isArray(over.testsPassed)?over.testsPassed.slice():(base.testsPassed||[]).slice(),
-      hoursLog:Array.isArray(over.hoursLog)?over.hoursLog.map(h=>Object.assign({},h)):(base.hoursLog||[]).slice()
+      hoursLog:Array.isArray(over.hoursLog)?over.hoursLog.map(h=>Object.assign({},h)):(base.hoursLog||[]).slice(),
+      currency:Array.isArray(over.currency)?currencyCleanList(over.currency):currencyCleanList(base.currency||[])
     };
+  }
+  function currencyNow(){
+    const api=globalThis.VATC_POSREC;
+    const day=api&&api.today?api.today():'';
+    if(/^\d{4}-\d{2}-\d{2}$/.test(day)) return day.slice(0,7);
+    const d=new Date();
+    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+  }
+  function currencyMonthName(ym){
+    const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const m=+String(ym||'').slice(5,7);
+    return (months[m-1]||ym)+' '+String(ym||'').slice(0,4);
+  }
+  function currencyShort(ym){
+    const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const m=+String(ym||'').slice(5,7);
+    return (months[m-1]||ym)+' '+String(ym||'').slice(2,4);
+  }
+  function currencyCleanList(list){
+    const out=[];
+    (list||[]).forEach(r=>{
+      if(!r) return;
+      const month=String(r.month||'');
+      const position=String(r.position||'');
+      const hours=Number(r.hours);
+      if(!/^\d{4}-\d{2}$/.test(month)||TRAIN_ORDER.indexOf(position)<0) return;
+      if(!isFinite(hours)||hours<0||hours>400) return;
+      out.push({month:month, position:position, hours:Math.round(hours*100)/100});
+    });
+    out.sort((a,b)=>a.month<b.month?1:(a.month>b.month?-1:a.position.localeCompare(b.position)));
+    return out;
+  }
+  function currencyHit(who, month, pos){
+    return ((who&&who.currency)||[]).find(r=>r.month===month&&r.position===pos)||null;
+  }
+  function currencyUpsert(pos, hours){
+    const who=profileUser();
+    if(!who) return;
+    const month=currencyNow();
+    const list=currencyCleanList(who.currency).filter(r=>!(r.month===month&&r.position===pos));
+    list.push({month:month, position:pos, hours:hours});
+    profileWrite('currency', currencyCleanList(list));
+  }
+  function profileSavePosition(code, clean){
+    const who=profileUser();
+    if(!who) return;
+    const status=clean.status==='qualified'?'qualified':clean.status==='training'?'in training':'not started';
+    const next=(who.positions||[]).map(p=>Object.assign({}, p));
+    let row=next.find(p=>p.code===code);
+    if(!row){ row={code:code}; next.push(row); }
+    row.status=status;
+    if(status==='not started'){ delete row.trainingStartDate; delete row.qualifiedDate; }
+    else {
+      if(clean.started) row.trainingStartDate=clean.started; else delete row.trainingStartDate;
+      if(status==='qualified'&&clean.qualified) row.qualifiedDate=clean.qualified; else delete row.qualifiedDate;
+    }
+    profileWrite('positions', next);
+  }
+  function currencyPanelHTML(who){
+    const month=currencyNow();
+    const active=(who.positions||[]).filter(p=>p.status==='qualified'||p.status==='in training');
+    const rows=active.map(p=>{
+      const hit=currencyHit(who, month, p.code);
+      const named=((facilityOf(who.facility)||{}).positions||[]).find(x=>x.code===p.code);
+      const label=named&&named.name||logPosName(p.code);
+      const flag=hit?'<span class="pill ok">Logged</span>':'<span class="pill warn">Not logged this month</span>';
+      const val=hit?profileHrs(hit.hours):'';
+      return `<div class="crw-block"><p class="code-line"><span>${escTxt(posStatusLabel(posFormStatus(p.status)).text)}</span><b>${escTxt(label)}</b></p><p class="prec-stat">${flag}</p><div class="log-form"><label>Monthly hours<input id="cur-h-${escTxt(p.code)}" type="text" inputmode="decimal" maxlength="8" value="${escTxt(val)}" autocomplete="off"></label><button type="button" class="btn" data-action="curlog" data-pos="${escTxt(p.code)}">Log ${escTxt(currencyMonthName(month))}</button></div></div>`;
+    }).join('')||'<p class="log-lead">No position is in training or qualified yet.</p>';
+    const past={};
+    (who.currency||[]).forEach(r=>{ if(r.month===month) return; (past[r.month]=past[r.month]||[]).push(r); });
+    const pastKeys=Object.keys(past).sort((a,b)=>a<b?1:-1);
+    const history=pastKeys.length?pastKeys.map(m=>{
+      const lines=past[m].map(r=>`<p class="log-posline"><b>${escTxt(logPosName(r.position))}</b><span>${escTxt(profileHrs(r.hours))} h</span></p>`).join('');
+      return `<div class="crw-block"><h3>${escTxt(currencyMonthName(m))}</h3>${lines}</div>`;
+    }).join(''):'<p class="log-lead">No earlier months on this record.</p>';
+    const msg=S.curMsg?`<p class="log-err" role="alert">${escTxt(S.curMsg)}</p>`:'';
+    return `<h2 class="sec">This month</h2><p class="log-lead">${escTxt(currencyMonthName(month))}. Enter the hours, then tap Log to mark that position current for this month.</p>${msg}${rows}<h2 class="sec">Past months</h2>${history}`;
   }
   const TRAIN_ORDER=['cd','gnd','lcl','rfd','fin','arr'];
   function profileCurrentPos(u){
@@ -7158,6 +7262,7 @@ function vectorAnswerHTML(query, hits){
       ${logPreviewHTML()}
       ${profileCardHTML(who)}
       ${profilePositionsHTML(who)}
+      ${currencyPanelHTML(who)}
       ${profileLessonsHTML(who)}
       ${profileLqHTML(who)}
       <h2 class="sec">Hours log <span class="grn" style="letter-spacing:.08em">${escTxt(profileHrs(hours))} h</span></h2>
@@ -7183,6 +7288,7 @@ function vectorAnswerHTML(query, hits){
       const hours=profileStats(who).hours;
       body=`${profileCardHTML(who)}
         ${profilePositionsHTML(who)}
+        ${currencyPanelHTML(who)}
         <h2 class="sec">Hours log <span class="grn" style="letter-spacing:.08em">${escTxt(profileHrs(hours))} h</span></h2>${profileHoursRows(who)}
         <div class="log-tools"><button type="button" class="btn sec" data-action="openlog">Position log</button><button type="button" class="btn sec" data-action="proflogout">Log out</button></div>
         <p class="log-lead">Saved on this device until you log out. A server comes later.</p>`;
@@ -8308,7 +8414,34 @@ function vectorAnswerHTML(query, hits){
       <div class="crw-seg"><button type="button" class="${id==='1'?'on':''}" data-action="crwcrew" data-c="1">Crew 1</button><button type="button" class="${id==='2'?'on':''}" data-action="crwcrew" data-c="2">Crew 2</button></div>
       <section class="crw-block"><h3>Access codes</h3>${cards}</section>
       ${roster?`<section class="crw-block"><h3>Roster</h3>${roster}</section>`:''}
+      ${adminCurrencyHTML()}
     </div>`;
+  }
+  function rosterPack(u){
+    const live=profileUser();
+    if(live&&live.username===u.username) return {positions:live.positions||[], currency:live.currency||[]};
+    return {positions:u.positions||[], currency:currencyCleanList(u.currency||[])};
+  }
+  function adminCurrencyHTML(){
+    const users=((MOCK_USERS&&MOCK_USERS.user)||[]).filter(u=>u.facility==='NFG');
+    const monthSet={};
+    monthSet[currencyNow()]=1;
+    users.forEach(u=>{ rosterPack(u).currency.forEach(r=>{ monthSet[r.month]=1; }); });
+    const months=Object.keys(monthSet).filter(m=>/^\d{4}-\d{2}$/.test(m)).sort((a,b)=>a<b?1:-1);
+    const month=months.indexOf(S.curMonth)>=0?S.curMonth:currencyNow();
+    const picks=months.map(m=>`<button type="button" class="${m===month?'on':''}" data-action="curmonth" data-m="${escTxt(m)}">${escTxt(currencyShort(m))}</button>`).join('');
+    const cards=users.map(u=>{
+      const pack=rosterPack(u);
+      const held=pack.positions.filter(p=>p.status==='qualified'||p.status==='in training');
+      const lines=held.length?held.map(p=>{
+        const hit=pack.currency.find(r=>r.month===month&&r.position===p.code);
+        const status=p.status==='qualified'?'Qualified':'In training';
+        const hours=hit?profileHrs(hit.hours)+' h':'Not logged';
+        return `<p class="log-posline"><b>${escTxt(logPosName(p.code))}</b><span>${escTxt(status)} · ${escTxt(hours)}</span></p>`;
+      }).join(''):'<p class="log-lead">No position in training or qualified.</p>';
+      return `<article class="code-card"><p class="code-line"><span>Name</span><b>${escTxt(u.name)}</b></p>${lines}</article>`;
+    }).join('');
+    return `<section class="crw-block"><h3>Monthly currency</h3><p class="log-lead">${escTxt(currencyMonthName(month))} is the month on screen. Choose another month for the history. The person signed in on this phone includes what they just saved. Everyone else is the demo file. Live entries from other phones are not here until a server is connected.</p><div class="log-chips">${picks}</div>${cards}</section>`;
   }
   function crewBoardHTML(){
     const id=crewCanon(S.crewId)||'1';
@@ -9775,7 +9908,8 @@ function pdfPaneHTML(){
       const startEl=document.getElementById('prec-sd-'+pos);
       const qualEl=document.getElementById('prec-qd-'+pos);
       if(!api||!statusEl) return;
-      const checked=api.validate({status:statusEl.value, started:startEl?startEl.value:'', qualified:qualEl?qualEl.value:''}, api.today());
+      const hoursEl=document.getElementById('prec-mh-'+pos);
+      const checked=api.validate({status:statusEl.value, started:startEl?startEl.value:'', qualified:qualEl?qualEl.value:'', monthHours:hoursEl?hoursEl.value:''}, api.today());
       if(!checked.ok){ if(errEl) errEl.textContent=checked.errors.join(' '); statusEl.focus(); return; }
       const store=api.load(localStorage);
       const key=api.itemKey(station, pos);
@@ -9783,7 +9917,28 @@ function pdfPaneHTML(){
       else store.items[key]=checked.clean;
       const wrote=api.save(localStorage, store);
       if(!wrote.ok){ if(errEl) errEl.textContent='Could not save on this device. The form was kept.'; return; }
+      if(profileOn()) profileSavePosition(pos, checked.clean);
       S.precOpen=key;
+      render();
+      return;
+    }
+    if(a==='curmonth'){ return set({curMonth:el.dataset.m||currencyNow()}); }
+    if(a==='curlog'){
+      if(!profileOn()) return;
+      const pos=el.dataset.pos||'';
+      const inp=document.getElementById('cur-h-'+pos)||document.getElementById('prec-mh-'+pos);
+      const raw=inp?String(inp.value||'').trim():'';
+      const n=Number(raw);
+      const errEl=document.getElementById('prec-err-'+pos);
+      if(!raw||!isFinite(n)||n<0||n>400){
+        const msg='Monthly hours must be a number from 0 to 400.';
+        S.curMsg=msg;
+        if(errEl) errEl.textContent=msg;
+        else render();
+        return;
+      }
+      currencyUpsert(pos, Math.round(n*100)/100);
+      S.curMsg='';
       render();
       return;
     }

@@ -88,9 +88,15 @@ ok('invalid stored row is hidden', !R.load(weird).items['KNFG:cd']);
 
 ok('study percent is not a status input', !('percent' in qual.clean));
 const sumT = R.summary({ status: 'training', started: '2020-11-01', qualified: '' });
-ok('in training copy does not say qualified', /Started 2020-11-01/.test(sumT.headline) && /Qualification not recorded/.test(sumT.lines.join(' ')) && !/Recorded qualified/.test(sumT.headline));
+ok('in training summary is only the status', sumT.headline === 'In training' && sumT.lines.length === 0 && sumT.note === '' && !/qualified/i.test(sumT.headline));
 const sumQ = R.summary(qual.clean);
-ok('qualified summary names the entered span', /Days between entered dates: 27/.test(sumQ.lines.join(' ')) && /confirm in training records/.test(sumQ.note));
+ok('qualified summary is only the status', sumQ.headline === 'Qualified' && sumQ.lines.length === 0 && sumQ.note === '');
+const withHours = R.validate({ status: 'training', started: '2020-11-01', qualified: '', monthHours: '12.5' }, TODAY);
+ok('monthly hours are kept on the record', withHours.ok && withHours.clean.monthHours === 12.5);
+const badHours = R.validate({ status: 'training', started: '2020-11-01', qualified: '', monthHours: '-2' }, TODAY);
+ok('negative monthly hours are rejected', !badHours.ok && /Monthly hours/.test(badHours.errors.join(' ')));
+const panel = html.slice(html.indexOf('function posRecHTML'), html.indexOf('const PROF_SESS'));
+ok('position entry drops the long notes and keeps the three fields', !/Official signoffs stay/.test(panel) && !/Dates cannot be in the future/.test(panel) && !/confirm in training records/.test(panel) && /Started date/.test(panel) && /Qualified date/.test(panel) && /Monthly hours/.test(panel));
 ok('empty summary offers a record', R.summary(null).headline === 'No record' && R.summary(null).add === true);
 
 const raw = {
