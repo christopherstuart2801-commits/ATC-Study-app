@@ -46,7 +46,8 @@ const document={
 const ctx={
   console, document, history, localStorage:{getItem(){return null;},setItem(){},removeItem(){},length:0,key(){return null;}},
   setTimeout(){}, clearTimeout(){}, requestAnimationFrame(){}, navigator:{}, location:{pathname:'/index.html'},
-  devicePixelRatio:1
+  devicePixelRatio:1,
+  fetch(){ return Promise.reject(new Error('no roster in vm')); }
 };
 ctx.window=ctx;
 ctx.addEventListener=document.addEventListener;
@@ -423,7 +424,7 @@ function browserSmoke(){
         })()`);
         assert.ok(highlighted, 'source note never appeared');
         const info=JSON.parse(highlighted);
-        assert.match(info.note, /highlighted|Verify on this page/);
+        assert.match(info.note, /highlighted|Cited paragraph|Verify on this page/);
         assert.match(info.page, /^42\b/);
         if(/highlighted/.test(info.note)){
           assert.ok(info.n>0);
@@ -439,16 +440,24 @@ function browserSmoke(){
             const sr=stage.getBoundingClientRect();
             let top=Infinity,bottom=-Infinity,left=Infinity,right=-Infinity;
             marks.forEach(m=>{ const r=m.getBoundingClientRect(); top=Math.min(top,r.top); bottom=Math.max(bottom,r.bottom); left=Math.min(left,r.left); right=Math.max(right,r.right); });
-            const tall=(bottom-top)>sr.height*0.72;
-            const mid=(top+bottom)/2;
-            const vertOk=tall ? (top>=sr.top-4 && top<=sr.top+sr.height*0.34) : (mid>=sr.top+sr.height*0.18 && mid<=sr.top+sr.height*0.72);
-            const vis=bottom>sr.top+8 && top<sr.bottom-8;
+            const chrome=document.querySelector('#vatc .reader-top');
+            const cb=chrome?chrome.getBoundingClientRect():{bottom:sr.top+8};
+            const below=top>=cb.bottom-8;
+            const vis=below && bottom>sr.top+8 && top<sr.bottom-8;
+            const sheet=document.getElementById('pdfsheet');
+            const canvas=document.getElementById('pdfcanvas');
+            const gap=canvas.getBoundingClientRect().top-sheet.getBoundingClientRect().top;
+            const margin=parseFloat((sheet.style&&sheet.style.marginTop)||'0')||0;
+            const noGap=margin<1 && gap<8 && canvas.height>200 && !sheet.classList.contains('is-loading');
+            const fill=getComputedStyle(marks[0]).backgroundColor;
+            const noFill=fill==='rgba(0, 0, 0, 0)' || fill==='transparent';
             const zoom=parseFloat(stage.getAttribute('data-pdfzoom')||'1');
             const bandW=right-left;
             const touch=zout.title==='Zoom out' && zin.title==='Zoom in' && parseFloat(zcs.minHeight)>=44 && parseFloat(zcs.minWidth)>=44;
             const fit=stage.getAttribute('data-focusfit')==='1';
             const bandOk=bandW<=sr.width+12;
-            return JSON.stringify({vertOk, tall, vis, zoom, bandW, stageW:Math.round(sr.width), stageH:Math.round(sr.height), top:Math.round(top-sr.top), mid:Math.round(mid-sr.top), touch, fit, bandOk, titles:[zout.title, zin.title], min:[zcs.minWidth, zcs.minHeight]});
+            if(!vis || !noGap || !fit || !touch || !noFill) return '';
+            return JSON.stringify({vis, noGap, noFill, zoom, bandW, stageW:Math.round(sr.width), stageH:Math.round(sr.height), top:Math.round(top-sr.top), gap:Math.round(gap), margin, touch, fit, bandOk, titles:[zout.title, zin.title], min:[zcs.minWidth, zcs.minHeight]});
           })()`);
           const place=JSON.parse(placed);
           const shot=await send('Page.captureScreenshot', {format:'png'});
@@ -456,7 +465,7 @@ function browserSmoke(){
             fs.mkdirSync('/opt/cursor/artifacts', {recursive:true});
             fs.writeFileSync('/opt/cursor/artifacts/study-reader-mobile.png', Buffer.from(shot.data, 'base64'));
           }
-          assert.ok(place.touch && place.fit && place.vertOk && place.vis && place.zoom>=1 && place.zoom<=1.7 && place.bandOk, 'highlighted band is not in the reader center, or zoom controls are missing '+placed);
+          assert.ok(place.touch && place.fit && place.vis && place.noGap && place.noFill && place.zoom>=1 && place.zoom<=1.7 && place.bandOk, 'cited paragraph is not in view, the page has a gap, or zoom controls are missing '+placed);
           const focused=await waitEval(send, `(()=>{ const t=document.getElementById('pdftext'); t.focus(); const cs=getComputedStyle(t); const id=document.activeElement&&document.activeElement.id; return document.activeElement===t && cs.outlineStyle!=='none' ? 'focus' : 'nofocus '+cs.outlineStyle+' active='+id+' tab='+t.tabIndex; })()`);
           assert.equal(focused, 'focus');
         }
@@ -472,7 +481,7 @@ function browserSmoke(){
         })()`);
         assert.ok(next, 'next section did not change page');
         const nextInfo=JSON.parse(next);
-        assert.match(nextInfo.note, /highlighted|Verify on this page/);
+        assert.match(nextInfo.note, /highlighted|Cited paragraph|Verify on this page/);
         assert.doesNotMatch(nextInfo.lab, /2-1-7/);
         const nextNum=(nextInfo.lbl.match(/^(\d+)/)||[])[1];
         await send('Runtime.evaluate', {expression:`document.querySelector('#vatc [data-action="pdfprev"]').click()`});
