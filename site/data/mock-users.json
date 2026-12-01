@@ -262,16 +262,88 @@
       "role": "training_chief",
       "accessCode": "NFG-DEMO-HARRIS",
       "positions": [
-        {"code": "cd", "status": "not started"},
-        {"code": "gnd", "status": "not started"},
-        {"code": "lcl", "status": "not started"},
-        {"code": "rfd", "status": "not started"},
-        {"code": "fin", "status": "not started"},
-        {"code": "arr", "status": "not started"}
+        {
+          "code": "cd",
+          "status": "qualified",
+          "trainingStartDate": "2023-06-01",
+          "qualifiedDate": "2023-11-17"
+        },
+        {
+          "code": "gnd",
+          "status": "qualified",
+          "trainingStartDate": "2023-12-04",
+          "qualifiedDate": "2024-05-22"
+        },
+        {
+          "code": "lcl",
+          "status": "qualified",
+          "trainingStartDate": "2024-06-03",
+          "qualifiedDate": "2025-01-16"
+        },
+        {
+          "code": "rfd",
+          "status": "in training",
+          "trainingStartDate": "2026-08-11"
+        },
+        {
+          "code": "fin",
+          "status": "not started"
+        },
+        {
+          "code": "arr",
+          "status": "not started"
+        }
       ],
       "hoursLog": [],
       "lessonsDone": [],
-      "testsPassed": []
+      "testsPassed": [],
+      "currency": [
+        {
+          "month": "2026-10",
+          "position": "cd",
+          "hours": 4
+        },
+        {
+          "month": "2026-10",
+          "position": "gnd",
+          "hours": 3.5
+        },
+        {
+          "month": "2026-10",
+          "position": "lcl",
+          "hours": 26
+        },
+        {
+          "month": "2026-10",
+          "position": "rfd",
+          "hours": 6
+        },
+        {
+          "month": "2026-11",
+          "position": "cd",
+          "hours": 3
+        },
+        {
+          "month": "2026-11",
+          "position": "gnd",
+          "hours": 2
+        },
+        {
+          "month": "2026-11",
+          "position": "lcl",
+          "hours": 22.5
+        },
+        {
+          "month": "2026-11",
+          "position": "rfd",
+          "hours": 9
+        },
+        {
+          "month": "2026-12",
+          "position": "lcl",
+          "hours": 2.5
+        }
+      ]
     },
     {
       "username": "cs",
@@ -282,16 +354,69 @@
       "role": "student",
       "accessCode": "NFG-DEMO-STUART",
       "positions": [
-        {"code": "cd", "status": "not started"},
-        {"code": "gnd", "status": "not started"},
-        {"code": "lcl", "status": "not started"},
-        {"code": "rfd", "status": "not started"},
-        {"code": "fin", "status": "not started"},
-        {"code": "arr", "status": "not started"}
+        {
+          "code": "cd",
+          "status": "qualified",
+          "trainingStartDate": "2026-03-02",
+          "qualifiedDate": "2026-06-19"
+        },
+        {
+          "code": "gnd",
+          "status": "in training",
+          "trainingStartDate": "2026-07-06"
+        },
+        {
+          "code": "lcl",
+          "status": "not started"
+        },
+        {
+          "code": "rfd",
+          "status": "not started"
+        },
+        {
+          "code": "fin",
+          "status": "not started"
+        },
+        {
+          "code": "arr",
+          "status": "not started"
+        }
       ],
       "hoursLog": [],
       "lessonsDone": [],
-      "testsPassed": []
+      "testsPassed": [],
+      "currency": [
+        {
+          "month": "2026-09",
+          "position": "cd",
+          "hours": 21.5
+        },
+        {
+          "month": "2026-09",
+          "position": "gnd",
+          "hours": 8
+        },
+        {
+          "month": "2026-10",
+          "position": "cd",
+          "hours": 16
+        },
+        {
+          "month": "2026-10",
+          "position": "gnd",
+          "hours": 12.5
+        },
+        {
+          "month": "2026-11",
+          "position": "cd",
+          "hours": 14
+        },
+        {
+          "month": "2026-11",
+          "position": "gnd",
+          "hours": 10
+        }
+      ]
     }
   ]
 }

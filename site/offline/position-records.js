@@ -59,12 +59,19 @@
       if (validDate(started) && validDate(qualified) && qualified < started) errors.push('Qualified date cannot be before the started date.');
     }
     if (status === 'training' && qualified) errors.push('A qualified date is only kept when status is Recorded qualified.');
+    var monthHours = null;
+    if (rec.monthHours != null && String(rec.monthHours).trim() !== '') {
+      var rawHours = Number(rec.monthHours);
+      if (!isFinite(rawHours) || rawHours < 0 || rawHours > 400) errors.push('Monthly hours must be a number from 0 to 400.');
+      else monthHours = Math.round(rawHours * 100) / 100;
+    }
     var clean = {
       status: STATUSES[status] ? status : 'none',
       started: status === 'none' ? '' : started,
       qualified: status === 'qualified' ? qualified : ''
     };
     if (clean.status === 'none') { clean.started = ''; clean.qualified = ''; }
+    else if (monthHours != null && !errors.length) clean.monthHours = monthHours;
     var elapsed = null;
     if (!errors.length && clean.status === 'qualified') elapsed = daysBetween(clean.started, clean.qualified);
     return { ok: errors.length === 0, errors: errors, clean: clean, days: elapsed };
@@ -126,21 +133,8 @@
     if (!rec || !rec.status || rec.status === 'none') {
       return { headline: 'No record', lines: [], note: '', add: true };
     }
-    if (rec.status === 'training') {
-      if (!rec.started) return { headline: 'In training', lines: ['Qualification not recorded'], note: '', add: false };
-      return { headline: 'Started ' + rec.started, lines: ['Qualification not recorded'], note: '', add: false };
-    }
-    if (rec.status === 'qualified') {
-      var n = daysBetween(rec.started, rec.qualified);
-      var lines = ['Started ' + rec.started, 'Qualified ' + rec.qualified];
-      if (n != null) lines.push('Days between entered dates: ' + n);
-      return {
-        headline: 'Recorded qualified',
-        lines: lines,
-        note: 'Recorded qualification · confirm in training records',
-        add: false
-      };
-    }
+    if (rec.status === 'training') return { headline: 'In training', lines: [], note: '', add: false };
+    if (rec.status === 'qualified') return { headline: 'Qualified', lines: [], note: '', add: false };
     return { headline: 'No record', lines: [], note: '', add: true };
   }
 
