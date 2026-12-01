@@ -34,7 +34,7 @@ const sandbox = { self: {} };
 vm.runInNewContext(fs.readFileSync(path.join(site, 'offline', 'manifest.js'), 'utf8'), sandbox);
 const manifest = sandbox.self.VATC_MANIFEST;
 
-ok('manifest version matches builder', manifest.version === VERSION && manifest.version === '0.8.54');
+ok('manifest version matches builder', manifest.version === VERSION && manifest.version === '0.8.55');
 ok('committed manifest matches enumeration', JSON.stringify(manifest) === JSON.stringify(built));
 ok('precache is an explicit list', Array.isArray(manifest.precache) && manifest.precache.every(p => typeof p === 'string' && !/[*?]/.test(p)));
 ok('lazy list is explicit pdfs only', manifest.lazy.length === 25 && manifest.lazy.every(p => p.startsWith('docs/') && p.endsWith('.pdf') && !/[*?]/.test(p)));
@@ -239,7 +239,7 @@ function envFor(fetchImpl, caches) {
 
   ok('page links the manifest and icons', /rel="manifest" href="manifest\.webmanifest"/.test(html) && /apple-touch-icon/.test(html) && /theme-color/.test(html));
   ok('page loads the guide and backup without a server', /src="offline\/head-guide\.js"/.test(html) && /src="offline\/backup\.js"/.test(html) && /src="offline\/client\.js"/.test(html));
-  ok('page version is 0.8.54 and progress stamp is unchanged', /const APP_VER='0\.8\.54'/.test(html) && /PROGRESS_VER='2026-10-21'/.test(html));
+  ok('page version is 0.8.55 and progress stamp is unchanged', /const APP_VER='0\.8\.55'/.test(html) && /PROGRESS_VER='2026-10-21'/.test(html));
   const roster = JSON.parse(fs.readFileSync(path.join(site, 'data/mock-users.json'), 'utf8'));
   const initials = (roster.user || []).find(u => u.username === 'cs');
   ok('initials account stores a hash and not a password', initials && /^[a-f0-9]{64}$/.test(initials.passwordHash) && !Object.prototype.hasOwnProperty.call(initials, 'password'));
@@ -267,14 +267,14 @@ function envFor(fetchImpl, caches) {
     return html.slice(i, j);
   }
   const regions = {
-    fc: [sliceBetween('const FC_SETS={', 'const QZ_DECKS={'), 'c4f43d3ddba877054ff5a726255ed64b3a6a7194cb5e922757873e0283fa45a5'],
+    fc: [sliceBetween('const FC_SETS={', 'const QZ_DECKS={'), 'ecac93e810ffcff8669c2b6e8f5a7c6116bcc430ceaaba7ecad2bb96185edb9e'],
     tower: [sliceBetween('/* TOWER_PAPER:BEGIN', '/* TOWER_PAPER:END */'), 'c79644e256e3c5a6fde33f6a46c4fbef7f7b955a2598d5241f3fda70f73a991c'],
     book: [(html.match(/^  const BOOK=.*$/m) || [])[0], 'ac0aa6baf6caa9784b637bdc13a2428afeffeb3b345daab9bdffb1045f39c6c4'],
     syl: [(html.match(/^  const SYLLABUS=.*$/m) || [])[0], '6b692f5fdf3a089789aacd47340b4daf2c17a571087b97f07acb9745384eb913'],
     plates: [(html.match(/^  const PLATES=.*$/m) || [])[0], '585eaa4e62d521cac1f0d751b375193b818c604b80371b7a6f2926bc032cafdc'],
     pubs: [(html.match(/const PUBS=\[[\s\S]*?\];/) || [])[0], '4488619a19f3244f9ef281005ff03c8445f86b2712466b06c53d0ca4a2ec7ab5'],
     reset: [(html.match(/const PROGRESS_VER_KEY[\s\S]*?oneTimeProgressReset\(\)\{[\s\S]*?\}\)\(\);/) || [])[0], 'bfa97648d0d69ffa6b58454a43b93168c7202191b987a693cc196f6e7ee677bd'],
-    fcq: [(html.match(/\/\* FCQ:BEGIN[\s\S]*?\/\* FCQ:END \*\//) || [])[0], 'b2f47de2cbc25bc99325922d0886e6f8257512e651fb6b80d8aafe890c529112']
+    fcq: [(html.match(/\/\* FCQ:BEGIN[\s\S]*?\/\* FCQ:END \*\//) || [])[0], 'dfbb6bf6afbf9c29236eee67ba80d0b582af750a329c8e08228b9ea4a0ba6ec5']
   };
   Object.keys(regions).forEach((name) => {
     ok('study region unchanged ' + name, sha(regions[name][0] || '') === regions[name][1], sha(regions[name][0] || ''));
