@@ -34,7 +34,7 @@ const sandbox = { self: {} };
 vm.runInNewContext(fs.readFileSync(path.join(site, 'offline', 'manifest.js'), 'utf8'), sandbox);
 const manifest = sandbox.self.VATC_MANIFEST;
 
-ok('manifest version matches builder', manifest.version === VERSION && manifest.version === '0.8.52');
+ok('manifest version matches builder', manifest.version === VERSION && manifest.version === '0.8.53');
 ok('committed manifest matches enumeration', JSON.stringify(manifest) === JSON.stringify(built));
 ok('precache is an explicit list', Array.isArray(manifest.precache) && manifest.precache.every(p => typeof p === 'string' && !/[*?]/.test(p)));
 ok('lazy list is explicit pdfs only', manifest.lazy.length === 25 && manifest.lazy.every(p => p.startsWith('docs/') && p.endsWith('.pdf') && !/[*?]/.test(p)));
@@ -226,7 +226,7 @@ function envFor(fetchImpl, caches) {
   const emptyApply = emptyParsed.ok ? backup.apply(cleared, emptyParsed.backup, { progressVer: '2026-10-21' }) : emptyParsed;
   ok('replace drops keys the backup does not contain', emptyApply.ok && cleared.getItem('vatc.fcStats') == null && JSON.parse(cleared.getItem('vatc.pkOpen.v1')).quick === true);
 
-  ok('onboarding is for a training officer and does not sign anyone in', /does not sign you in/i.test(guide.lead) && guide.sections.some(s => s.id === 'crews' && /demo labels/.test(s.html)));
+  ok('onboarding is for a training officer and does not sign anyone in', /does not sign you in/i.test(guide.lead) && guide.sections.some(s => s.id === 'crews' && /study ahead/.test(s.html) && /does not sign anyone in/.test(s.html)));
   const pubs = guide.sections.find(s => s.id === 'pubs');
   ok('onboarding does not claim a publication updater', pubs && pubs.badge === 'NOW' && /does not download a newer official edition/.test(pubs.html));
   const use = guide.sections.find(s => s.id === 'use');
@@ -239,12 +239,17 @@ function envFor(fetchImpl, caches) {
 
   ok('page links the manifest and icons', /rel="manifest" href="manifest\.webmanifest"/.test(html) && /apple-touch-icon/.test(html) && /theme-color/.test(html));
   ok('page loads the guide and backup without a server', /src="offline\/head-guide\.js"/.test(html) && /src="offline\/backup\.js"/.test(html) && /src="offline\/client\.js"/.test(html));
-  ok('page version is 0.8.52 and progress stamp is unchanged', /const APP_VER='0\.8\.52'/.test(html) && /PROGRESS_VER='2026-10-21'/.test(html));
+  ok('page version is 0.8.53 and progress stamp is unchanged', /const APP_VER='0\.8\.53'/.test(html) && /PROGRESS_VER='2026-10-21'/.test(html));
   const roster = JSON.parse(fs.readFileSync(path.join(site, 'data/mock-users.json'), 'utf8'));
   const initials = (roster.user || []).find(u => u.username === 'cs');
   ok('initials account stores a hash and not a password', initials && /^[a-f0-9]{64}$/.test(initials.passwordHash) && !Object.prototype.hasOwnProperty.call(initials, 'password'));
   ok('other demo accounts keep a plaintext password', (roster.user || []).filter(u => u.username !== 'cs').every(u => typeof u.password === 'string' && u.password.length && !u.passwordHash));
-  ok('login hint names initials and keeps the demo account', /Username: your operating initials\. Password: last 4 of EDIPI\./.test(html) && /Demo login: demo\.jblake \/ demo123/.test(html) && /passwordHash/.test(html) && /subtle\.digest\('SHA-256'/.test(html));
+  ok('login hint names initials and the two demo usernames', /Username: your operating initials\. Password: last 4 of EDIPI\./.test(html) && /Admin demo username: demo\.harris/.test(html) && /Student demo username: cs/.test(html) && !/demo\.jblake/.test(html) && !/demo123/.test(html) && /passwordHash/.test(html) && /subtle\.digest\('SHA-256'/.test(html));
+  ok('demo roster is Harris and Stuart only', (roster.user || []).map(u => u.username).join(',') === 'demo.harris,cs');
+  const harris = (roster.user || []).find(u => u.username === 'demo.harris');
+  ok('harris is the master sergeant admin', harris && harris.name === 'MSgt Harris (Demo)' && harris.role === 'training_chief' && typeof harris.password === 'string' && harris.password.length > 0 && !harris.passwordHash);
+  ok('stuart is the student and keeps the same hash', initials && initials.role === 'student' && initials.passwordHash === 'bd5ce2fcf52fd92709e65388151d63cefc65b75f0bbc7dcc8d401764bdfae427' && !Object.prototype.hasOwnProperty.call(initials, 'password'));
+  ok('position log opens a record and codes are labeled', /function logScreen\(/.test(html) && /function logDeepHTML\(/.test(html) && /<span>Code<\/span>/.test(html) && /<span>For<\/span>/.test(html) && /<span>Unlocks<\/span>/.test(html) && /function lqUnlocked\(/.test(html));
   ok('username match trims and ignores case', /function profileNameKey/.test(html) && /trim\(\)\.toLowerCase\(\)/.test(html) && /profileFindUser\(user\)/.test(html));
   ok('guide and feedback routes are in the page', /data-action="guide"/.test(html) && /data-action="feedback"/.test(html) && /#guide/.test(html) && /#feedback/.test(html));
   ok('install guidance names Windows and iPhone without a store', /Add to Home Screen/.test(html) && /Install VECTOR ATC/.test(html) && /not an app-store download/.test(html) && /not a Department of Defense approval/.test(html));
