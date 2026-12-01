@@ -1056,10 +1056,11 @@
 <script src="offline/client.js"></script>
 <script src="data/vector-config.js"></script>
 <script src="offline/data-api.js"></script>
+<script src="offline/station-build.js"></script>
 <script>
 (function(){
   const root=document.getElementById('app');
-  const APP_VER='0.8.56'; /* station-account */
+  const APP_VER='0.8.57'; /* station-build */
   const I={
     radar:'<svg viewBox="0 0 24 24" fill="none" stroke="#39f0a0" stroke-width="1.6"><path d="M19.07 4.93A10 10 0 1 0 22 12"/><path d="M12 12 19 5"/><circle cx="12" cy="12" r="1.6" fill="#39f0a0"/></svg>',
     home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',
@@ -8604,6 +8605,7 @@ function vectorAnswerHTML(query, hits){
       <section class="crw-block"><h3>Access codes</h3>${cards}</section>
       ${roster?`<section class="crw-block"><h3>Roster</h3>${roster}</section>`:''}
       ${adminCurrencyHTML()}
+      ${(globalThis.VATC_BUILD&&VATC_BUILD.html)?VATC_BUILD.html(escTxt):''}
     </div>`;
   }
   function rosterPack(u){
@@ -9986,6 +9988,7 @@ function pdfPaneHTML(){
   });
   document.getElementById('vatc').addEventListener('click',e=>{ const el=e.target.closest('[data-action]'); if(!el)return; const a=el.dataset.action;
     if(a.indexOf('crw')===0){ crewAction(a, el, e); return; }
+    if(a.indexOf('bld')===0){ if(globalThis.VATC_BUILD) VATC_BUILD.action(a, el); return; }
     if(a==='openlog'){ set({screen:'log', logPos:el.dataset.p||'all', logMsg:''}); return; }
     if(a==='logback'){ set({screen:'app', tab:'home', logMsg:''}); return; }
     if(a==='logpos'){ set({logPos:el.dataset.p||'all', logMsg:''}); return; }
@@ -10398,6 +10401,7 @@ function pdfPaneHTML(){
   });
   qzLoad();
   if(profileRemote()&&VATC_DATA.restore) VATC_DATA.restore().then(function(){ render(); });
+  document.addEventListener('vatc-build', function(){ render(); });
   render();
   navInit();
   render();
