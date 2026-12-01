@@ -1,0 +1,311 @@
+{
+  "id": "rfc-study",
+  "kind": "cards",
+  "name": "Radar final study",
+  "pos": "fin",
+  "acad": "ACAD-0533",
+  "topic": "Radar final",
+  "attach": "fin",
+  "gap": "NAVAIR 00-80T-114 is not in this app. FACMAN 6-2-1 points additional final-controller duties there, and FACMAN 6-2-3 points abnormality procedures there. These cards are the duties FACMAN 6-2-1 states and the PAR actions in JO 7110.65 sections 5-10 and 5-12. Linked to NFG ACAD 0533 (Radar Final Control).",
+  "cards": [
+    {
+      "id": "rfc-duty-land",
+      "q": "Final controller: where does the landing clearance come from, and who hears it?",
+      "a": "Obtain it from the tower and relay it to the pilot on final.",
+      "tag": "Duties",
+      "pos": "fin",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "6-2-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "Obtaining landing clearance from the tower and relaying to the pilot on final approach"
+      }
+    },
+    {
+      "id": "rfc-duty-relay",
+      "q": "How do you pass instructions you got from the tower or the Radar Supervisor?",
+      "a": "Relay the traffic information, clearances, restrictions, and other instructions verbatim.",
+      "tag": "Duties",
+      "pos": "fin",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "6-2-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "from the tower or Radar Supervisor verbatim"
+      }
+    },
+    {
+      "id": "rfc-duty-navair",
+      "q": "Where does FACMAN put the final controller's additional duties?",
+      "a": "NAVAIR 00-80T-114. That manual is not loaded here, so those additional duties are not on this card.",
+      "tag": "Duties",
+      "pos": "fin",
+      "src": {
+        "doc": "NFG FACMAN July 2026",
+        "pg": "6-2-1",
+        "pa": "DUTIES & RESPONSIBILITIES",
+        "hl": "Additional duties are outlined in NAVAIR 00-80T-114"
+      }
+    },
+    {
+      "id": "rfc-dh-stop",
+      "q": "On a PAR, abnormality conditions a through c no longer apply after what?",
+      "a": "After the aircraft passes decision height. Condition d, airport or traffic, is not in that exception.",
+      "tag": "Abnormalities",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-10-14",
+        "pa": "FINAL APPROACH ABNORMALITIES",
+        "hl": "do not apply after the aircraft passes decision height on a PAR approach"
+      }
+    },
+    {
+      "id": "rfc-elev-now",
+      "q": "PAR elevation fails during the approach. What do you do first?",
+      "a": "Discontinue PAR instructions. Tell the aircraft to take over visually or, if unable, to execute a missed approach.",
+      "tag": "PAR",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-12-10",
+        "pa": "ELEVATION FAILURE",
+        "hl": "Discontinue PAR instructions and tell the aircraft to take over visually or if unable, to execute a missed approach"
+      }
+    },
+    {
+      "id": "rfc-elev-phrase",
+      "q": "Elevation-failure phraseology",
+      "a": "NO GLIDEPATH INFORMATION AVAILABLE. IF RUNWAY, APPROACH/RUNWAY LIGHTS, NOT IN SIGHT, EXECUTE MISSED APPROACH/(alternative instructions).",
+      "tag": "PAR",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-12-10",
+        "pa": "ELEVATION FAILURE",
+        "hl": "NO GLIDEPATH INFORMATION AVAILABLE"
+      }
+    },
+    {
+      "id": "rfc-elev-offer",
+      "q": "Elevation failed and a surveillance approach exists for the same runway. What do you offer?",
+      "a": "Tell the aircraft a surveillance approach can be given. Use ASR or PAR azimuth. With PAR azimuth, say that mileages will be from touchdown.",
+      "tag": "PAR",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-12-10",
+        "pa": "ELEVATION FAILURE",
+        "hl": "inform the aircraft that a surveillance approach can be given"
+      }
+    },
+    {
+      "id": "rfc-elev-before",
+      "q": "PAR elevation is already inoperative before you start the approach. What do you apply?",
+      "a": "Paragraph 5-12-10 a2: offer the surveillance approach. Do not start a precision approach on a failed elevation display.",
+      "tag": "PAR",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-12-10",
+        "pa": "ELEVATION FAILURE",
+        "hl": "inoperative before starting a precision approach, apply subparagraph a2"
+      }
+    },
+    {
+      "id": "rfc-asr-out",
+      "q": "The ASR is unusable. When may you still run a PAR?",
+      "a": "When a nonradar approach will put the aircraft over a NAVAID or DME fix inside precision-radar coverage, or an adjacent radar facility can hand the aircraft directly to the PAR controller.",
+      "tag": "PAR",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-12-11",
+        "pa": "SURVEILLANCE UNUSABLE",
+        "hl": "PAR approaches may be conducted when the ASR is unusable"
+      }
+    },
+    {
+      "id": "rfc-glide",
+      "q": "When do you say APPROACHING GLIDEPATH?",
+      "a": "About 10 to 30 seconds before final descent.",
+      "tag": "PAR",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-12-1",
+        "pa": "GLIDEPATH NOTIFICATION",
+        "hl": "approximately 10 to 30 seconds before final descent"
+      }
+    },
+    {
+      "id": "rfc-dh-ask",
+      "q": "When do you give the pilot the decision height?",
+      "a": "When the pilot requests it. Say DECISION HEIGHT and the number of feet.",
+      "tag": "PAR",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-12-2",
+        "pa": "DECISION HEIGHT (DH) NOTIFICATION",
+        "hl": "Provide the DH to any pilot who requests it"
+      }
+    },
+    {
+      "id": "rfc-begin",
+      "q": "The aircraft reaches the point where final descent starts. What do you say?",
+      "a": "BEGIN DESCENT.",
+      "tag": "PAR",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-12-3",
+        "pa": "DESCENT INSTRUCTION",
+        "hl": "BEGIN DESCENT"
+      }
+    },
+    {
+      "id": "rfc-rate",
+      "q": "How often should you transmit on a precision final, and what do you not do with the microphone?",
+      "a": "About every 5 seconds. Do not key the transmitter continuously.",
+      "tag": "PAR",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-12-4",
+        "pa": "GLIDEPATH AND COURSE INFORMATION",
+        "hl": "should occur approximately every 5 seconds"
+      }
+    },
+    {
+      "id": "rfc-trend",
+      "q": "How may you modify trend information?",
+      "a": "With RAPIDLY or SLOWLY, as appropriate. Example: going above glidepath, or left of course and correcting.",
+      "tag": "PAR",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-12-4",
+        "pa": "GLIDEPATH AND COURSE INFORMATION",
+        "hl": "modified by the terms \"RAPIDLY\" or \"SLOWLY,\" as appropriate"
+      }
+    },
+    {
+      "id": "rfc-mile",
+      "q": "How often do you give distance from touchdown on final?",
+      "a": "At least once each mile.",
+      "tag": "PAR",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-12-5",
+        "pa": "DISTANCE FROM TOUCHDOWN",
+        "hl": "at least once each mile on final approach"
+      }
+    },
+    {
+      "id": "rfc-atdh",
+      "q": "The aircraft reaches the published decision height. What do you say?",
+      "a": "AT DECISION HEIGHT.",
+      "tag": "PAR",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-12-6",
+        "pa": "DECISION HEIGHT",
+        "hl": "AT DECISION HEIGHT"
+      }
+    },
+    {
+      "id": "rfc-below",
+      "q": "Glidepath and course information below decision height is",
+      "a": "Advisory only. 14 CFR 91.175 is the pilot's rule for going below decision height.",
+      "tag": "PAR",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-12-7",
+        "pa": "POSITION ADVISORIES",
+        "hl": "below decision height is advisory only"
+      }
+    },
+    {
+      "id": "rfc-lights",
+      "q": "The aircraft is passing over the approach lights. What do you say?",
+      "a": "OVER APPROACH LIGHTS.",
+      "tag": "PAR",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-12-7",
+        "pa": "POSITION ADVISORIES",
+        "hl": "OVER APPROACH LIGHTS"
+      }
+    },
+    {
+      "id": "rfc-until",
+      "q": "You keep giving glidepath and course information until",
+      "a": "The aircraft passes over the landing threshold.",
+      "tag": "PAR",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-12-7",
+        "pa": "POSITION ADVISORIES",
+        "hl": "until the aircraft passes over threshold"
+      }
+    },
+    {
+      "id": "rfc-stop",
+      "q": "When do you discontinue precision approach guidance?",
+      "a": "The pilot asks; you believe a safe approach to the threshold is questionable; the aircraft passes over the landing threshold; or the pilot reports the runway or approach lights in sight and asks, or says, they will proceed visually.",
+      "tag": "PAR",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-12-8",
+        "pa": "APPROACH GUIDANCE TERMINATION",
+        "hl": "continuation of a safe approach to the landing threshold is questionable"
+      }
+    },
+    {
+      "id": "rfc-not-visual",
+      "q": "The pilot says \"runway in sight\" or \"visual.\" Is that a request to proceed visually?",
+      "a": "No. That report alone is not a request to proceed visually.",
+      "tag": "PAR",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-12-8",
+        "pa": "APPROACH GUIDANCE TERMINATION",
+        "hl": "is not a request to proceed visually"
+      }
+    },
+    {
+      "id": "rfc-freq",
+      "q": "After you tell the aircraft to proceed visually, which frequency do they stay on?",
+      "a": "The final controller's frequency until touchdown, unless you instruct otherwise. PAR procedures stop, and you keep monitoring final and the frequency.",
+      "tag": "PAR",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-12-8",
+        "pa": "APPROACH GUIDANCE TERMINATION",
+        "hl": "remain on final controller's frequency until touchdown"
+      }
+    },
+    {
+      "id": "rfc-noclr",
+      "q": "The tower clearance is canceled or never arrives. What do you say?",
+      "a": "TOWER CLEARANCE CANCELED/NOT RECEIVED, then the alternative instructions.",
+      "tag": "PAR",
+      "pos": "fin",
+      "src": {
+        "doc": "JO 7110.65BB",
+        "pg": "5-10-13",
+        "pa": "TOWER CLEARANCE",
+        "hl": "TOWER CLEARANCE CANCELED/NOT RECEIVED"
+      }
+    }
+  ]
+}
