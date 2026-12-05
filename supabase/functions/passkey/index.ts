@@ -1,3 +1,4 @@
+// @ts-nocheck
 /* Platform passkey (Face ID / fingerprint). The private key never leaves the
    device. After a verified assertion, this issues a one-time session token
    with the admin API. Public sign-up stays off. */

@@ -37,8 +37,8 @@ assert.equal(originFrom('http://vector-atc.pages.dev'), null);
 assert.equal(originFrom('https://evil.example'), null);
 assert.equal(originFrom('https://pages.dev'), null);
 
-const joinSrc = fs.readFileSync(path.join(root, 'supabase/functions/join/index.js'), 'utf8');
-const passSrc = fs.readFileSync(path.join(root, 'supabase/functions/passkey/index.js'), 'utf8');
+const joinSrc = fs.readFileSync(path.join(root, 'supabase/functions/join/index.ts'), 'utf8');
+const passSrc = fs.readFileSync(path.join(root, 'supabase/functions/passkey/index.ts'), 'utf8');
 assert.equal(joinSrc.includes('body.role'), false);
 assert.equal(joinSrc.includes('grant.role'), true);
 assert.equal(joinSrc.includes('serviceClient'), true);

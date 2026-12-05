@@ -21,7 +21,7 @@ Deno.serve(async (req) => {
   }
 
   const checked = validateJoin(body);
-  if (!checked.ok) return json({ error: checked.error }, 200, site.origin);
+  if (!checked.ok || !checked.fields) return json({ error: checked.error || 'That sign-up could not be read.' }, 200, site.origin);
   const fields = checked.fields;
   const admin = serviceClient();
   if (!admin) return json({ error: 'The station could not create the account.' }, 500, site.origin);
@@ -42,8 +42,7 @@ Deno.serve(async (req) => {
       crew_id: grant.crew_id
     }
   });
-  const user = created.data && (created.data.user || created.data);
-  const userId = user && user.id;
+  const userId = created.data && created.data.user && created.data.user.id;
   if (created.error || !userId) {
     await admin.rpc('release_access_code', { p_code: fields.accessCode });
     const msg = String((created.error && created.error.message) || '').toLowerCase();
