@@ -156,7 +156,7 @@
       bag = emptyBag();
       return '';
     }
-    var profiles = dataOf(await sb.from('profiles').select('id, username, display_name, facility_id, role, facilities(item_prefix,name), facility_crews(name)').eq('id', user.id));
+    var profiles = dataOf(await sb.from('profiles').select('id, username, display_name, facility_id, role, facilities!profiles_facility_id_fkey(item_prefix,name), facility_crews(name)').eq('id', user.id));
     var profile = profiles[0];
     if (!profile) return 'This account has no station profile yet.';
     var facility = profile.facilities || {};
@@ -171,7 +171,7 @@
     var acads = dataOf(await sb.from('acads').select('id, public_id, title, lesson_id').eq('state', 'approved'));
     var cards = dataOf(await sb.from('flashcards').select('id, prompt, answer, quizlet_id').eq('state', 'approved'));
     var cites = dataOf(await sb.from('citations').select('item_kind, item_id, locator, quote'));
-    var people = dataOf(await sb.from('profiles').select('username, display_name, role, facility_id, facilities(item_prefix), facility_crews(name)'));
+    var people = dataOf(await sb.from('profiles').select('username, display_name, role, facility_id, facilities!profiles_facility_id_fkey(item_prefix), facility_crews(name)'));
     bag.id = profile.id;
     bag.facilityId = profile.facility_id;
     bag.positionsByCode = {};

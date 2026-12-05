@@ -14,9 +14,16 @@ const RANKS = {
 const HOSTS = {
   'christopherstuart2801-commits.github.io': true,
   'vector-atc.pages.dev': true,
+  'vectoratc.dev': true,
+  'www.vectoratc.dev': true,
   localhost: true,
   '127.0.0.1': true
 };
+
+function allowedHost(host) {
+  if (HOSTS[host]) return true;
+  return host.endsWith('.vector-atc.pages.dev') && host.length > '.vector-atc.pages.dev'.length;
+}
 
 function tokens(value) {
   return String(value || '').toLowerCase().replace(/\./g, ' ').split(/[^a-z0-9]+/).filter(Boolean);
@@ -60,14 +67,15 @@ function validateJoin(body) {
   };
 }
 
-/* github.io and pages.dev are public suffixes, so these hosts cannot share a
-   parent RP ID. The RP ID is the host that is open now. A passkey saved on
-   one host is not offered on the other. */
+/* github.io, pages.dev, and vectoratc.dev do not share one parent RP ID.
+   Preview hosts under vector-atc.pages.dev are allowed. The RP ID is the host
+   that is open now, so a passkey saved on one host is not offered on another.
+   www.vectoratc.dev and vectoratc.dev are separate hosts for the same reason. */
 function originFrom(header) {
   let url;
   try { url = new URL(String(header || '').trim()); } catch (e) { return null; }
   const host = String(url.hostname || '').toLowerCase();
-  if (!HOSTS[host]) return null;
+  if (!allowedHost(host)) return null;
   const loop = host === 'localhost' || host === '127.0.0.1';
   if (url.protocol !== 'https:' && !(loop && url.protocol === 'http:')) return null;
   if (url.username || url.password) return null;

@@ -36,6 +36,13 @@ assert.equal(local.rpID, 'localhost');
 assert.equal(originFrom('http://vector-atc.pages.dev'), null);
 assert.equal(originFrom('https://evil.example'), null);
 assert.equal(originFrom('https://pages.dev'), null);
+assert.equal(originFrom('https://signup-test.vector-atc.pages.dev').rpID, 'signup-test.vector-atc.pages.dev');
+assert.equal(originFrom('https://other-preview.vector-atc.pages.dev').origin, 'https://other-preview.vector-atc.pages.dev');
+assert.equal(originFrom('https://vectoratc.dev').rpID, 'vectoratc.dev');
+assert.equal(originFrom('https://www.vectoratc.dev').rpID, 'www.vectoratc.dev');
+assert.equal(originFrom('https://notvector-atc.pages.dev'), null);
+assert.equal(originFrom('http://signup-test.vector-atc.pages.dev'), null);
+assert.equal(originFrom('https://vector-atc.pages.dev.evil.example'), null);
 
 const joinSrc = fs.readFileSync(path.join(root, 'supabase/functions/join/index.ts'), 'utf8');
 const passSrc = fs.readFileSync(path.join(root, 'supabase/functions/passkey/index.ts'), 'utf8');

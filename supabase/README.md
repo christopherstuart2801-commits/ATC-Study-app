@@ -19,10 +19,13 @@ Order:
 9. `20261201120800_demo_seed_knfg.sql`
 10. `20261205120000_access_codes.sql`
 11. `20261205120100_passkeys.sql`
+12. `20261205120200_service_role_is_owner.sql`
 
-The hosted project already has files 1–9 applied. Apply 10, then 11. Do not
-apply them from this repository's tooling. Use the SQL editor or
-`supabase db push` after you link the project yourself.
+The hosted project already has files 1–9 applied, and file 12 is already
+applied there too. Apply 10, then 11. File 12 only grants
+`app_private.is_owner()` to `service_role`, and repeating that grant does
+nothing. Do not apply them from this repository's tooling. Use the SQL editor
+or `supabase db push` after you link the project yourself.
 
 The last of the original files loads station KNFG, Crew 1, Crew 2, the six
 catalog positions, and the public FAA order JO 7110.65 as metadata plus its
