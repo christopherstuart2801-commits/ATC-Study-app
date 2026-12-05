@@ -876,8 +876,8 @@
   #vatc .brand .sub{ display:block; font-size:7px; letter-spacing:.06em; white-space:nowrap; }
   #vatc .stnchip > div{ display:none; }
   #vatc .btn-ghost{ min-height:40px; padding:6px 8px; }
-  #vatc .tabs{ display:flex; gap:3px; padding:4px 4px 0; overflow-x:auto; background:#0a1211; border-bottom:1px solid var(--line); border-top:0; position:sticky; top:0; }
-  #vatc .tab{ flex-direction:row; border-radius:8px 8px 0 0; min-height:42px; }
+  #vatc .tabs{ display:flex; gap:2px; padding:4px 2px 0; overflow-x:hidden; background:#0a1211; border-bottom:1px solid var(--line); border-top:0; position:sticky; top:0; }
+  #vatc .tab{ flex-direction:row; border-radius:8px 8px 0 0; min-height:42px; overflow:hidden; }
   #vatc .tab svg{ display:none; }
   #vatc .tabs:not(:has([data-t="admin"])) .tab[data-t="home"],
   #vatc .tabs:not(:has([data-t="admin"])) .tab[data-t="ask"],
@@ -888,7 +888,8 @@
     justify-content:center; font-size:10px; letter-spacing:.02em; padding:10px 1px;
   }
   #vatc .tabs:has([data-t="admin"]) .tab{
-    flex:1 1 0; min-width:0; justify-content:center; font-size:8.5px; letter-spacing:0; padding:10px 1px;
+    flex:1 1 0; min-width:0; max-width:none; justify-content:center;
+    font-size:10px; letter-spacing:0; padding:8px 0; overflow:hidden;
   }
   #vatc .trackbar{ padding:8px 12px; gap:5px; }
   #vatc .tk{ min-height:36px; font-size:12px; }
@@ -8765,8 +8766,9 @@ function vectorAnswerHTML(query, hits){
     const cards=users.length?users.map(accessCodeCard).join(''):`<p class="log-lead">No one is on Crew ${id} in this demo.</p>`;
     const roster=users.length?users.map(u=>`<p class="log-posline"><b>${escTxt(u.name)}</b><span>${escTxt(PROF_ROLE[u.role]||u.role)}</span></p>`).join(''):'';
     const codeBlock=profileRemote()?signUpCodesHTML():`<section class="crw-block"><h3>Access codes</h3><p class="log-lead">Each code is for one person. A student code opens all of the LQs so they can study ahead. A code does not sign anyone in.</p>${cards}</section>`;
+    const demoPill=(accountMode()==='demo'||accountMode()==='down')?'<p><span class="pill warn">DEMO DATA</span></p>':'';
     return `<div class="crw" data-crw="board"><h2 class="sec">Admin</h2>
-      <p><span class="pill warn">DEMO DATA</span></p>
+      ${demoPill}
       ${profileRemote()?'<p class="log-lead">Invites and people for this station.</p>':''}
       <div class="crw-seg"><button type="button" class="${id==='1'?'on':''}" data-action="crwcrew" data-c="1">Crew 1</button><button type="button" class="${id==='2'?'on':''}" data-action="crwcrew" data-c="2">Crew 2</button></div>
       ${codeBlock}
