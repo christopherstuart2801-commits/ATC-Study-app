@@ -146,8 +146,6 @@
 #vatc .pcard.ptile .pn{ font-size:16px; line-height:1.2; padding-right:0; }
 #vatc .pcard.ptile .pcpct{ font-size:12px; }
 #vatc .pcard.ptile .psub{ font-family:var(--fm); font-size:9.5px; letter-spacing:.06em; color:var(--muted); margin-top:4px; }
-#vatc .pcard.ptile .psub.lock{ color:var(--amber); }
-#vatc .tk.lq-lock{ box-shadow:inset 0 0 0 1px rgba(255,178,77,.55); }
 #vatc .pgrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px;} @media(max-width:640px){#vatc .pgrid{grid-template-columns:1fr;}}
 #vatc .pcard{ border:1px solid var(--line); border-radius:10px; padding:10px 12px; background:var(--panel); cursor:default; transition:.15s; position:relative;}
 #vatc .pcard:hover{ border-color:var(--green);} #vatc .pcard.on{ border-color:var(--green); box-shadow:0 0 0 1px var(--green) inset;}
@@ -5560,7 +5558,7 @@ function vectorAnswerHTML(query, hits){
   const TAB_HINT={ask:'Search every pub and get a cited answer.',learn:'Your LQS ACADs with references and tests.',cards:'Study sets by position and ACAD.',reference:'7110.65, FACMAN, FLIP plates and more.',admin:'Each access code, who it is for, and what it unlocks.',crew:'Each access code, who it is for, and what it unlocks.'};
   function tabHint(){ let tab=S.tab==='train'?'learn':S.tab; if(tab==='learn'&&S.learnMode==='cards') tab='cards'; const h=TAB_HINT[tab]; return h?`<div class="tabhint">${h}</div>`:''; }
   function trackbar(){ let out='<span class="grplbl">TWR</span>';
-    const chip=p=>`<span class="tk ${S.pos===p.k?'on':''}${lqUnlocked(p.k)?'':' lq-lock'}" role="button" tabindex="0" data-action="pos" data-p="${p.k}">${p.sn}</span>`;
+    const chip=p=>`<span class="tk ${S.pos===p.k?'on':''}" role="button" tabindex="0" data-action="pos" data-p="${p.k}">${p.sn}</span>`;
     out+=POS.filter(p=>p.g==='TOWER').map(chip).join('');
     out+='<span class="grplbl">RDR</span>'+POS.filter(p=>p.g==='RADAR').map(chip).join('');
     return `<div class="trackbar">${out}</div>`; }
@@ -6979,34 +6977,7 @@ function vectorAnswerHTML(query, hits){
     return `<h2 class="sec">This month</h2><p class="log-lead">${escTxt(currencyMonthName(month))}. Enter the hours, then tap Log to mark that position current for this month.</p>${msg}${rows}<h2 class="sec">Past months</h2>${history}`;
   }
   const TRAIN_ORDER=['cd','gnd','lcl','rfd','fin','arr'];
-  function profileCurrentPos(u){
-    const by={};
-    ((u&&u.positions)||[]).forEach(p=>{ if(p&&p.code) by[p.code]=p.status||'not started'; });
-    let lastTrain=-1, lastQual=-1;
-    TRAIN_ORDER.forEach((k,i)=>{
-      if(by[k]==='in training') lastTrain=i;
-      if(by[k]==='qualified') lastQual=i;
-    });
-    if(lastTrain>=0) return TRAIN_ORDER[lastTrain];
-    if(lastQual>=0 && lastQual<TRAIN_ORDER.length-1) return TRAIN_ORDER[lastQual+1];
-    if(lastQual>=0) return TRAIN_ORDER[lastQual];
-    return TRAIN_ORDER[0];
-  }
-  function lqUnlocked(pos){
-    const u=profileUser();
-    if(!u||u.role!=='student') return true;
-    if(String(u.accessCode||'').trim()) return true;
-    const ci=TRAIN_ORDER.indexOf(profileCurrentPos(u));
-    const pi=TRAIN_ORDER.indexOf(pos);
-    if(ci<0||pi<0) return true;
-    return pi<=ci;
-  }
-  function lqLockedHTML(){
-    const u=profileUser();
-    const cur=PN[profileCurrentPos(u)]||'the current position';
-    const name=PN[S.pos]||S.pos;
-    return `<div class="qmeta"><span class="pill warn">LQs locked</span></div><h2 class="sec">${escTxt(name)}</h2><p class="log-lead">These LQs are ahead of ${escTxt(cur)}, the position on the record now. An access code opens every position so this student can study ahead.</p>`;
-  }
+  function lqUnlocked(){ return true; }
   function profileWrite(part, list){
     if(profileRemote()){ VATC_DATA.write(part, list); return; }
     const base=profileBase();
@@ -7292,7 +7263,6 @@ function vectorAnswerHTML(query, hits){
   function profileLqHTML(who){
     const blocks=POS.map(p=>{
       const list=(syllabusFor(p.k).list)||[];
-      if(!lqUnlocked(p.k)) return `<div class="crw-block"><h3>${escTxt(p.n)}</h3><p class="log-lead">Locked. This position is ahead of the one on the record. An access code opens it.</p></div>`;
       if(!list.length) return `<div class="crw-block"><h3>${escTxt(p.n)}</h3><p class="log-lead">No LQs loaded for this position yet.</p></div>`;
       const rows=list.map(t=>{
         const ids=lessonIds(t, who.facility);
@@ -7430,8 +7400,7 @@ function vectorAnswerHTML(query, hits){
     const tile=p=>{
       const P=posProgress(p.k);
       const pending=!syllabusFor(p.k).list.length;
-      const locked=!lqUnlocked(p.k);
-      const sub=locked?'<div class="psub lock">LQs locked</div>':(pending?'<div class="psub">ACAD pending</div>':'');
+      const sub=pending?'<div class="psub">ACAD pending</div>':'';
       return `<div class="home-row" data-station="${escTxt(S.station)}" data-pos="${escTxt(p.k)}"><div class="pcard ptile ${S.pos===p.k?'on':''}" data-action="poslearn" data-p="${p.k}" tabindex="0" role="button">
         <span class="pcpct">${P.pct}%</span><div class="pn">${p.n}</div>${sub}</div>${posRecHTML(p)}</div>`;
     };
@@ -7544,7 +7513,6 @@ function vectorAnswerHTML(query, hits){
   function learnView(){
     // ACAD cite open: PDF only — no FIND / pub shelf / text overview (those stay on Reference)
     if(S.pub && S.learnReturn) return pdfPaneHTML();
-    if((S.learnMode||'acad')!=='cards' && !lqUnlocked(S.pos)) return lqLockedHTML();
     const hasAcad=!!syllabusFor(S.pos).list.length;
     let mode=S.learnMode||'acad';
     if(mode!=='acad' && mode!=='cards' && mode!=='test') mode='acad';

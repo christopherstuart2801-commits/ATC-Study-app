@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const VERSION = '0.8.61-1';
+const VERSION = '0.8.61-2';
 const SITE = path.join(__dirname, '..');
 
 const SHELL = [

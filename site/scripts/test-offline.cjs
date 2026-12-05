@@ -34,7 +34,7 @@ const sandbox = { self: {} };
 vm.runInNewContext(fs.readFileSync(path.join(site, 'offline', 'manifest.js'), 'utf8'), sandbox);
 const manifest = sandbox.self.VATC_MANIFEST;
 
-ok('manifest version matches builder', manifest.version === VERSION && manifest.version === '0.8.61-1');
+ok('manifest version matches builder', manifest.version === VERSION && manifest.version === '0.8.61-2');
 ok('committed manifest matches enumeration', JSON.stringify(manifest) === JSON.stringify(built));
 ok('precache is an explicit list', Array.isArray(manifest.precache) && manifest.precache.every(p => typeof p === 'string' && !/[*?]/.test(p)));
 ok('lazy list is explicit pdfs only', manifest.lazy.length === 25 && manifest.lazy.every(p => p.startsWith('docs/') && p.endsWith('.pdf') && !/[*?]/.test(p)));
@@ -287,7 +287,7 @@ function envFor(fetchImpl, caches) {
   const harris = (roster.user || []).find(u => u.username === 'demo.harris');
   ok('harris is the master sergeant admin', harris && harris.name === 'MSgt Harris (Demo)' && harris.role === 'training_chief' && typeof harris.password === 'string' && harris.password.length > 0 && !harris.passwordHash);
   ok('stuart is the student and keeps the same hash', initials && initials.role === 'student' && initials.passwordHash === 'bd5ce2fcf52fd92709e65388151d63cefc65b75f0bbc7dcc8d401764bdfae427' && !Object.prototype.hasOwnProperty.call(initials, 'password'));
-  ok('position log opens a record and codes are labeled', /function logScreen\(/.test(html) && /function logDeepHTML\(/.test(html) && /<span>Code<\/span>/.test(html) && /<span>For<\/span>/.test(html) && /<span>Unlocks<\/span>/.test(html) && /function lqUnlocked\(/.test(html));
+  ok('position log opens a record and codes are labeled', /function logScreen\(/.test(html) && /function logDeepHTML\(/.test(html) && /<span>Code<\/span>/.test(html) && /<span>For<\/span>/.test(html) && /<span>Unlocks<\/span>/.test(html) && /function lqUnlocked\(\)\{ return true; \}/.test(html) && !/lq-lock/.test(html) && !/LQs locked/.test(html) && !/This position is ahead/.test(html));
   ok('username match trims and ignores case', /function profileNameKey/.test(html) && /trim\(\)\.toLowerCase\(\)/.test(html) && /profileFindUser\(user\)/.test(html));
   ok('guide and feedback routes are in the page', /data-action="guide"/.test(html) && /data-action="feedback"/.test(html) && /#guide/.test(html) && /#feedback/.test(html));
   ok('install guidance names Windows and iPhone without a store', /Add to Home Screen/.test(html) && /Install VECTOR ATC/.test(html) && /not an app-store download/.test(html) && /not a Department of Defense approval/.test(html));
