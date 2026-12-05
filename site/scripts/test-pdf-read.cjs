@@ -1,0 +1,61 @@
+/* Full-screen reader math and the Learn affordance. No network and no PDF bytes. */
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+require(path.join(__dirname, '..', 'offline', 'pdf-read.js'));
+const R = globalThis.VATC_PDFREAD;
+
+assert.equal(R.pinchScale(1, 100, 250), 2.5);
+assert.equal(R.pinchScale(2, 100, 1000), R.MAX_SCALE);
+assert.equal(R.pinchScale(2, 80, 10), R.MIN_SCALE);
+assert.equal(R.pinchScale(1.5, 0, 40), 1.5);
+
+const pt = R.contentPoint(200, 100, -40, -20, 2);
+assert.deepEqual(pt, { x: 120, y: 60 });
+const back = R.placeAt(200, 100, pt.x, pt.y, 2);
+assert.equal(back.x, -40);
+assert.equal(back.y, -20);
+
+const stretched = R.rubber(-5200, -5000, 0, 400);
+assert.ok(stretched > -5200 && stretched < -5000);
+assert.equal(R.rubber(-20, -5000, 0, 400), -20);
+
+const heights = [100, 100, 80];
+assert.equal(R.pageAt(10, heights, 8), 1);
+assert.equal(R.pageAt(150, heights, 8), 2);
+assert.equal(R.offsetForPage(1, heights, 8), 0);
+assert.equal(R.offsetForPage(3, heights, 8), 100 + 8 + 100 + 8);
+assert.equal(R.pageAt(R.offsetForPage(2, heights, 8) + 1, heights, 8), 2);
+
+const px = R.canvasPixelScale(1000, 1400, 3);
+assert.ok(px * 1000 <= 2048 + 1e-6);
+assert.ok(px * 1400 <= 2048 + 1e-6);
+assert.ok(px * 1000 * px * 1400 <= 2800000 + 1);
+
+assert.equal(R.nextZoom(1), R.TAP_ZOOM);
+assert.equal(R.nextZoom(2.5), 1);
+
+const aspects = [1.3, 1.3];
+const fit = R.worldFitH(400, aspects, 400 * 0.018);
+const anchor = R.captureAnchor(-100, -400, 400, 800, 2, fit);
+const fit2 = R.worldFitH(800, aspects, 800 * 0.018);
+const pos = R.restoreAfterResize(anchor, 800, 400, 2, fit2);
+const again = R.captureAnchor(pos.x, pos.y, 800, 400, 2, fit2);
+assert.ok(Math.abs(again.xFrac - anchor.xFrac) < 1e-9);
+assert.ok(Math.abs(again.docFracY - anchor.docFracY) < 1e-9);
+
+const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+assert.equal(html, fs.readFileSync(path.join(__dirname, '..', '..', 'index.html'), 'utf8'));
+assert.match(html, /Tap to open full screen/);
+assert.match(html, /learn-stage/);
+assert.match(html, /data-action="pdfopen"/);
+assert.match(html, /offline\/pdf-read\.js/);
+assert.match(html, /100dvh/);
+assert.match(html, /touch-action:none/);
+assert.match(html, /PREV PAGE/);
+assert.match(html, /NEXT PAGE/);
+assert.match(html, /function openPdfRead\(/);
+assert.match(html, /overscroll-behavior:contain/);
+
+console.log('pdf reader checks passed');
