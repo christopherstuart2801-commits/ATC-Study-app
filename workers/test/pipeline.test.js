@@ -4,6 +4,8 @@ import { buildDrafts } from '../src/drafts.js';
 import { chunkText, extractText } from '../src/extract.js';
 import { ATTESTATION, blockedMarker } from '../src/scan.js';
 import { buildMessages, chunksForFacility, quoteFound, verifyItem } from '../src/verify.js';
+import { welcomeLetter, sameSecret } from '../src/welcome.js';
+import worker from '../src/index.js';
 
 const SOURCE = 'Ground Control coordinates runway crossings with Local Control before the aircraft moves.';
 
@@ -99,4 +101,43 @@ endobj
   const chunks = chunkText(found);
   assert.equal(chunks.length >= 1, true);
   assert.equal(chunks[0].body.includes('Ground Control coordinates'), true);
+});
+
+test('welcome note names the person and the home-screen steps', () => {
+  const letter = welcomeLetter({
+    firstName: 'Christopher',
+    stationName: 'MCAS Camp Pendleton',
+    username: 'christopher.stuart',
+    appUrl: 'https://vectoratc.dev/'
+  });
+  assert.equal(letter.from.email, 'vector@vectoratc.dev');
+  assert.match(letter.text, /Hello Christopher/);
+  assert.match(letter.text, /You sign in as christopher\.stuart/);
+  assert.match(letter.text, /Add to Home Screen/);
+  assert.match(letter.text, /Add to Home screen or Install app/);
+  assert.match(letter.html, /Open VECTOR/);
+  assert.equal(sameSecret('same-secret', 'same-secret'), true);
+  assert.equal(sameSecret('same-secret', 'other-secret'), false);
+});
+
+test('welcome route refuses a missing secret and does not send', async () => {
+  let sent = 0;
+  const env = {
+    WELCOME_HOOK_SECRET: 'hook-secret',
+    ALLOWED_ORIGINS: '',
+    EMAIL: { send: async () => { sent++; return { messageId: '1' }; } }
+  };
+  const denied = await worker.fetch(new Request('https://worker.test/api/welcome', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer wrong' },
+    body: JSON.stringify({ to: 'ada@example.com', firstName: 'Ada', username: 'ada.ortiz', stationName: 'KNFG' })
+  }), env);
+  assert.equal(denied.status, 401);
+  assert.equal(sent, 0);
+  const unready = await worker.fetch(new Request('https://worker.test/api/welcome', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer hook-secret' },
+    body: JSON.stringify({ to: 'ada@example.com', firstName: 'Ada', username: 'ada.ortiz', stationName: 'KNFG' })
+  }), { WELCOME_HOOK_SECRET: 'hook-secret', ALLOWED_ORIGINS: '' });
+  assert.equal(unready.status, 503);
 });

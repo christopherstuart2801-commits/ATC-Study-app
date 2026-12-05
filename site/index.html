@@ -7374,7 +7374,7 @@ function vectorAnswerHTML(query, hits){
     const draft=S.joinDraft||{};
     const station=look.state==='ready'?look.name:'Finding your station…';
     const adminNote=look.role==='station_admin'?'<p class="acct-hint">This invite makes you an admin for this station.</p>':'';
-    return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="join" onsubmit="return false"><h1>Welcome</h1>${lead}${adminNote}<label>First name<input id="prof-first" autocomplete="given-name" maxlength="40" value="${escTxt(draft.first||'')}"></label><label>Last name<input id="prof-last" autocomplete="family-name" maxlength="40" value="${escTxt(draft.last||'')}"></label><label>Personal email<input id="prof-email" type="email" autocomplete="email" maxlength="120" value="${escTxt(draft.email||'')}"></label><label>Station<input id="prof-station" readonly value="${escTxt(station)}"></label><label>Username<input id="prof-user" autocomplete="username" maxlength="80" value="${escTxt(draft.user||'')}" placeholder="first.last"></label><p class="acct-hint">You sign in with this username.</p><label>Password<input id="prof-pass" type="password" autocomplete="new-password" maxlength="72" value="${escTxt(draft.pass||'')}"></label><button type="submit" class="acct-submit" data-action="profsubmit"${look.state==='ready'?'':' disabled'}>Create account</button><button type="button" class="acct-text" data-action="profsign">Already have an account? Sign in</button></form></div>`;
+    return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="join" onsubmit="return false"><h1>Welcome</h1>${lead}${adminNote}<label>First name<input id="prof-first" autocomplete="given-name" maxlength="40" value="${escTxt(draft.first||'')}"></label><label>Last name<input id="prof-last" autocomplete="family-name" maxlength="40" value="${escTxt(draft.last||'')}"></label><label>Personal email<input id="prof-email" type="email" autocomplete="email" maxlength="120" value="${escTxt(draft.email||'')}"></label><label>Station<input id="prof-station" readonly value="${escTxt(station)}"></label><label>Password<input id="prof-pass" type="password" autocomplete="new-password" maxlength="72" value="${escTxt(draft.pass||'')}"></label><button type="submit" class="acct-submit" data-action="profsubmit"${look.state==='ready'?'':' disabled'}>Create account</button><button type="button" class="acct-text" data-action="profsign">Already have an account? Sign in</button></form></div>`;
   }
   function accountBanner(){
     return `<header class="acct-banner"><div class="acct-mark">${I.radar}</div><div class="acct-brand"><b>VECTOR</b></div></header>`;
@@ -7388,15 +7388,17 @@ function vectorAnswerHTML(query, hits){
     if(join) return joinFormHTML(lead);
     const face=accountFace()?`<button type="button" class="acct-face" data-action="profpasskey">Sign in with Face ID</button>`:'';
     const newer=mode==='station'?`<button type="button" class="acct-text" data-action="profjoin">New here? Enter your access code</button>`:'';
-    return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="sign" onsubmit="return false"><h1>Sign in</h1>${lead}<label>Username<input id="prof-user" autocomplete="username" maxlength="80" placeholder="Operating initials"></label><label>Password<input id="prof-pass" type="password" autocomplete="current-password" maxlength="72"></label>${face}<button type="submit" class="acct-submit" data-action="proflogin">Submit</button>${newer}</form></div>`;
+    return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="sign" onsubmit="return false"><h1>Sign in</h1>${lead}<label>Username<input id="prof-user" autocomplete="username" maxlength="80" placeholder="first.last"></label><label>Password<input id="prof-pass" type="password" autocomplete="current-password" maxlength="72"></label>${face}<button type="submit" class="acct-submit" data-action="proflogin">Submit</button>${newer}</form></div>`;
   }
   function accountOfferHTML(){
     const alert=S.profileErr?' role="alert"':'';
     const lead=S.profileErr?escTxt(S.profileErr):'Next time you can sign in with Face ID or a fingerprint. Your password still works.';
-    return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="face" onsubmit="return false"><h1>Turn on Face ID / fingerprint</h1><p id="prof-err" class="acct-lead"${alert}>${lead}</p><button type="submit" class="acct-submit" data-action="profface">Turn on Face ID / fingerprint</button><button type="button" class="acct-text" data-action="profskipface">Not now</button></form></div>`;
+    const who=S.signedInAs?`<p class="acct-lead">You sign in as <b>${escTxt(S.signedInAs)}</b>.</p>`:'';
+    return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="face" onsubmit="return false"><h1>Turn on Face ID / fingerprint</h1>${who}<p id="prof-err" class="acct-lead"${alert}>${lead}</p><p class="acct-hint">On iPhone, the Home Screen icon keeps its own sign-in. Open it once and tap Sign in with Face ID.</p><button type="submit" class="acct-submit" data-action="profface">Turn on Face ID / fingerprint</button><button type="button" class="acct-text" data-action="profskipface">Not now</button></form></div>`;
   }
   function homeSheetHTML(){
-    return `<div class="overlay acct-sheet"><div class="acct-dialog" role="dialog" aria-modal="true" aria-labelledby="homesheet-title"><h2 id="homesheet-title">Save this page</h2><p>Keep VECTOR ATC on this device. You stay signed in when you come back.</p><p><b>iPhone Safari.</b> Tap Share, then Add to Home Screen.</p><p><b>Android Chrome.</b> Tap the menu, then Add to Home screen or Install app.</p><p><b>Desktop.</b> Bookmark this page, or use the install icon in the address bar. In Chrome or Edge, choose Install VECTOR ATC.</p><p>This is not an app-store download, and it is not a Department of Defense approval.</p><button type="button" class="acct-submit" data-action="homesheetok">Got it</button></div></div>`;
+    const who=S.signedInAs?`<p>You sign in as <b>${escTxt(S.signedInAs)}</b>.</p>`:'';
+    return `<div class="overlay acct-sheet"><div class="acct-dialog" role="dialog" aria-modal="true" aria-labelledby="homesheet-title"><h2 id="homesheet-title">Put VECTOR on your Home Screen</h2>${who}<p>Keep VECTOR ATC on this device. You stay signed in when you come back.</p><p><b>iPhone Safari.</b> Tap Share, then Add to Home Screen. That icon keeps its own sign-in, separate from Safari. Open it and tap Sign in with Face ID once.</p><p><b>Android Chrome.</b> Tap the menu, then Add to Home screen or Install app.</p><p><b>Desktop.</b> Bookmark this page, or use the install icon in the address bar. In Chrome or Edge, choose Install VECTOR ATC.</p><p>This is not an app-store download, and it is not a Department of Defense approval.</p><button type="button" class="acct-submit" data-action="homesheetok">Got it</button></div></div>`;
   }
   function wantHomeSheet(){ try{ return localStorage.getItem('vatc.homeSheet.v1')!=='1'; }catch(e){ return false; } }
   function finishSignIn(){
@@ -10146,18 +10148,12 @@ function pdfPaneHTML(){
   }
   document.getElementById('vatc').addEventListener('input',function(e){
     const el=e.target;
-    if(el&&(el.id==='prof-first'||el.id==='prof-last'||el.id==='prof-user'||el.id==='prof-email'||el.id==='prof-pass')){
+    if(el&&(el.id==='prof-first'||el.id==='prof-last'||el.id==='prof-email'||el.id==='prof-pass')){
       S.joinDraft=S.joinDraft||{};
       if(el.id==='prof-first') S.joinDraft.first=el.value;
       if(el.id==='prof-last') S.joinDraft.last=el.value;
       if(el.id==='prof-email') S.joinDraft.email=el.value;
       if(el.id==='prof-pass') S.joinDraft.pass=el.value;
-      if(el.id==='prof-user'){ S.userTouched=true; S.joinDraft.user=el.value; }
-      else if(!S.userTouched && (el.id==='prof-first'||el.id==='prof-last')){
-        const box=document.getElementById('prof-user');
-        const sug=suggestUsername((document.getElementById('prof-first')||{}).value,(document.getElementById('prof-last')||{}).value);
-        if(box&&sug){ box.value=sug; S.joinDraft.user=sug; }
-      }
       return;
     }
     if(!el||!el.getAttribute||!el.getAttribute('data-lq')) return;
@@ -10202,10 +10198,10 @@ function pdfPaneHTML(){
         firstName:(document.getElementById('prof-first')||{}).value||'',
         lastName:(document.getElementById('prof-last')||{}).value||'',
         contactEmail:(document.getElementById('prof-email')||{}).value||'',
-        username:(document.getElementById('prof-user')||{}).value||'',
+        username:suggestUsername((document.getElementById('prof-first')||{}).value,(document.getElementById('prof-last')||{}).value),
         password:(document.getElementById('prof-pass')||{}).value||''
       };
-      S.joinDraft={first:fields.firstName, last:fields.lastName, email:fields.contactEmail, user:fields.username, pass:fields.password};
+      S.joinDraft={first:fields.firstName, last:fields.lastName, email:fields.contactEmail, pass:fields.password};
       if(!String(fields.firstName).trim()||!String(fields.lastName).trim()||!String(fields.contactEmail).trim()||!String(fields.password)){
         S.profileErr='Enter your first name, last name, email, and a password.';
         render();
@@ -10219,6 +10215,7 @@ function pdfPaneHTML(){
       if(!globalThis.VATC_DATA||!VATC_DATA.join){ S.profileErr='The station sign-in did not load.'; render(); return; }
       VATC_DATA.join(fields).then(function(err){
         if(err){ S.profileErr=accountMode()==='down'?'':err; if(/no longer available|not valid/i.test(String(err||''))) S.joinLook=null; render(); return; }
+        S.signedInAs=(VATC_DATA.signedUpUsername&&VATC_DATA.signedUpUsername())||fields.username;
         S.joinDraft=null;
         if(accountFace()){ S.passkeyOffer=true; S.profileErr=''; set({screen:'profile', profileErr:''}); return; }
         finishSignIn();

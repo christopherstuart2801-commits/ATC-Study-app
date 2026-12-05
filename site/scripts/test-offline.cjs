@@ -34,7 +34,7 @@ const sandbox = { self: {} };
 vm.runInNewContext(fs.readFileSync(path.join(site, 'offline', 'manifest.js'), 'utf8'), sandbox);
 const manifest = sandbox.self.VATC_MANIFEST;
 
-ok('manifest version matches builder', manifest.version === VERSION && manifest.version === '0.8.60-1');
+ok('manifest version matches builder', manifest.version === VERSION && manifest.version === '0.8.61-1');
 ok('committed manifest matches enumeration', JSON.stringify(manifest) === JSON.stringify(built));
 ok('precache is an explicit list', Array.isArray(manifest.precache) && manifest.precache.every(p => typeof p === 'string' && !/[*?]/.test(p)));
 ok('lazy list is explicit pdfs only', manifest.lazy.length === 25 && manifest.lazy.every(p => p.startsWith('docs/') && p.endsWith('.pdf') && !/[*?]/.test(p)));
@@ -282,7 +282,7 @@ function envFor(fetchImpl, caches) {
   const initials = (roster.user || []).find(u => u.username === 'cs');
   ok('initials account stores a hash and not a password', initials && /^[a-f0-9]{64}$/.test(initials.passwordHash) && !Object.prototype.hasOwnProperty.call(initials, 'password'));
   ok('other demo accounts keep a plaintext password', (roster.user || []).filter(u => u.username !== 'cs').every(u => typeof u.password === 'string' && u.password.length && !u.passwordHash));
-  ok('login hint names initials and the two demo usernames', /placeholder="Operating initials"/.test(html) && !/EDIPI/.test(html) && /Admin demo username: demo\.harris/.test(html) && /Student demo username: cs/.test(html) && !/demo\.jblake/.test(html) && !/demo123/.test(html) && /passwordHash/.test(html) && /subtle\.digest\('SHA-256'/.test(html));
+  ok('login hint names initials and the two demo usernames', /placeholder="first\.last"/.test(html) && !/EDIPI/.test(html) && /Admin demo username: demo\.harris/.test(html) && /Student demo username: cs/.test(html) && !/demo\.jblake/.test(html) && !/demo123/.test(html) && /passwordHash/.test(html) && /subtle\.digest\('SHA-256'/.test(html));
   ok('demo roster is Harris and Stuart only', (roster.user || []).map(u => u.username).join(',') === 'demo.harris,cs');
   const harris = (roster.user || []).find(u => u.username === 'demo.harris');
   ok('harris is the master sergeant admin', harris && harris.name === 'MSgt Harris (Demo)' && harris.role === 'training_chief' && typeof harris.password === 'string' && harris.password.length > 0 && !harris.passwordHash);

@@ -2,7 +2,7 @@
    The role and station come from the code, never from this request.
    The service-role key is read from the function environment only. */
 import { serviceClient } from '../_shared/admin.js';
-import { validateJoin, originFrom } from '../_shared/account.js';
+import { validateJoin, originFrom, emailFor, usernameCandidates } from '../_shared/account.js';
 import { json, empty } from '../_shared/http.js';
 
 type Admin = NonNullable<ReturnType<typeof serviceClient>>;
@@ -66,50 +66,87 @@ Deno.serve(async (req) => {
     return json({ error: 'That access code is not valid.' }, 200, site.origin);
   }
 
-  const created = await admin.auth.admin.createUser({
-    email: fields.email,
-    password: fields.password,
-    email_confirm: true,
-    app_metadata: {
-      role: grant.role,
-      facility_id: grant.facility_id,
-      crew_id: grant.crew_id
-    }
-  });
-  const userId = created.data && created.data.user && created.data.user.id;
-  if (created.error || !userId) {
+  const made = await createAccount(admin, fields, grant);
+  if (made.error || !made.username) {
     await admin.rpc('release_access_code', { p_code: fields.accessCode });
-    const msg = String((created.error && created.error.message) || '').toLowerCase();
-    const code = created.error && created.error.code;
-    if (msg.includes('already') || code === 'email_exists' || code === 'user_already_exists') {
-      return json({ error: 'That username is not available.' }, 200, site.origin);
-    }
-    return json({ error: 'The station could not create the account.' }, 200, site.origin);
+    return json({ error: made.error || 'The station could not create the account.' }, 200, site.origin);
   }
 
-  const profile = await admin.from('profiles').insert({
-    id: userId,
-    username: fields.username,
-    display_name: fields.displayName,
-    first_name: fields.firstName,
-    last_name: fields.lastName,
-    contact_email: fields.contactEmail,
-    facility_id: grant.facility_id,
-    crew_id: grant.crew_id,
-    role: grant.role
-  });
-  if (profile.error) {
-    try { await admin.auth.admin.deleteUser(userId); } catch (err) { /* release the code either way */ }
-    await admin.rpc('release_access_code', { p_code: fields.accessCode });
-    const msg = String(profile.error.message || '').toLowerCase();
-    if (msg.includes('contact_email')) {
-      return json({ error: 'That email is already on an account.' }, 200, site.origin);
-    }
-    if (msg.includes('duplicate') || msg.includes('unique') || profile.error.code === '23505') {
-      return json({ error: 'That username is not available.' }, 200, site.origin);
-    }
-    return json({ error: 'The station could not create the account.' }, 200, site.origin);
-  }
-
-  return json({ ok: true }, 200, site.origin);
+  await sendWelcome(admin, fields, grant, made.username);
+  return json({ ok: true, username: made.username }, 200, site.origin);
 });
+
+function nameTaken(err: { message?: string; code?: string } | null) {
+  const msg = String((err && err.message) || '').toLowerCase();
+  const code = err && err.code;
+  if (msg.includes('contact_email')) return false;
+  return msg.includes('already') || msg.includes('duplicate') || msg.includes('unique')
+    || code === 'email_exists' || code === 'user_already_exists' || code === '23505';
+}
+
+async function createAccount(admin: Admin, fields: {
+  password: string; displayName: string; firstName: string; lastName: string; contactEmail: string;
+}, grant: { role: string; facility_id: string; crew_id: number | null }) {
+  const names = usernameCandidates(fields.firstName, fields.lastName, 20);
+  for (let i = 0; i < names.length; i++) {
+    const username = names[i];
+    const created = await admin.auth.admin.createUser({
+      email: emailFor(username),
+      password: fields.password,
+      email_confirm: true,
+      app_metadata: {
+        role: grant.role,
+        facility_id: grant.facility_id,
+        crew_id: grant.crew_id
+      }
+    });
+    const userId = created.data && created.data.user && created.data.user.id;
+    if (created.error || !userId) {
+      if (nameTaken(created.error)) continue;
+      return { error: 'The station could not create the account.' };
+    }
+    const profile = await admin.from('profiles').insert({
+      id: userId,
+      username: username,
+      display_name: fields.displayName,
+      first_name: fields.firstName,
+      last_name: fields.lastName,
+      contact_email: fields.contactEmail,
+      facility_id: grant.facility_id,
+      crew_id: grant.crew_id,
+      role: grant.role
+    });
+    if (!profile.error) return { username: username };
+    try { await admin.auth.admin.deleteUser(userId); } catch (err) { /* try the next username */ }
+    const msg = String(profile.error.message || '').toLowerCase();
+    if (msg.includes('contact_email')) return { error: 'That email is already on an account.' };
+    if (nameTaken(profile.error)) continue;
+    return { error: 'The station could not create the account.' };
+  }
+  return { error: 'The station could not create the account.' };
+}
+
+async function sendWelcome(admin: Admin, fields: { firstName: string; contactEmail: string }, grant: { facility_id: string }, username: string) {
+  const secret = Deno.env.get('WELCOME_HOOK_SECRET') || '';
+  if (!secret || !fields.contactEmail) return;
+  const url = Deno.env.get('WELCOME_WORKER_URL') || 'https://vector-build.vector-atc.workers.dev/api/welcome';
+  let stationName = grant.facility_id;
+  try {
+    const fac = await admin.from('facilities').select('name').eq('id', grant.facility_id).limit(1);
+    const row = fac.data && fac.data[0];
+    if (row && row.name) stationName = row.name;
+  } catch (err) { /* the code still names the station */ }
+  try {
+    await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + secret },
+      body: JSON.stringify({
+        to: fields.contactEmail,
+        firstName: fields.firstName,
+        stationName: stationName,
+        username: username,
+        appUrl: 'https://vectoratc.dev/'
+      })
+    });
+  } catch (err) { /* the account exists even if the note does not send */ }
+}

@@ -23,3 +23,8 @@ queue = "vector-build"
 queue = "vector-build"
 max_batch_size = 1
 max_retries = 2
+
+# Sends the welcome note. No API key. The domain vectoratc.dev must be
+# onboarded to Cloudflare Email Sending before the first message.
+[[send_email]]
+name = "EMAIL"

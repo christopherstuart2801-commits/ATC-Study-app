@@ -155,7 +155,7 @@ const fake = {
       joined = { name: name, body: opts.body };
       assert.equal(Object.prototype.hasOwnProperty.call(opts.body, 'role'), false);
       assert.equal(Object.prototype.hasOwnProperty.call(opts.body, 'facility_id'), false);
-      return { data: { ok: true }, error: null };
+      return { data: { ok: true, username: 'ada.ortiz2' }, error: null };
     }
   };
   const joinErr = await api.join({
@@ -168,8 +168,9 @@ const fake = {
   });
   assert.equal(joinErr, '');
   assert.equal(joined.name, 'join');
-  assert.equal(joined.body.username, 'cs');
   assert.equal(joined.body.firstName, 'Ada');
+  assert.equal(seen.email, 'ada.ortiz2@users.vector.invalid');
+  assert.equal(api.signedUpUsername(), 'ada.ortiz2');
   assert.equal(joined.body.preview, undefined);
   assert.equal(store.dump().includes(secret), false);
   assert.equal(JSON.stringify(joined).includes('service_role'), false);

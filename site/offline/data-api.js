@@ -7,6 +7,7 @@
 
   var QUEUE_KEY = 'vatc.syncQueue.v1';
   var DOWN = 'The station server did not answer. Demo sign-in on this device still works.';
+  var signedUpAs = '';
   var client = null;
   var reach = 'unknown';
   var bag = emptyBag();
@@ -612,7 +613,11 @@
         password: fields && fields.password
       });
       if (called.error) return called.error;
-      return login(fields.username, fields.password);
+      var username = (called.data && called.data.username) || (fields && fields.username);
+      var err = await login(username, fields.password);
+      if (err) return err;
+      signedUpAs = username || '';
+      return '';
     } catch (e) {
       if (e && e.message === 'library') return 'The station sign-in did not load.';
       if (transportDown(e)) reach = 'down';
@@ -745,6 +750,7 @@
     unreachable: function () { return reach === 'down'; },
     downMessage: function () { return DOWN; },
     join: join,
+    signedUpUsername: function () { return signedUpAs; },
     previewCode: previewCode,
     listMembers: listMembers,
     setMemberRole: setMemberRole,

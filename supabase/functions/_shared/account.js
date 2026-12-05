@@ -32,6 +32,19 @@ function suggestUsername(firstName, lastName) {
   return username;
 }
 
+function usernameCandidates(firstName, lastName, limit) {
+  const base = suggestUsername(firstName, lastName);
+  if (!base) return [];
+  const max = limit || 20;
+  const out = [base];
+  for (let n = 2; out.length < max; n++) {
+    const next = (base + String(n)).slice(0, 80);
+    if (!/^[a-z0-9._-]{1,80}$/.test(next)) break;
+    out.push(next);
+  }
+  return out;
+}
+
 function cleanName(value) {
   return String(value || '').replace(/\s+/g, ' ').trim();
 }
@@ -46,7 +59,6 @@ function validateJoin(body) {
   const firstName = cleanName(src.firstName);
   const lastName = cleanName(src.lastName);
   const contactEmail = String(src.contactEmail || '').trim().toLowerCase();
-  let username = String(src.username || '').trim().toLowerCase();
   const password = String(src.password || '');
 
   if (!/^[A-Z0-9]{6,12}$/.test(accessCode)) {
@@ -58,9 +70,9 @@ function validateJoin(body) {
   if (!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(contactEmail) || contactEmail.length > 120 || /\d{9,}/.test(contactEmail)) {
     return { ok: false, error: 'Enter a personal email address.' };
   }
-  if (!username) username = suggestUsername(firstName, lastName);
-  if (!/^[a-z0-9._-]{1,80}$/.test(username) || /^[0-9]+$/.test(username)) {
-    return { ok: false, error: 'Choose a username you can type again.' };
+  const username = suggestUsername(firstName, lastName);
+  if (!username) {
+    return { ok: false, error: 'Enter your first and last name.' };
   }
   if (password.length < 8 || password.length > 72) {
     return { ok: false, error: 'Use at least 8 characters for the password.' };
@@ -95,4 +107,4 @@ function originFrom(header) {
   return { origin: url.origin, rpID: host };
 }
 
-export { emailFor, suggestUsername, validateJoin, originFrom };
+export { emailFor, suggestUsername, usernameCandidates, validateJoin, originFrom };

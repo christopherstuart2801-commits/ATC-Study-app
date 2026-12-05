@@ -84,7 +84,22 @@ injects the service-role key. Do not copy it into the site.
 The live Worker already has a URL. `workerUrl` in the site config points at
 `https://vector-build.vector-atc.workers.dev`. `workers/wrangler.toml` now also
 allows `https://vector-atc.pages.dev`. That origin is used only after you
-redeploy the Worker. Sign-up does not call the Worker.
+redeploy the Worker.
+
+After an account is created, join asks the Worker at `POST /api/welcome` to
+send a note from `vector@vectoratc.dev`. A missing secret or a mail failure
+does not undo the account. Before the first note can send:
+
+1. Onboard `vectoratc.dev` to Cloudflare Email Sending. Email Routing SPF and
+   DKIM are already on the zone. Email Sending is the separate step:
+   `npx wrangler email sending enable vectoratc.dev`
+2. Set the same `WELCOME_HOOK_SECRET` on the Worker and on the Supabase
+   project. Do not put the value in the repo.
+   `npx wrangler secret put WELCOME_HOOK_SECRET`
+   `supabase secrets set WELCOME_HOOK_SECRET=<the same value>`
+3. Deploy the Worker so the `EMAIL` binding and `/api/welcome` are live:
+   `npx wrangler deploy` from `workers/`.
+4. Deploy join again so it calls that route.
 
 ## First access code
 
