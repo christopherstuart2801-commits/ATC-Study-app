@@ -3,28 +3,32 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { validateJoin, originFrom, emailFor } from '../../supabase/functions/_shared/account.js';
+import { validateJoin, originFrom, emailFor, suggestUsername } from '../../supabase/functions/_shared/account.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..', '..');
 
 assert.equal(emailFor('cs'), 'cs@users.vector.invalid');
+assert.equal(suggestUsername('Ada', 'Ortiz'), 'ada.ortiz');
 const ok = validateJoin({
   accessCode: 'pen dleton',
-  displayName: '  Cpl Ada Ortiz ',
-  username: ' Ada ',
+  firstName: ' Ada ',
+  lastName: 'Ortiz',
+  contactEmail: 'Ada@Example.com',
+  username: '',
   password: 'long-enough'
 });
 assert.equal(ok.ok, true);
 assert.equal(ok.fields.accessCode, 'PENDLETON');
-assert.equal(ok.fields.displayName, 'Cpl Ada Ortiz');
-assert.equal(ok.fields.username, 'ada');
-assert.equal(ok.fields.email, 'ada@users.vector.invalid');
-assert.equal(validateJoin({ accessCode: 'SHORT', displayName: 'Cpl Ada', username: 'ada', password: 'long-enough' }).ok, false);
-assert.equal(validateJoin({ accessCode: 'PENDLETON', displayName: 'Ada Ortiz', username: 'ada', password: 'long-enough' }).error, 'Enter a display name that includes your rank.');
-assert.equal(validateJoin({ accessCode: 'PENDLETON', displayName: 'Cpl 123456789', username: 'ada', password: 'long-enough' }).ok, false);
-assert.equal(validateJoin({ accessCode: 'PENDLETON', displayName: 'Cpl Ada', username: '1234', password: 'long-enough' }).ok, false);
-assert.equal(validateJoin({ accessCode: 'PENDLETON', displayName: 'Cpl Ada', username: 'ada', password: 'short' }).ok, false);
+assert.equal(ok.fields.displayName, 'Ada Ortiz');
+assert.equal(ok.fields.username, 'ada.ortiz');
+assert.equal(ok.fields.contactEmail, 'ada@example.com');
+assert.equal(ok.fields.email, 'ada.ortiz@users.vector.invalid');
+assert.equal(validateJoin({ accessCode: 'SHORT', firstName: 'Ada', lastName: 'Ortiz', contactEmail: 'ada@example.com', password: 'long-enough' }).ok, false);
+assert.equal(validateJoin({ accessCode: 'PENDLETON', firstName: 'Ada', lastName: '', contactEmail: 'ada@example.com', password: 'long-enough' }).error, 'Enter your first and last name.');
+assert.equal(validateJoin({ accessCode: 'PENDLETON', firstName: 'Ada', lastName: 'Ortiz', contactEmail: 'not-an-email', password: 'long-enough' }).ok, false);
+assert.equal(validateJoin({ accessCode: 'PENDLETON', firstName: 'Ada', lastName: 'Ortiz', contactEmail: 'ada@example.com', username: '1234', password: 'long-enough' }).ok, false);
+assert.equal(validateJoin({ accessCode: 'PENDLETON', firstName: 'Ada', lastName: 'Ortiz', contactEmail: 'ada@example.com', password: 'short' }).ok, false);
 
 const pages = originFrom('https://vector-atc.pages.dev/index.html');
 const github = originFrom('https://christopherstuart2801-commits.github.io/');
@@ -48,6 +52,9 @@ const joinSrc = fs.readFileSync(path.join(root, 'supabase/functions/join/index.t
 const passSrc = fs.readFileSync(path.join(root, 'supabase/functions/passkey/index.ts'), 'utf8');
 assert.equal(joinSrc.includes('body.role'), false);
 assert.equal(joinSrc.includes('grant.role'), true);
+assert.equal(joinSrc.includes('first_name'), true);
+assert.equal(joinSrc.includes('preview === true'), true);
+assert.equal(joinSrc.includes('body.role'), false);
 assert.equal(joinSrc.includes('serviceClient'), true);
 assert.equal(/sb_secret|service_role_key\s*=\s*['"]/i.test(joinSrc + passSrc), false);
 assert.equal(passSrc.includes('@simplewebauthn/server@13.1.0'), true);

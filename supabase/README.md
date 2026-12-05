@@ -20,6 +20,7 @@ Order:
 10. `20261205120000_access_codes.sql`
 11. `20261205120100_passkeys.sql`
 12. `20261205120200_service_role_is_owner.sql`
+13. `20261205120300_profile_contact.sql`
 
 The hosted project already has files 1–9 applied, and file 12 is already
 applied there too. Apply 10, then 11. File 12 only grants

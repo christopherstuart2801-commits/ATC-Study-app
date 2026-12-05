@@ -1,16 +1,6 @@
 /* Shared sign-up checks. No network and no secrets. The join function is the
    only writer of role and station. */
 
-const RANKS = {
-  pvt: 1, pfc: 1, lcpl: 1, cpl: 1, sgt: 1, ssgt: 1, gysgt: 1, msgt: 1,
-  '1stsgt': 1, mgysgt: 1, sgtmaj: 1,
-  '2ndlt': 1, '2lt': 1, '1stlt': 1, '1lt': 1, capt: 1, maj: 1, ltcol: 1, col: 1,
-  wo: 1, cwo: 1, cwo2: 1, cwo3: 1, cwo4: 1, cwo5: 1,
-  sr: 1, sa: 1, sn: 1, po3: 1, po2: 1, po1: 1, cpo: 1, scpo: 1, mcpo: 1,
-  ens: 1, ltjg: 1, lt: 1, lcdr: 1, cdr: 1,
-  civ: 1
-};
-
 const HOSTS = {
   'christopherstuart2801-commits.github.io': true,
   'vector-atc.pages.dev': true,
@@ -25,32 +15,52 @@ function allowedHost(host) {
   return host.endsWith('.vector-atc.pages.dev') && host.length > '.vector-atc.pages.dev'.length;
 }
 
-function tokens(value) {
-  return String(value || '').toLowerCase().replace(/\./g, ' ').split(/[^a-z0-9]+/).filter(Boolean);
-}
-
 function emailFor(username) {
   return String(username || '') + '@users.vector.invalid';
+}
+
+function namePart(value) {
+  return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+function suggestUsername(firstName, lastName) {
+  const first = namePart(firstName);
+  const last = namePart(lastName);
+  if (!first || !last) return '';
+  const username = (first + '.' + last).slice(0, 80);
+  if (!/^[a-z0-9._-]{1,80}$/.test(username) || /^[0-9]+$/.test(username)) return '';
+  return username;
+}
+
+function cleanName(value) {
+  return String(value || '').replace(/\s+/g, ' ').trim();
+}
+
+function validPersonName(value) {
+  return value.length >= 1 && value.length <= 40 && /[a-z]/i.test(value) && !/\d{6,}/.test(value) && !/edip/i.test(value);
 }
 
 function validateJoin(body) {
   const src = body && typeof body === 'object' ? body : {};
   const accessCode = String(src.accessCode || '').replace(/\s+/g, '').toUpperCase();
-  const displayName = String(src.displayName || '').replace(/\s+/g, ' ').trim();
-  const username = String(src.username || '').trim().toLowerCase();
+  const firstName = cleanName(src.firstName);
+  const lastName = cleanName(src.lastName);
+  const contactEmail = String(src.contactEmail || '').trim().toLowerCase();
+  let username = String(src.username || '').trim().toLowerCase();
   const password = String(src.password || '');
 
   if (!/^[A-Z0-9]{6,12}$/.test(accessCode)) {
     return { ok: false, error: 'Enter the access code from your station.' };
   }
-  if (displayName.length < 3 || displayName.length > 80 || !/[a-z]/i.test(displayName) || /\d{9,}/.test(displayName) || /edip/i.test(displayName)) {
-    return { ok: false, error: 'Enter a display name that includes your rank.' };
+  if (!validPersonName(firstName) || !validPersonName(lastName)) {
+    return { ok: false, error: 'Enter your first and last name.' };
   }
-  if (!tokens(displayName).some(function (word) { return RANKS[word]; })) {
-    return { ok: false, error: 'Enter a display name that includes your rank.' };
+  if (!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(contactEmail) || contactEmail.length > 120 || /\d{9,}/.test(contactEmail)) {
+    return { ok: false, error: 'Enter a personal email address.' };
   }
+  if (!username) username = suggestUsername(firstName, lastName);
   if (!/^[a-z0-9._-]{1,80}$/.test(username) || /^[0-9]+$/.test(username)) {
-    return { ok: false, error: 'Use operating initials for the username.' };
+    return { ok: false, error: 'Choose a username you can type again.' };
   }
   if (password.length < 8 || password.length > 72) {
     return { ok: false, error: 'Use at least 8 characters for the password.' };
@@ -59,7 +69,10 @@ function validateJoin(body) {
     ok: true,
     fields: {
       accessCode: accessCode,
-      displayName: displayName,
+      firstName: firstName,
+      lastName: lastName,
+      displayName: firstName + ' ' + lastName,
+      contactEmail: contactEmail,
       username: username,
       password: password,
       email: emailFor(username)
@@ -82,4 +95,4 @@ function originFrom(header) {
   return { origin: url.origin, rpID: host };
 }
 
-export { RANKS, emailFor, validateJoin, originFrom };
+export { emailFor, suggestUsername, validateJoin, originFrom };

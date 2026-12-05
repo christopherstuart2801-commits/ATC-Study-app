@@ -160,13 +160,17 @@ const fake = {
   };
   const joinErr = await api.join({
     accessCode: 'PENDLETON',
-    displayName: 'Cpl Ada Ortiz',
+    firstName: 'Ada',
+    lastName: 'Ortiz',
+    contactEmail: 'ada@example.com',
     username: 'cs',
     password: secret
   });
   assert.equal(joinErr, '');
   assert.equal(joined.name, 'join');
   assert.equal(joined.body.username, 'cs');
+  assert.equal(joined.body.firstName, 'Ada');
+  assert.equal(joined.body.preview, undefined);
   assert.equal(store.dump().includes(secret), false);
   assert.equal(JSON.stringify(joined).includes('service_role'), false);
 

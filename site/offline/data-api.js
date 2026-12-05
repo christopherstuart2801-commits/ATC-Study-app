@@ -605,7 +605,9 @@
     try {
       var called = await callFunction('join', {
         accessCode: fields && fields.accessCode,
-        displayName: fields && fields.displayName,
+        firstName: fields && fields.firstName,
+        lastName: fields && fields.lastName,
+        contactEmail: fields && fields.contactEmail,
         username: fields && fields.username,
         password: fields && fields.password
       });
@@ -616,6 +618,35 @@
       if (transportDown(e)) reach = 'down';
       return DOWN;
     }
+  }
+
+  async function previewCode(accessCode) {
+    if (!enabled()) return { error: 'Station sign-in is off.' };
+    try {
+      return await callFunction('join', { preview: true, accessCode: accessCode });
+    } catch (e) {
+      if (transportDown(e)) {
+        reach = 'down';
+        return { error: DOWN };
+      }
+      return { error: 'The station could not read that invite.' };
+    }
+  }
+
+  async function listMembers() {
+    if (!enabled()) return [];
+    var sb = await getClient();
+    var res = await sb.from('profiles').select('id, username, display_name, role, contact_email, created_at, facility_id').order('created_at', { ascending: false });
+    if (res.error) throw res.error;
+    return res.data || [];
+  }
+
+  async function setMemberRole(id, role) {
+    if (role !== 'student' && role !== 'trainer' && role !== 'station_admin') throw new Error('role');
+    if (!enabled()) throw new Error('station');
+    var sb = await getClient();
+    var res = await sb.from('profiles').update({ role: role }).eq('id', id);
+    if (res.error) throw res.error;
   }
 
   async function signInWithPasskey() {
@@ -714,6 +745,9 @@
     unreachable: function () { return reach === 'down'; },
     downMessage: function () { return DOWN; },
     join: join,
+    previewCode: previewCode,
+    listMembers: listMembers,
+    setMemberRole: setMemberRole,
     signInWithPasskey: signInWithPasskey,
     registerPasskey: registerPasskey,
     listCodes: listCodes,
