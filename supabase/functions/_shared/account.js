@@ -107,4 +107,15 @@ function originFrom(header) {
   return { origin: url.origin, rpID: host };
 }
 
-export { emailFor, suggestUsername, usernameCandidates, validateJoin, originFrom };
+const APP_URL = 'https://vectoratc.dev/';
+
+function httpsAppUrl(value) {
+  const raw = String(value || '').trim();
+  if (!raw) return APP_URL;
+  let url;
+  try { url = new URL(raw); } catch (e) { return APP_URL; }
+  if (url.protocol !== 'https:' || !url.hostname) return APP_URL;
+  return url.href;
+}
+
+export { emailFor, suggestUsername, usernameCandidates, validateJoin, originFrom, httpsAppUrl };

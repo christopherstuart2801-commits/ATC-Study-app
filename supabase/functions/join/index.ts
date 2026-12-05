@@ -2,7 +2,7 @@
    The role and station come from the code, never from this request.
    The service-role key is read from the function environment only. */
 import { serviceClient } from '../_shared/admin.js';
-import { validateJoin, originFrom, emailFor, usernameCandidates } from '../_shared/account.js';
+import { validateJoin, originFrom, emailFor, usernameCandidates, httpsAppUrl } from '../_shared/account.js';
 import { json, empty } from '../_shared/http.js';
 
 type Admin = NonNullable<ReturnType<typeof serviceClient>>;
@@ -145,7 +145,7 @@ async function sendWelcome(admin: Admin, fields: { firstName: string; contactEma
         firstName: fields.firstName,
         stationName: stationName,
         username: username,
-        appUrl: 'https://vectoratc.dev/'
+        appUrl: httpsAppUrl(Deno.env.get('VECTOR_APP_URL'))
       })
     });
   } catch (err) { /* the account exists even if the note does not send */ }

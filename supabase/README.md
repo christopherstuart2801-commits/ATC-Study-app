@@ -99,7 +99,9 @@ does not undo the account. Before the first note can send:
    `supabase secrets set WELCOME_HOOK_SECRET=<the same value>`
 3. Deploy the Worker so the `EMAIL` binding and `/api/welcome` are live:
    `npx wrangler deploy` from `workers/`.
-4. Deploy join again so it calls that route.
+4. Deploy join again so it calls that route. Optional `VECTOR_APP_URL` on
+   the join function must be an https URL. If it is missing or not https, the
+   note links to `https://vectoratc.dev/`.
 
 ## First access code
 
