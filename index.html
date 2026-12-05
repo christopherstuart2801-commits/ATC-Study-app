@@ -1011,6 +1011,29 @@
 #vatc .log-empty{ color:var(--muted); font-size:13px; line-height:1.4; border:1px dashed var(--line); border-radius:10px; padding:12px; }
 #vatc .log-err{ color:#ffb4b4; font-size:13px; min-height:0; flex:1 0 100%; }
 #vatc .log-err:empty{ display:none; }
+#vatc:has(.acct){ background:#fff; color:#1b1b1b; border-color:#e4e7e6; box-shadow:none; }
+#vatc:has(.acct)::after, #vatc:has(.acct) .grid-bg{ display:none; }
+#vatc .acct{ font-family:"Segoe UI", Helvetica, Arial, sans-serif; background:#fff; color:#1b1b1b; min-height:100%; }
+#vatc .acct-banner{ display:flex; align-items:center; gap:14px; padding:18px 28px; background:#12382c; color:#fff; }
+#vatc .acct-mark{ width:42px; height:42px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.35); border-radius:8px; background:rgba(0,0,0,.15); }
+#vatc .acct-mark svg{ width:24px; height:24px; }
+#vatc .acct-brand b{ display:block; font-family:var(--fd); font-size:18px; letter-spacing:.16em; font-weight:700; }
+#vatc .acct-brand span{ display:block; margin-top:2px; font-size:12px; letter-spacing:.08em; opacity:.85; }
+#vatc .acct-form{ max-width:32rem; margin:0 auto; padding:48px 24px 72px; }
+#vatc .acct-form h1{ font-family:Georgia, "Times New Roman", serif; font-size:32px; font-weight:500; letter-spacing:0; text-transform:none; color:#1b1b1b; margin:0 0 12px; }
+#vatc .acct-lead{ font-size:18px; line-height:1.45; margin:0 0 28px; color:#1b1b1b; }
+#vatc .acct-form label{ display:block; margin:0 0 18px; font-size:16px; color:#1b1b1b; }
+#vatc .acct-form input{ display:block; width:100%; box-sizing:border-box; margin-top:6px; min-height:44px; padding:8px 10px; font:16px/1.3 "Segoe UI", Helvetica, Arial, sans-serif; color:#1b1b1b; background:#fff; border:1px solid #6b7280; border-radius:2px; }
+#vatc .acct-face, #vatc .acct-submit{ display:block; width:100%; min-height:48px; font:600 16px/1.2 "Segoe UI", Helvetica, Arial, sans-serif; cursor:pointer; }
+#vatc .acct-face{ margin:8px 0 0; color:#12382c; background:#fff; border:2px solid #12382c; }
+#vatc .acct-submit{ margin-top:12px; color:#fff; background:#12382c; border:0; }
+#vatc .acct-text{ display:inline-block; margin-top:18px; padding:8px 0; background:none; border:0; color:#12382c; font:16px/1.4 "Segoe UI", Helvetica, Arial, sans-serif; text-decoration:underline; cursor:pointer; }
+#vatc .acct input:focus-visible, #vatc .acct button:focus-visible{ outline:2px solid #12382c; outline-offset:2px; }
+#vatc .acct-sheet{ background:rgba(18,24,22,.45); }
+#vatc .acct-dialog{ max-width:34rem; margin:10vh auto; background:#fff; color:#1b1b1b; padding:32px 28px 28px; font-family:"Segoe UI", Helvetica, Arial, sans-serif; }
+#vatc .acct-dialog h2{ font-family:Georgia, "Times New Roman", serif; font-size:28px; font-weight:500; letter-spacing:0; text-transform:none; margin:0 0 12px; }
+#vatc .acct-dialog p{ font-size:16px; line-height:1.45; margin:0 0 12px; }
+#vatc .acct-dialog .acct-submit{ margin-top:16px; }
 #vatc .log-preview{ border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin:0 0 12px; background:var(--panel); }
 #vatc .log-pick{ display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
 #vatc .log-pick button.on{ color:#04150d; background:var(--green); border-color:var(--green); }
@@ -1060,7 +1083,7 @@
 <script>
 (function(){
   const root=document.getElementById('app');
-  const APP_VER='0.8.57'; /* station-build */
+  const APP_VER='0.8.60'; /* station-signup */
   const I={
     radar:'<svg viewBox="0 0 24 24" fill="none" stroke="#39f0a0" stroke-width="1.6"><path d="M19.07 4.93A10 10 0 1 0 22 12"/><path d="M12 12 19 5"/><circle cx="12" cy="12" r="1.6" fill="#39f0a0"/></svg>',
     home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',
@@ -5275,7 +5298,7 @@ function vectorAnswerHTML(query, hits){
   function saveFcStats(){ try{ localStorage.setItem(FC_STATS_KEY, JSON.stringify(S.fcStats||{})); }catch(_){} }
   const S={ screen:'app', station:'KNFG', pos:'fin', tab:'home', trainMode:'practice', learnMode:'acad',
     pIdx:0,pSel:null,pAns:false, qIdx:0,qSel:null,qAns:[],qDone:false,quizBest:0, fcIdx:0,fcFlip:false,fcDeck:'pos',fcGrp:'',fcOpen:{},fcOrder:null,fcMode:'cards',fcOnlyNot:false,fcStats:loadFcStats(),fcSess:null,fcLastId:null,fcSetsOpen:false,sqShow:'cs',sqType:'',sqTbl:'', qzFilt:'all',qzPos:'',qzAcad:'',qzTopic:'',qzN:10,
-    lessonsDone:loadLessonsDone(), simStats:{land:0,conf:0,lost:0,runs:0}, scnIdx:0,scnAns:false,scnSel:null,scnScore:0, source:null, refQ:'', askDoneQ:'', rfcTopic:0, rfcChk:loadRfcChk(), rfcQi:0, rfcReveal:false, lkFocus:false, posOpen:null, pub:null, pubPage:1, pubQ:'', pubGuessNote:'', pubCiteLab:'', pubCiteQuote:'', learnReturn:null, aaFocus:'', crewView:'board', crewId:'1', crewFilt:'all', crewDraft:null, crewReadId:'', crewSel:{}, crewAsk:null, crewMsg:'', crewRolesOpen:false, logPos:'all', logMsg:'', profileErr:'' };
+    lessonsDone:loadLessonsDone(), simStats:{land:0,conf:0,lost:0,runs:0}, scnIdx:0,scnAns:false,scnSel:null,scnScore:0, source:null, refQ:'', askDoneQ:'', rfcTopic:0, rfcChk:loadRfcChk(), rfcQi:0, rfcReveal:false, lkFocus:false, posOpen:null, pub:null, pubPage:1, pubQ:'', pubGuessNote:'', pubCiteLab:'', pubCiteQuote:'', learnReturn:null, aaFocus:'', crewView:'board', crewId:'1', crewFilt:'all', crewDraft:null, crewReadId:'', crewSel:{}, crewAsk:null, crewMsg:'', crewRolesOpen:false, logPos:'all', logMsg:'', profileErr:'', profileMode:'', joinCode:'', homeSheet:false, passkeyOffer:false, codes:null, codesLoaded:false, codeMsg:'' };
   /* ===== v0.8.30 NAV: in-app + browser/phone back via history.pushState/popstate.
      Each history entry = snapshot of navigational S keys + UI (scroll, open <details>, search inputs). ===== */
   const NAV_KEYS=['screen','tab','learnMode','trainMode','pos','rfcTopic','pub','pubPage','pubQ','pubGuessNote','pubCiteLab','pubCiteQuote','pubPreferPage','pubCiteSec','pubSecBan','learnReturn','learnBlockedNote',
@@ -5423,7 +5446,7 @@ function vectorAnswerHTML(query, hits){
   function installHelpHTML(){
     const d=deviceSnap();
     const btn=d.canInstall?'<button type="button" class="btn" data-action="installapp">INSTALL</button>':'';
-    return btn+`<div class="note"><p><b>Windows (Chrome or Edge).</b> Use Install when it is shown, the install icon in the address bar, or the menu → Apps → Install VECTOR ATC.</p><p><b>iPhone.</b> In Safari, tap Share, then Add to Home Screen. There is no App Store download.</p><p>Installing adds an icon on this device. It is not an app-store download, and it is not a Department of Defense approval.</p></div>`;
+    return btn+`<div class="note"><p><b>iPhone Safari.</b> Tap Share, then Add to Home Screen. There is no App Store download.</p><p><b>Android Chrome.</b> Tap the menu, then Add to Home screen or Install app.</p><p><b>Desktop.</b> Bookmark this page, or use the install icon in the address bar. In Chrome or Edge, choose Install VECTOR ATC.</p><p>Installing adds an icon on this device. It is not an app-store download, and it is not a Department of Defense approval.</p></div>`;
   }
   function devicePanelHTML(){
     const t=loadTrainee()||{name:'', initials:''};
@@ -5437,7 +5460,7 @@ function vectorAnswerHTML(query, hits){
   function feedbackScreen(){
     return `<div class="stickhead">${topbar()}</div><div class="scrollmain" id="vatc-main" tabindex="-1"><div class="body fbbox" data-route="feedback"><h2 class="sec">REPORT FEEDBACK</h2><p class="hg-lead">Nothing on this page is sent. VECTOR ATC does not transmit feedback, email, or a report by itself. The route is #feedback.</p><label for="fbreport">NOTE</label><textarea id="fbreport" placeholder="What happened"></textarea><div class="row"><button type="button" class="btn" data-action="copyfeedback">COPY REPORT</button><button type="button" class="btn sec" data-action="guide">ONBOARDING</button></div><p class="note">Paste the copy into your own message if you want to share it.</p></div></div>`;
   }
-  function shellWrap(html){ return html+(S.deviceOpen?devicePanelHTML():''); }
+  function shellWrap(html){ return html+(S.deviceOpen?devicePanelHTML():'')+(S.homeSheet?homeSheetHTML():''); }
   async function copyText(text){
     try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(text); return true; } }catch(e){}
     try{ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); const ok=document.execCommand('copy'); ta.remove(); return !!ok; }catch(e){ return false; }
@@ -6850,8 +6873,8 @@ function vectorAnswerHTML(query, hits){
     const buf=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(text||'')));
     return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
   }
-  function profileRemote(){ return !!(globalThis.VATC_DATA&&VATC_DATA.enabled&&VATC_DATA.enabled()); }
   function profileBase(){
+    if(accountMode()==='checking') return null;
     if(profileRemote()) return VATC_DATA.base();
     const name=profileSession();
     if(!name||!MOCK_USERS) return null;
@@ -7062,6 +7085,7 @@ function vectorAnswerHTML(query, hits){
     }));
   }
   async function profileLogin(user, pass){
+    if(accountMode()==='checking') return 'Checking the station server.';
     if(profileRemote()) return VATC_DATA.login(user, pass);
     if(!MOCK_USERS) return MOCK_ERR||'The demo roster did not load.';
     const row=profileFindUser(user);
@@ -7296,30 +7320,71 @@ function vectorAnswerHTML(query, hits){
       ${logFormHTML(today)}
       ${logToolsHTML()}`;
   }
+  function accountMode(){
+    const api=globalThis.VATC_DATA;
+    if(!api||!api.enabled||!api.enabled()) return 'demo';
+    if(api.reachable&&api.reachable()) return 'station';
+    if(api.unreachable&&api.unreachable()) return 'down';
+    return 'checking';
+  }
+  function profileRemote(){ return accountMode()==='station'; }
+  function accountFace(){ return accountMode()==='station' && typeof PublicKeyCredential!=='undefined'; }
+  function accountLead(){
+    const mode=accountMode();
+    if(S.profileErr) return S.profileErr;
+    if(mode==='checking') return 'Checking the station server.';
+    if(mode==='down') return 'The station server did not answer. Demo sign-in on this device still works. Admin demo username: demo.harris. Student demo username: cs.';
+    if(mode==='demo') return 'Demo sign-in on this device. Admin demo username: demo.harris. Student demo username: cs.';
+    if(S.profileMode==='join') return 'To create your account, enter your information below.';
+    return 'To sign in, enter your information below.';
+  }
+  function accountBanner(){
+    return `<header class="acct-banner"><div class="acct-mark">${I.radar}</div><div class="acct-brand"><b>VECTOR ATC</b><span>KNFG</span></div></header>`;
+  }
+  function accountHTML(){
+    const mode=accountMode();
+    const join=mode==='station' && S.profileMode==='join';
+    const alert=S.profileErr||mode==='down'?' role="alert"':'';
+    const lead=`<p id="prof-err" class="acct-lead"${alert}>${escTxt(accountLead())}</p>`;
+    if(mode==='checking') return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="sign" onsubmit="return false"><h1>Sign in</h1>${lead}</form></div>`;
+    if(join){
+      return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="join" onsubmit="return false"><h1>Create your account</h1>${lead}<label>Access code<input id="prof-code" autocomplete="off" maxlength="32" value="${escTxt(S.joinCode||'')}"></label><label>Display name with rank<input id="prof-name" autocomplete="name" maxlength="80" placeholder="Rank and name"></label><label>Username<input id="prof-user" autocomplete="username" maxlength="80" placeholder="Operating initials"></label><label>Password<input id="prof-pass" type="password" autocomplete="new-password" maxlength="72"></label><button type="submit" class="acct-submit" data-action="profsubmit">Submit</button><button type="button" class="acct-text" data-action="profsign">Already have an account? Sign in</button></form></div>`;
+    }
+    const face=accountFace()?`<button type="button" class="acct-face" data-action="profpasskey">Sign in with Face ID</button>`:'';
+    const newer=mode==='station'?`<button type="button" class="acct-text" data-action="profjoin">New here? Enter your access code</button>`:'';
+    return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="sign" onsubmit="return false"><h1>Sign in</h1>${lead}<label>Username<input id="prof-user" autocomplete="username" maxlength="80" placeholder="Operating initials"></label><label>Password<input id="prof-pass" type="password" autocomplete="current-password" maxlength="72"></label>${face}<button type="submit" class="acct-submit" data-action="proflogin">Submit</button>${newer}</form></div>`;
+  }
+  function accountOfferHTML(){
+    const alert=S.profileErr?' role="alert"':'';
+    const lead=S.profileErr?escTxt(S.profileErr):'Next time you can sign in with Face ID or a fingerprint. Your password still works.';
+    return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="face" onsubmit="return false"><h1>Turn on Face ID / fingerprint</h1><p id="prof-err" class="acct-lead"${alert}>${lead}</p><button type="submit" class="acct-submit" data-action="profface">Turn on Face ID / fingerprint</button><button type="button" class="acct-text" data-action="profskipface">Not now</button></form></div>`;
+  }
+  function homeSheetHTML(){
+    return `<div class="overlay acct-sheet"><div class="acct-dialog" role="dialog" aria-modal="true" aria-labelledby="homesheet-title"><h2 id="homesheet-title">Save this page</h2><p>Keep VECTOR ATC on this device. You stay signed in when you come back.</p><p><b>iPhone Safari.</b> Tap Share, then Add to Home Screen.</p><p><b>Android Chrome.</b> Tap the menu, then Add to Home screen or Install app.</p><p><b>Desktop.</b> Bookmark this page, or use the install icon in the address bar. In Chrome or Edge, choose Install VECTOR ATC.</p><p>This is not an app-store download, and it is not a Department of Defense approval.</p><button type="button" class="acct-submit" data-action="homesheetok">Got it</button></div></div>`;
+  }
+  function wantHomeSheet(){ try{ return localStorage.getItem('vatc.homeSheet.v1')!=='1'; }catch(e){ return false; } }
+  function finishSignIn(){
+    S.passkeyOffer=false;
+    S.profileMode='';
+    S.profileErr='';
+    S.homeSheet=wantHomeSheet();
+    set(S.homeSheet?{screen:'app', tab:'home', profileErr:''}:{screen:'profile', profileErr:''});
+  }
   function profileScreen(){
     const who=profileUser();
-    let body;
-    if(!who){
-      body=`<p><span class="pill warn">DEMO DATA</span></p><h2 class="sec">Profile</h2>
-        <p class="log-lead">Demo sign-in on this device. A real server comes later. Wrong details are not saved.</p>
-        <form class="log-form" onsubmit="return false">
-          <p id="prof-err" class="log-err" role="alert">${escTxt(S.profileErr||MOCK_ERR||'')}</p>
-          <label>Username<input id="prof-user" autocomplete="username" maxlength="80"></label>
-          <label>Password<input id="prof-pass" type="password" autocomplete="current-password" maxlength="80"></label>
-          <button type="button" class="btn" data-action="proflogin">Log in</button>
-        </form>
-        <p class="log-lead">Username: your operating initials.</p>
-        <p class="log-lead">Admin demo username: demo.harris. Student demo username: cs.</p>`;
-    } else {
-      const hours=profileStats(who).hours;
-      body=`${profileCardHTML(who)}
+    if(S.passkeyOffer && who) return accountOfferHTML();
+    if(!who) return accountHTML();
+    const hours=profileStats(who).hours;
+    const face=accountFace()?`<button type="button" class="btn sec" data-action="profface">Turn on Face ID / fingerprint</button>`:'';
+    const err=S.profileErr?`<p class="log-err" role="alert">${escTxt(S.profileErr)}</p>`:'';
+    const body=`${profileCardHTML(who)}
         ${profilePositionsHTML(who)}
         ${currencyPanelHTML(who)}
         <h2 class="sec">Hours log <span class="grn" style="letter-spacing:.08em">${escTxt(profileHrs(hours))} h</span></h2>${profileHoursRows(who)}
-        <div class="log-tools"><button type="button" class="btn sec" data-action="openlog">Position log</button><button type="button" class="btn sec" data-action="proflogout">Log out</button></div>
-        <p class="log-lead">${profileRemote()?'Signed in to this station. Drafts stay hidden until a station admin approves them.':'Saved on this device until you log out. A server comes later.'}</p>`;
-    }
-    return `<div class="stickhead">${topbar()}${who?tabs():''}</div><div class="scrollmain" id="vatc-main" tabindex="-1"><div class="body">${body}</div>${statusbar()}</div>`;
+        ${err}
+        <div class="log-tools">${face}<button type="button" class="btn sec" data-action="openlog">Position log</button><button type="button" class="btn sec" data-action="proflogout">Log out</button></div>
+        <p class="log-lead">${profileRemote()?'Signed in to this station. Drafts stay hidden until a station admin approves them.':'Saved on this device until you log out.'}</p>`;
+    return `<div class="stickhead">${topbar()}${tabs()}</div><div class="scrollmain" id="vatc-main" tabindex="-1"><div class="body">${body}</div>${statusbar()}</div>`;
   }
 
   function homeView(){
@@ -8590,6 +8655,31 @@ function vectorAnswerHTML(query, hits){
     const meta=[role, u.crew||'', u.facility||''].filter(Boolean).join(' · ');
     return `<article class="code-card"><p class="code-line"><span>Code</span><b>${escTxt(code||'None')}</b></p><p class="code-line"><span>For</span><b>${escTxt(u.name||'Unnamed')}</b></p><p class="code-for">${escTxt(meta)}</p><p class="code-line"><span>Unlocks</span></p><p class="code-unlock">${escTxt(accessUnlockText(u))}</p></article>`;
   }
+  function ensureCodes(){
+    if(!profileRemote()||S.codesLoaded) return;
+    S.codesLoaded=true;
+    if(!globalThis.VATC_DATA||!VATC_DATA.listCodes) return;
+    VATC_DATA.listCodes().then(function(rows){
+      S.codes=rows||[];
+      render();
+    }).catch(function(){
+      S.codes=[];
+      S.codeMsg='The sign-up codes did not load.';
+      render();
+    });
+  }
+  function signUpCodesHTML(){
+    ensureCodes();
+    const rows=S.codes||[];
+    const waiting=S.codes==null;
+    const cards=waiting?'<p class="log-lead">Loading sign-up codes.</p>':(rows.length?rows.map(function(c){
+      const used=c.max_uses?(c.use_count+' of '+c.max_uses):(c.use_count+' used');
+      const exp=c.expires_at?' · until '+String(c.expires_at).slice(0,10):'';
+      return `<article class="code-card"><p class="code-line"><span>Code</span><b>${escTxt(c.code)}</b></p><p class="code-line"><span>Role</span><b>${escTxt(PROF_ROLE[c.role]||c.role)}</b></p><p class="code-for">${escTxt(used+exp)}</p><button type="button" class="btn sec" data-action="coderevoke" data-id="${escTxt(String(c.id))}">Revoke</button></article>`;
+    }).join(''):'<p class="log-lead">No sign-up code yet.</p>');
+    const msg=S.codeMsg?`<p class="log-err" role="alert">${escTxt(S.codeMsg)}</p>`:'';
+    return `<section class="crw-block"><h3>Sign-up codes</h3><p class="log-lead">A code creates an account for this station. The role is chosen here. The person cannot pick a different station or role.</p>${msg}<form class="log-form" onsubmit="return false"><label>Role<select id="code-role"><option value="student">Student</option><option value="trainer">Trainer</option><option value="station_admin">Station admin</option></select></label><label>Max uses<input id="code-max" inputmode="numeric" maxlength="4" placeholder="No limit" autocomplete="off"></label><label>Expires<input id="code-exp" type="date"></label><button type="button" class="btn" data-action="codecreate">Create code</button></form>${cards}</section>`;
+  }
   function adminCrewHTML(){
     const id=crewCanon(S.crewId)||'1';
     const mine=profileUser();
@@ -8598,11 +8688,12 @@ function vectorAnswerHTML(query, hits){
     const users=source.filter(u=>u.facility===fac && u.crew==='Crew '+id);
     const cards=users.length?users.map(accessCodeCard).join(''):`<p class="log-lead">No one is on Crew ${id} in this demo.</p>`;
     const roster=users.length?users.map(u=>`<p class="log-posline"><b>${escTxt(u.name)}</b><span>${escTxt(PROF_ROLE[u.role]||u.role)}</span></p>`).join(''):'';
+    const codeBlock=profileRemote()?signUpCodesHTML():`<section class="crw-block"><h3>Access codes</h3><p class="log-lead">Each code is for one person. A student code opens all of the LQs so they can study ahead. A code does not sign anyone in.</p>${cards}</section>`;
     return `<div class="crw" data-crw="board"><h2 class="sec">Admin</h2>
       <p><span class="pill warn">DEMO DATA</span></p>
-      <p class="log-lead">Each code is for one person. A student code opens all of the LQs so they can study ahead. A code does not sign anyone in.</p>
+      ${profileRemote()?'<p class="log-lead">Sign-up codes create an account for this station. The role is chosen here.</p>':''}
       <div class="crw-seg"><button type="button" class="${id==='1'?'on':''}" data-action="crwcrew" data-c="1">Crew 1</button><button type="button" class="${id==='2'?'on':''}" data-action="crwcrew" data-c="2">Crew 2</button></div>
-      <section class="crw-block"><h3>Access codes</h3>${cards}</section>
+      ${codeBlock}
       ${roster?`<section class="crw-block"><h3>Roster</h3>${roster}</section>`:''}
       ${adminCurrencyHTML()}
       ${(globalThis.VATC_BUILD&&VATC_BUILD.html)?VATC_BUILD.html(escTxt):''}
@@ -9996,13 +10087,102 @@ function pdfPaneHTML(){
     if(a==='proflogin'){
       const user=(document.getElementById('prof-user')||{}).value||'';
       const pass=(document.getElementById('prof-pass')||{}).value||'';
+      if(accountMode()==='checking'){ S.profileErr='Checking the station server.'; render(); return; }
       profileLogin(user, pass).then(function(err){
-        if(err){ S.profileErr=err; render(); return; }
-        set({screen:'profile', profileErr:''});
+        if(err){ S.profileErr=accountMode()==='down'?'':err; render(); return; }
+        finishSignIn();
       });
       return;
     }
-    if(a==='proflogout'){ if(profileRemote()) VATC_DATA.logout(); profileSetSession(''); set({screen:'app', tab:'home', profileErr:''}); return; }
+    if(a==='profjoin'){ S.profileMode='join'; S.profileErr=''; render(); return; }
+    if(a==='profsign'){ S.profileMode=''; S.profileErr=''; render(); return; }
+    if(a==='profsubmit'){
+      const fields={
+        accessCode:(document.getElementById('prof-code')||{}).value||'',
+        displayName:(document.getElementById('prof-name')||{}).value||'',
+        username:(document.getElementById('prof-user')||{}).value||'',
+        password:(document.getElementById('prof-pass')||{}).value||''
+      };
+      S.joinCode=String(fields.accessCode||'').trim();
+      if(!String(fields.accessCode).trim()||!String(fields.displayName).trim()||!String(fields.username).trim()||!String(fields.password)){
+        S.profileErr='Enter your access code, display name with rank, username, and password.';
+        render();
+        return;
+      }
+      if(!globalThis.VATC_DATA||!VATC_DATA.join){ S.profileErr='The station sign-in did not load.'; render(); return; }
+      VATC_DATA.join(fields).then(function(err){
+        if(err){ S.profileErr=accountMode()==='down'?'':err; render(); return; }
+        if(accountFace()){ S.passkeyOffer=true; S.profileErr=''; set({screen:'profile', profileErr:''}); return; }
+        finishSignIn();
+      });
+      return;
+    }
+    if(a==='profpasskey'){
+      if(!globalThis.VATC_DATA||!VATC_DATA.signInWithPasskey){ S.profileErr='This browser cannot use Face ID. The password still works.'; render(); return; }
+      VATC_DATA.signInWithPasskey().then(function(err){
+        if(err){ S.profileErr=err; render(); return; }
+        finishSignIn();
+      });
+      return;
+    }
+    if(a==='profface'){
+      if(!globalThis.VATC_DATA||!VATC_DATA.registerPasskey){ S.profileErr='This browser cannot use Face ID. The password still works.'; render(); return; }
+      VATC_DATA.registerPasskey().then(function(err){
+        if(err){ S.profileErr=err; render(); return; }
+        if(S.passkeyOffer){ finishSignIn(); return; }
+        S.profileErr='Face ID is on for this device.';
+        render();
+      });
+      return;
+    }
+    if(a==='profskipface'){ finishSignIn(); return; }
+    if(a==='homesheetok'){
+      try{ localStorage.setItem('vatc.homeSheet.v1','1'); }catch(e){}
+      S.homeSheet=false;
+      render();
+      return;
+    }
+    if(a==='codecreate'){
+      if(!profileIsAdmin()||!profileRemote()||!VATC_DATA.createCode) return;
+      const role=(document.getElementById('code-role')||{}).value||'student';
+      const maxRaw=String((document.getElementById('code-max')||{}).value||'').trim();
+      const exp=String((document.getElementById('code-exp')||{}).value||'').trim();
+      let maxUses=null;
+      if(maxRaw){
+        maxUses=Number(maxRaw);
+        if(!/^\d+$/.test(maxRaw)||maxUses<1||maxUses>1000){ S.codeMsg='Max uses is a number from 1 to 1000, or leave it blank.'; render(); return; }
+      }
+      VATC_DATA.createCode({role:role, maxUses:maxUses, expiresAt:exp?exp+'T23:59:59Z':null}).then(function(row){
+        S.codeMsg=row&&row.code?('Code '+row.code+' is ready.'):'Code created.';
+        S.codesLoaded=false;
+        S.codes=null;
+        render();
+      }).catch(function(){
+        S.codeMsg='Could not create a code.';
+        render();
+      });
+      return;
+    }
+    if(a==='coderevoke'){
+      if(!profileIsAdmin()||!profileRemote()||!VATC_DATA.revokeCode) return;
+      VATC_DATA.revokeCode(el.dataset.id).then(function(){
+        S.codeMsg='Code revoked.';
+        S.codesLoaded=false;
+        S.codes=null;
+        render();
+      }).catch(function(){
+        S.codeMsg='Could not revoke that code.';
+        render();
+      });
+      return;
+    }
+    if(a==='proflogout'){
+      if(globalThis.VATC_DATA&&VATC_DATA.enabled&&VATC_DATA.enabled()&&VATC_DATA.logout) VATC_DATA.logout();
+      profileSetSession('');
+      S.codes=null; S.codesLoaded=false; S.passkeyOffer=false; S.homeSheet=false; S.profileMode='';
+      set({screen:'app', tab:'home', profileErr:''});
+      return;
+    }
     if(a==='profpass'){
       profileToggleTest(el.dataset.test||'');
       render();
@@ -10358,6 +10538,14 @@ function pdfPaneHTML(){
     if(h==='guide'||h==='head-guide') S.screen='guide';
     else if(h==='feedback'||h==='report') S.screen='feedback';
     else if(h==='log'||h==='position-log') S.screen='log';
+    try{
+      const q=new URLSearchParams(location.search).get('join');
+      if(q && String(q).trim()){
+        S.joinCode=String(q).trim().replace(/\s+/g,'').slice(0,32);
+        S.profileMode='join';
+        S.screen='profile';
+      }
+    }catch(e){}
   })();
   if(globalThis.VATC_DEVICE){
     VATC_DEVICE.paint=function(){
@@ -10400,7 +10588,7 @@ function pdfPaneHTML(){
     if(S.screen==='profile') render();
   });
   qzLoad();
-  if(profileRemote()&&VATC_DATA.restore) VATC_DATA.restore().then(function(){ render(); });
+  if(globalThis.VATC_DATA&&VATC_DATA.enabled&&VATC_DATA.enabled()&&VATC_DATA.restore) VATC_DATA.restore().then(function(){ render(); });
   document.addEventListener('vatc-build', function(){ render(); });
   render();
   navInit();

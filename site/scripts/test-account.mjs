@@ -1,0 +1,50 @@
+/* Sign-up checks and relying-party host rules. No network. */
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { validateJoin, originFrom, emailFor } from '../../supabase/functions/_shared/account.js';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.join(here, '..', '..');
+
+assert.equal(emailFor('cs'), 'cs@users.vector.invalid');
+const ok = validateJoin({
+  accessCode: 'pen dleton',
+  displayName: '  Cpl Ada Ortiz ',
+  username: ' Ada ',
+  password: 'long-enough'
+});
+assert.equal(ok.ok, true);
+assert.equal(ok.fields.accessCode, 'PENDLETON');
+assert.equal(ok.fields.displayName, 'Cpl Ada Ortiz');
+assert.equal(ok.fields.username, 'ada');
+assert.equal(ok.fields.email, 'ada@users.vector.invalid');
+assert.equal(validateJoin({ accessCode: 'SHORT', displayName: 'Cpl Ada', username: 'ada', password: 'long-enough' }).ok, false);
+assert.equal(validateJoin({ accessCode: 'PENDLETON', displayName: 'Ada Ortiz', username: 'ada', password: 'long-enough' }).error, 'Enter a display name that includes your rank.');
+assert.equal(validateJoin({ accessCode: 'PENDLETON', displayName: 'Cpl 123456789', username: 'ada', password: 'long-enough' }).ok, false);
+assert.equal(validateJoin({ accessCode: 'PENDLETON', displayName: 'Cpl Ada', username: '1234', password: 'long-enough' }).ok, false);
+assert.equal(validateJoin({ accessCode: 'PENDLETON', displayName: 'Cpl Ada', username: 'ada', password: 'short' }).ok, false);
+
+const pages = originFrom('https://vector-atc.pages.dev/index.html');
+const github = originFrom('https://christopherstuart2801-commits.github.io/');
+const local = originFrom('http://localhost:8765/');
+assert.equal(pages.rpID, 'vector-atc.pages.dev');
+assert.equal(github.rpID, 'christopherstuart2801-commits.github.io');
+assert.notEqual(pages.rpID, github.rpID);
+assert.equal(local.rpID, 'localhost');
+assert.equal(originFrom('http://vector-atc.pages.dev'), null);
+assert.equal(originFrom('https://evil.example'), null);
+assert.equal(originFrom('https://pages.dev'), null);
+
+const joinSrc = fs.readFileSync(path.join(root, 'supabase/functions/join/index.js'), 'utf8');
+const passSrc = fs.readFileSync(path.join(root, 'supabase/functions/passkey/index.js'), 'utf8');
+assert.equal(joinSrc.includes('body.role'), false);
+assert.equal(joinSrc.includes('grant.role'), true);
+assert.equal(joinSrc.includes('serviceClient'), true);
+assert.equal(/sb_secret|service_role_key\s*=\s*['"]/i.test(joinSrc + passSrc), false);
+assert.equal(passSrc.includes('@simplewebauthn/server@13.1.0'), true);
+assert.equal(passSrc.includes('userVerification: \'required\''), true);
+assert.equal(passSrc.includes('privateKey'), false);
+assert.equal(passSrc.includes('generateLink'), true);
+console.log('account checks passed');

@@ -1,0 +1,10 @@
+# Public sign-up stays off. These functions create the user and the passkey
+# session with the service role. A new person has no JWT yet, so the gateway
+# must not require one. Each function checks the Origin header itself.
+# Registration still requires the caller's access token, checked in the function.
+
+[functions.join]
+verify_jwt = false
+
+[functions.passkey]
+verify_jwt = false

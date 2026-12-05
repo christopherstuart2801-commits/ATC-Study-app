@@ -17,10 +17,18 @@ Order:
 7. `20261201120600_citations_and_reference.sql`
 8. `20261201120700_derived_progress.sql`
 9. `20261201120800_demo_seed_knfg.sql`
+10. `20261205120000_access_codes.sql`
+11. `20261205120100_passkeys.sql`
 
-The last file loads station KNFG, Crew 1, Crew 2, the six catalog positions, and
-the public FAA order JO 7110.65 as metadata plus its official URL. It does not
-load people.
+The hosted project already has files 1–9 applied. Apply 10, then 11. Do not
+apply them from this repository's tooling. Use the SQL editor or
+`supabase db push` after you link the project yourself.
+
+The last of the original files loads station KNFG, Crew 1, Crew 2, the six
+catalog positions, and the public FAA order JO 7110.65 as metadata plus its
+official URL. It does not load people. File 10 adds sign-up codes. File 11
+adds passkey public keys. Neither file stores a personnel identifier or a
+private key.
 
 After that, turn off public sign-up in Authentication. Create two Auth users:
 
@@ -33,7 +41,61 @@ monthly currency already shown in the mock roster. If the Auth users are
 missing, it warns and inserts nobody.
 
 The publishable key belongs in the app config. The service-role key stays in
-the Cloudflare Worker secret `SUPABASE_SERVICE_ROLE_KEY`.
+the Cloudflare Worker secret `SUPABASE_SERVICE_ROLE_KEY` and in the Edge
+Function environment. It is not in the site.
+
+## Dashboard, for the owner
+
+Public sign-up stays off. Do not turn on Authentication → Providers → Email →
+"Allow new users to sign up". Leave the Email provider itself enabled. Passkey
+sign-in asks the admin API for a one-time token, and that call needs the Email
+provider. No message is sent. Confirm email can stay off, because new accounts
+are created already confirmed.
+
+Do not turn on Authentication → Passkeys. That setting allows one relying party
+id, and each origin has to be that id or a subdomain of it. These two hosts do
+not share one:
+
+- `https://christopherstuart2801-commits.github.io`
+- `https://vector-atc.pages.dev`
+
+`github.io` and `pages.dev` are public suffixes, so neither name can be a
+parent of the other. The app uses the passkey function instead. The relying
+party id is the host that is open. Face ID works on each site. A passkey saved
+on one host is not offered on the other. `localhost` is only for a local page.
+
+After the two SQL files are applied, deploy the functions. From the repo root,
+after you have linked the project:
+
+```sh
+supabase functions deploy join --no-verify-jwt
+supabase functions deploy passkey --no-verify-jwt
+```
+
+`supabase/config.toml` also sets `verify_jwt = false` for both. The functions
+check the Origin header. Registration still requires the signed-in access
+token, checked inside the function. No new secret is required. The platform
+injects the service-role key. Do not copy it into the site.
+
+The live Worker already has a URL. `workerUrl` in the site config points at
+`https://vector-build.vector-atc.workers.dev`. `workers/wrangler.toml` now also
+allows `https://vector-atc.pages.dev`. That origin is used only after you
+redeploy the Worker. Sign-up does not call the Worker.
+
+## First access code
+
+Sign in as `demo.harris` with the station-admin password you set in the
+dashboard. Open Admin. Under Sign-up codes, leave the role as Student and
+press Create code. The page shows the code. Sign out, then open the app with
+`?join=CODE` or choose "New here? Enter your access code". Create the account,
+then turn on Face ID if you want. The password still works.
+
+To make the first code in the SQL editor before the new page is published:
+
+```sql
+insert into public.access_codes (code, facility_id, role, max_uses)
+values ('PENDLETON', 'KNFG', 'student', 5);
+```
 
 Local check, against a disposable database only:
 

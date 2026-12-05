@@ -5,14 +5,14 @@
   var GUIDE = {
     id: 'vector-head-guide',
     title: 'ATCFO onboarding',
-    version: '0.8.57',
+    version: '0.8.60',
     lead: 'For a facility training officer. Reading this does not sign you in and does not grant access.',
     sections: [
       {
         id: 'crews',
         title: 'Crews and codes',
         badge: 'NOW',
-        html: '<p>Sign in with the demo admin account. Open Admin. Choose Crew 1 or Crew 2.</p><p>Each access code names one person. A student code opens all of the LQs so that student can study ahead of the position they are in now. The code does not sign anyone in.</p><p>The roster is the demo names on that crew. It is not a live personnel file.</p>'
+        html: '<p>Sign in with the demo admin account. Open Admin. Choose Crew 1 or Crew 2.</p><p>Each access code names one person. A student code opens all of the LQs so that student can study ahead of the position they are in now. The code does not sign anyone in.</p><p>A station admin can make a sign-up code for this station. That code creates an account. The station and the role come from the code.</p><p>The roster is the demo names on that crew. It is not a live personnel file.</p>'
       },
       {
         id: 'pubs',
@@ -24,7 +24,7 @@
         id: 'use',
         title: 'How to use the app',
         badge: 'NOW',
-        html: '<p>Home is the position list. Ask searches the loaded publications. Learn is the lesson cards and tests. Flashcards are the study sets. Reference is the publication shelf.</p><p>Profile is the sign-in. Students see those five study tabs. Admin is only for an admin-side demo role, and it opens the crew page.</p><p>Hours are a personal log on this device. A workbook file can move those rows to a spreadsheet and back. That is not a live cloud sync. Marks stay in this browser until a server exists.</p>'
+        html: '<p>Home is the position list. Ask searches the loaded publications. Learn is the lesson cards and tests. Flashcards are the study sets. Reference is the publication shelf.</p><p>Profile is the sign-in. Students see those five study tabs. Admin is only for an admin-side demo role, and it opens the crew page.</p><p>Hours are a personal log. A workbook file can move those rows to a spreadsheet and back. When station sign-in answers, the signed-in record is kept for the next visit. If it does not answer, the demo on this device still works.</p>'
       },
       {
         id: 'feedback',

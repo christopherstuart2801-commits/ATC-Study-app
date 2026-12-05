@@ -399,3 +399,203 @@ begin
   end;
 end $$;
 commit;
+
+-- Sign-up codes stay on the admin's station. A student cannot see or spend one.
+begin;
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true);
+insert into public.access_codes (facility_id, role, max_uses)
+values ('KNYL', 'student', 1);
+commit;
+
+do $$
+declare
+  n int;
+  fac text;
+begin
+  select count(*), max(facility_id) into n, fac from public.access_codes;
+  if n <> 1 or fac <> 'KNFG' then
+    raise exception 'station admin code was not kept on KNFG, saw % %', n, fac;
+  end if;
+  if exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'passkeys' and column_name = 'private_key'
+  ) then
+    raise exception 'passkeys stores a private key';
+  end if;
+end $$;
+
+begin;
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true);
+do $$
+begin
+  begin
+    update public.access_codes set role = 'station_admin';
+    raise exception 'station admin changed a code role';
+  exception
+    when others then
+      if sqlerrm = 'station admin changed a code role' then
+        raise;
+      end if;
+      if sqlerrm not like '%only revoke is allowed%' then
+        raise;
+      end if;
+  end;
+end $$;
+commit;
+
+begin;
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '22222222-2222-2222-2222-222222222222', true);
+do $$
+declare
+  n int;
+begin
+  select count(*) into n from public.access_codes;
+  if n <> 0 then
+    raise exception 'student can see a sign-up code';
+  end if;
+  begin
+    perform * from public.consume_access_code('ABCDEFGH');
+    raise exception 'student consumed a code';
+  exception
+    when insufficient_privilege then
+      null;
+  end;
+end $$;
+commit;
+
+begin;
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '55555555-5555-5555-5555-555555555555', true);
+do $$
+declare
+  n int;
+begin
+  select count(*) into n from public.access_codes;
+  if n <> 0 then
+    raise exception 'other station can see a KNFG sign-up code';
+  end if;
+end $$;
+commit;
+
+begin;
+set local role service_role;
+do $$
+declare
+  the_code text;
+  fac text;
+  rol text;
+  crew bigint;
+begin
+  select code into the_code from public.access_codes where revoked_at is null limit 1;
+  select f.facility_id, f.role, f.crew_id into fac, rol, crew
+  from public.consume_access_code(the_code) as f;
+  if fac <> 'KNFG' or rol <> 'student' or crew is null then
+    raise exception 'consume returned the wrong station';
+  end if;
+  begin
+    perform * from public.consume_access_code(the_code);
+    raise exception 'used code was accepted again';
+  exception
+    when others then
+      if sqlerrm = 'used code was accepted again' then
+        raise;
+      end if;
+      if sqlerrm not like '%invalid code%' then
+        raise;
+      end if;
+  end;
+end $$;
+commit;
+
+do $$
+declare
+  n int;
+begin
+  select use_count into n from public.access_codes;
+  if n <> 1 then
+    raise exception 'code use was not counted, saw %', n;
+  end if;
+end $$;
+
+begin;
+set local role anon;
+do $$
+begin
+  begin
+    perform * from public.consume_access_code('ABCDEFGH');
+    raise exception 'anon consumed a code';
+  exception
+    when insufficient_privilege then
+      null;
+  end;
+end $$;
+commit;
+
+insert into public.passkeys (profile_id, credential_id, public_key, counter, rp_id)
+values (
+  '22222222-2222-2222-2222-222222222222',
+  'aaaaaaaaaaaaaaaaaaaa',
+  'bbbbbbbbbbbbbbbbbbbb',
+  0,
+  'vector-atc.pages.dev'
+);
+
+insert into public.passkey_challenges (kind, challenge, rp_id, expires_at)
+values ('authentication', 'challenge-value-ok', 'vector-atc.pages.dev', now() + interval '5 minutes');
+
+begin;
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '22222222-2222-2222-2222-222222222222', true);
+do $$
+declare
+  n int;
+begin
+  select count(*) into n from public.passkeys;
+  if n <> 1 then
+    raise exception 'student should see their own passkey, saw %', n;
+  end if;
+  begin
+    insert into public.passkeys (profile_id, credential_id, public_key, rp_id)
+    values ('22222222-2222-2222-2222-222222222222', 'cccccccccccccccccccc', 'dddddddddddddddddddd', 'vector-atc.pages.dev');
+    raise exception 'student inserted a passkey';
+  exception
+    when insufficient_privilege then
+      null;
+  end;
+  begin
+    perform 1 from public.passkey_challenges;
+    raise exception 'student read a challenge';
+  exception
+    when insufficient_privilege then
+      null;
+  end;
+end $$;
+commit;
+
+begin;
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true);
+do $$
+declare
+  n int;
+begin
+  select count(*) into n from public.passkeys;
+  if n <> 0 then
+    raise exception 'station admin can see another person passkey';
+  end if;
+  delete from public.passkeys where profile_id = '22222222-2222-2222-2222-222222222222';
+end $$;
+commit;
+
+do $$
+declare
+  n int;
+begin
+  select count(*) into n from public.passkeys where profile_id = '22222222-2222-2222-2222-222222222222';
+  if n <> 1 then
+    raise exception 'another person deleted a passkey';
+  end if;
+end $$;
