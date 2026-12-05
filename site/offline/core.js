@@ -171,10 +171,22 @@
     return textResponse(503, 'The demo roster is not saved on this device, and the network is unavailable.');
   }
 
+  /* A redirected Response cannot be returned for a navigation. Pages 308s
+     /index.html to /, and the browser rejects that redirected body with
+     ERR_FAILED. Copy the bytes into a fresh response first. */
+  async function settleRedirect(res) {
+    if (!res || !res.redirected) return res;
+    return new Response(await res.blob(), {
+      status: res.status,
+      statusText: res.statusText,
+      headers: res.headers
+    });
+  }
+
   async function fetchShell(env) {
     var url = canonical(env.scope, 'index.html');
     try {
-      var res = await env.fetch(url, { cache: 'reload', headers: { 'X-VATC-Net': '1' } });
+      var res = await settleRedirect(await env.fetch(url, { cache: 'reload', headers: { 'X-VATC-Net': '1' } }));
       if (isCacheable(res)) {
         var cache = await env.caches.open(env.shellCache);
         await cache.put(url, res.clone());
@@ -182,7 +194,7 @@
       }
     } catch (e) { /* offline or failed revalidation: fall through to the saved shell */ }
     var opened = await env.caches.open(env.shellCache);
-    var hit = await opened.match(url);
+    var hit = await settleRedirect(await opened.match(url));
     if (hit) return hit;
     return textResponse(503, 'Offline, and this device does not have the VECTOR ATC shell yet. Open the site once while online.');
   }

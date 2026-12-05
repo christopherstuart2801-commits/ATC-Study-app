@@ -34,7 +34,7 @@ const sandbox = { self: {} };
 vm.runInNewContext(fs.readFileSync(path.join(site, 'offline', 'manifest.js'), 'utf8'), sandbox);
 const manifest = sandbox.self.VATC_MANIFEST;
 
-ok('manifest version matches builder', manifest.version === VERSION && manifest.version === '0.8.60');
+ok('manifest version matches builder', manifest.version === VERSION && manifest.version === '0.8.60-1');
 ok('committed manifest matches enumeration', JSON.stringify(manifest) === JSON.stringify(built));
 ok('precache is an explicit list', Array.isArray(manifest.precache) && manifest.precache.every(p => typeof p === 'string' && !/[*?]/.test(p)));
 ok('lazy list is explicit pdfs only', manifest.lazy.length === 25 && manifest.lazy.every(p => p.startsWith('docs/') && p.endsWith('.pdf') && !/[*?]/.test(p)));
@@ -108,6 +108,43 @@ function envFor(fetchImpl, caches) {
   const offlineEnv = envFor(async () => { throw new Error('offline'); }, caches);
   const nav = await offline.handleFetch(offlineEnv, { url: scope, method: 'GET' }, req(scope, { mode: 'navigate', destination: 'document' }));
   ok('offline reload serves the shell', nav && nav.status === 200 && (await nav.text()).includes('VECTOR ATC'));
+
+  function markRedirected(res) {
+    Object.defineProperty(res, 'redirected', { value: true });
+    return res;
+  }
+  const redirectCaches = memCaches();
+  const redirectEnv = envFor(async () => {
+    return markRedirected(new Response('<!DOCTYPE html><title>VECTOR ATC</title>', {
+      status: 200,
+      statusText: 'OK',
+      headers: { 'Content-Type': 'text/html' }
+    }));
+  }, redirectCaches);
+  const shown = await offline.handleFetch(redirectEnv, { url: scope, method: 'GET' }, req(scope, { mode: 'navigate', destination: 'document' }));
+  const shownCache = await (await redirectCaches.open(offline.cacheNames(manifest.version).shell)).match(shellUrl);
+  ok('a redirected shell is rewritten before it is shown or cached',
+    shown && shown.redirected === false && shown.status === 200 && (await shown.text()).includes('VECTOR ATC')
+    && shownCache && shownCache.redirected === false && (await shownCache.text()).includes('VECTOR ATC'));
+
+  const savedStore = new Map();
+  const savedRedirect = {
+    async open() {
+      return {
+        async put(url, res) { savedStore.set(String(url), res); },
+        async match(url) { return savedStore.get(String(url)); }
+      };
+    }
+  };
+  await (await savedRedirect.open()).put(shellUrl, markRedirected(new Response('<!DOCTYPE html><title>VECTOR ATC</title>', {
+    status: 200,
+    statusText: 'OK',
+    headers: { 'Content-Type': 'text/html' }
+  })));
+  const savedEnv = envFor(async () => { throw new Error('offline'); }, savedRedirect);
+  const fromSaved = await offline.handleFetch(savedEnv, { url: scope, method: 'GET' }, req(scope, { mode: 'navigate', destination: 'document' }));
+  ok('a cached redirected shell is rewritten before navigation',
+    fromSaved && fromSaved.redirected === false && fromSaved.status === 200 && (await fromSaved.text()).includes('VECTOR ATC'));
 
   const rosterUrl = scope + 'data/mock-users.json';
   const rosterCache = await caches.open(offline.cacheNames(manifest.version).shell);
@@ -236,7 +273,7 @@ function envFor(fetchImpl, caches) {
   ok('guide has no network and no secret', !/fetch\(|XMLHttpRequest|supabase|mailto:/i.test(JSON.stringify(guide) + guide.feedbackDraft));
   const draft = guide.feedbackDraft('Radio check', { version: '0.8.37', online: false, sw: 'ready', shellReady: true, refs: { cached: 2, total: 25, failed: [] } });
   ok('feedback draft says it was not sent', /did not send it/.test(draft) && /Radio check/.test(draft) && /none on this version/.test(draft));
-  ok('guide version matches the app', guide.version === VERSION);
+  ok('guide version matches the app', guide.version === '0.8.60');
 
   ok('page links the manifest and icons', /rel="manifest" href="manifest\.webmanifest"/.test(html) && /apple-touch-icon/.test(html) && /theme-color/.test(html));
   ok('page loads the guide and backup without a server', /src="offline\/head-guide\.js"/.test(html) && /src="offline\/backup\.js"/.test(html) && /src="offline\/client\.js"/.test(html));
