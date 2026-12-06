@@ -378,6 +378,39 @@
 #vatc .stn.open{cursor:pointer;} #vatc .stn.open:hover{border-color:var(--green);} #vatc .stn.lock{opacity:.55;} #vatc .stn .code{font-family:var(--fd);font-size:24px;letter-spacing:.1em;} #vatc .stn .nm{font-size:11px;color:var(--muted);margin-top:2px;} #vatc .stn .lockrow{display:flex;gap:7px;margin-top:14px;font-size:10px;color:var(--amber);text-transform:uppercase;}
 #vatc .stationgrid{ display:grid; grid-template-columns:1fr 1fr; gap:12px;} @media(max-width:640px){#vatc .stationgrid{grid-template-columns:1fr;}}
 #vatc .overlay{ position:absolute; inset:0; z-index:60; background:rgba(3,8,7,.82); display:grid; place-items:center; padding:24px;}
+#vatc{ padding-top:env(safe-area-inset-top, 0px); padding-bottom:env(safe-area-inset-bottom, 0px); }
+#vatc .home-calm{ display:flex; flex-direction:column; gap:14px; padding:6px 2px 8px; }
+#vatc .home-id{ display:flex; align-items:center; gap:10px; min-height:40px; min-width:0; }
+#vatc .home-id .av{ width:36px; height:36px; border-radius:18px; flex:none; display:grid; place-items:center; background:#163028; color:var(--text); font-family:var(--fd); font-size:13px; letter-spacing:.04em; }
+#vatc .home-id .nm{ min-width:0; flex:1 1 auto; font-family:Georgia,'Iowan Old Style',Palatino,serif; font-size:18px; font-weight:500; letter-spacing:-.02em; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#vatc .home-id .meta{ flex:none; color:var(--muted); font-size:12px; white-space:nowrap; }
+#vatc .home-hero{ background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:16px 16px 14px; }
+#vatc .home-hero h2{ font-family:Georgia,'Iowan Old Style',Palatino,serif; font-size:22px; font-weight:500; letter-spacing:-.02em; text-transform:none; color:var(--text); margin:0 0 10px; }
+#vatc .home-lq{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin:0 0 8px; color:var(--muted); font-size:13px; }
+#vatc .home-lq b{ font-family:Georgia,'Iowan Old Style',Palatino,serif; font-size:28px; font-weight:500; color:var(--text); letter-spacing:-.03em; }
+#vatc .home-bar{ height:6px; border-radius:99px; background:#102019; overflow:hidden; margin:0 0 12px; }
+#vatc .home-bar i{ display:block; height:100%; width:0; background:var(--green); border-radius:99px; }
+#vatc .home-facts{ display:flex; flex-direction:column; gap:4px; color:var(--muted); font-size:13px; line-height:1.35; }
+#vatc .home-facts b{ color:var(--text); font-weight:600; }
+#vatc .home-go{ width:100%; min-height:52px; border:0; border-radius:14px; background:var(--text); color:#07110e; padding:10px 16px; text-align:left; cursor:pointer; display:flex; flex-direction:column; align-items:flex-start; gap:2px; }
+#vatc .home-go b{ font-family:Georgia,'Iowan Old Style',Palatino,serif; font-size:18px; font-weight:500; }
+#vatc .home-go span{ font-family:var(--fm); font-size:12px; line-height:1.35; color:#1d3b2e; }
+#vatc .home-quals{ display:flex; align-items:center; gap:8px; }
+#vatc .home-hours{ position:relative; width:56px; height:56px; flex:none; }
+#vatc .home-hours svg{ width:56px; height:56px; display:block; }
+#vatc .home-hours b{ position:absolute; inset:0; display:grid; place-items:center; font-family:var(--fd); font-size:12px; }
+#vatc .home-chip{ flex:1; min-width:0; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:8px 10px; }
+#vatc .home-chip b{ display:block; font-family:var(--fd); font-size:16px; letter-spacing:.03em; }
+#vatc .home-chip span{ color:var(--muted); font-size:10px; letter-spacing:.12em; text-transform:uppercase; }
+#vatc .home-quiet{ width:100%; margin:0; padding:4px 2px 2px; border:0; background:transparent; color:var(--muted); font-size:14px; text-align:left; cursor:pointer; }
+#vatc .home-fold{ border-top:1px solid var(--line); padding-top:8px; }
+#vatc .home-fold > summary{ cursor:pointer; color:var(--muted); font-size:14px; list-style:none; }
+#vatc .home-fold > summary::-webkit-details-marker{ display:none; }
+#vatc .home-fold-body{ padding-top:10px; }
+#vatc .home-logsheet{ align-items:flex-end; padding:0; background:rgba(0,0,0,.45); }
+#vatc .home-logdialog{ width:min(680px, 100%); max-height:min(82dvh, 760px); overflow:auto; background:#0c1614; color:var(--text); border-radius:18px 18px 0 0; border:1px solid var(--line); padding:8px 16px calc(18px + env(safe-area-inset-bottom, 0px)); }
+#vatc .home-account{ display:flex; flex-direction:column; gap:12px; padding-top:8px; }
+#vatc .home-account .btn{ align-self:flex-start; }
 #vatc .modal{ width:100%; max-width:460px; border:1px solid var(--green-dim); border-radius:14px; background:var(--panel); padding:20px;}
 #vatc .modal h3{ font-family:var(--fd); letter-spacing:.12em; font-size:15px; color:var(--green); text-transform:uppercase;}
 #vatc .docframe{ margin:14px 0; border:1px dashed var(--green-dim); border-radius:10px; background:var(--panel2); padding:16px;} #vatc .docframe .pg{font-family:var(--fm);font-size:10px;color:var(--amber);} #vatc .docframe .hl{margin-top:10px;padding:10px;border-left:3px solid var(--green);background:rgba(57,240,160,.08);font-size:12px;line-height:1.6;border-radius:0 6px 6px 0;}
@@ -925,9 +958,10 @@
     flex:1 0 calc((100% - 18px) / 5); min-width:calc((100% - 18px) / 5);
     justify-content:center; font-size:10px; letter-spacing:.02em; padding:10px 1px;
   }
+  #vatc .tabs:has([data-t="admin"]){ overflow-x:auto; }
   #vatc .tabs:has([data-t="admin"]) .tab{
-    flex:1 1 0; min-width:0; max-width:none; justify-content:center;
-    font-size:10px; letter-spacing:0; padding:8px 0; overflow:hidden;
+    flex:0 0 auto; min-width:max-content; max-width:none; justify-content:center;
+    font-size:10px; letter-spacing:.04em; padding:10px 8px; overflow:visible;
   }
   #vatc .trackbar{ padding:8px 12px; gap:5px; }
   #vatc .tk{ min-height:36px; font-size:12px; }
@@ -5504,7 +5538,7 @@ function vectorAnswerHTML(query, hits){
   function feedbackScreen(){
     return `<div class="stickhead">${topbar()}</div><div class="scrollmain" id="vatc-main" tabindex="-1"><div class="body fbbox" data-route="feedback"><h2 class="sec">REPORT FEEDBACK</h2><p class="hg-lead">Nothing on this page is sent. VECTOR ATC does not transmit feedback, email, or a report by itself. The route is #feedback.</p><label for="fbreport">NOTE</label><textarea id="fbreport" placeholder="What happened"></textarea><div class="row"><button type="button" class="btn" data-action="copyfeedback">COPY REPORT</button><button type="button" class="btn sec" data-action="guide">ONBOARDING</button></div><p class="note">Paste the copy into your own message if you want to share it.</p></div></div>`;
   }
-  function shellWrap(html){ return html+(S.deviceOpen?devicePanelHTML():'')+(S.homeSheet?homeSheetHTML():''); }
+  function shellWrap(html){ return html+(S.deviceOpen?devicePanelHTML():'')+(S.homeSheet?homeSheetHTML():'')+(S.logSheet?logSheetHTML():''); }
   async function copyText(text){
     try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(text); return true; } }catch(e){}
     try{ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); const ok=document.execCommand('copy'); ta.remove(); return !!ok; }catch(e){ return false; }
@@ -5550,7 +5584,7 @@ function vectorAnswerHTML(query, hits){
   function topbar(){ return `<div class="top"><button type="button" class="navback" data-action="navback" aria-label="Back" title="Back"${(NAV.ready&&NAV.n>0)?'':' disabled'}>←</button><div class="brand"><div class="logo">${I.radar}</div><div><h1>VECTOR ATC</h1><div class="sub">MARINE AIR TRAFFIC CONTROL</div></div></div>
     <div class="stnchip">${S.tab==='home'?'':S.screen!=='app'?'':`<div style="text-align:right"><div>${S.station} · ${PN[S.pos]}</div><div style="font-size:9px;letter-spacing:.18em;color:var(--amber);text-transform:uppercase">${S.station==='KNKX'?'MCAS Miramar':'MCAS Camp Pendleton · Munn Field'}</div></div>`}
     <button type="button" class="btn-ghost" data-action="profile" aria-label="Profile">PROFILE</button><button type="button" class="btn-ghost" data-action="stations" aria-label="Choose station">STATIONS</button></div></div>`; }
-  function statusbar(){ const d=deviceSnap(); const tag=(S.screen==='profile'&&profileOn())?'DEMO DATA':'NO CONTROLLED DATA LOADED'; return `<div class="status"><span><span class="dot${d.online?'':' off'}" id="netdot"></span> <span id="netlab">${d.online?'ONLINE':'OFFLINE'}</span> · ${tag}</span><span><button type="button" class="btn-ghost" data-action="device" aria-label="This device">DEVICE</button> v${APP_VER}</span></div>`; }
+  function statusbar(){ const d=deviceSnap(); const demo=accountMode()==='demo'||accountMode()==='down'; const tag=demo?'DEMO DATA':'NO CONTROLLED DATA LOADED'; return `<div class="status"><span><span class="dot${d.online?'':' off'}" id="netdot"></span> <span id="netlab">${d.online?'ONLINE':'OFFLINE'}</span> · ${tag}</span><span><button type="button" class="btn-ghost" data-action="device" aria-label="This device">DEVICE</button> v${APP_VER}</span></div>`; }
   let deviceOpenerSel='';
   function focusEl(el){ if(!el) return false; try{ el.focus({preventScroll:true}); }catch(e){ try{ el.focus(); }catch(_){} } return document.activeElement===el; }
   function deviceFocusables(){
@@ -7259,7 +7293,9 @@ function vectorAnswerHTML(query, hits){
     const s=profileStats(who);
     const leg=(color,k,v,sub)=>`<div class="leg"><div class="sw" style="background:${color}"></div><div class="k" style="color:${color}">${k}</div><div class="v" style="color:${color}">${v}</div><div class="s">${escTxt(sub)}</div></div>`;
     const admin=who.role==='training_chief'||who.role==='atcfo'||who.role==='admin'||who.role==='station_admin'||who.role==='owner';
-    return `<div class="idrow"><div class="avatar">${escTxt(profileInitials(who.name))}</div><div><h3>${escTxt(who.name)}</h3><div class="idmeta"><b>${escTxt(who.stationId||who.facility)}</b> · ${escTxt(who.crew)} · ${escTxt(PROF_ROLE[who.role]||who.role)}</div><div style="margin-top:6px"><span class="pill warn">DEMO DATA</span>${admin?' <span class="pill ok">Admin</span>':''}</div></div></div>
+    const demo=(accountMode()==='demo'||accountMode()==='down')?'<span class="pill warn">DEMO DATA</span>':'';
+    const pills=(demo||admin)?`<div style="margin-top:6px">${demo}${admin?' <span class="pill ok">Admin</span>':''}</div>`:'';
+    return `<div class="idrow"><div class="avatar">${escTxt(profileInitials(who.name))}</div><div><h3>${escTxt(who.name)}</h3><div class="idmeta"><b>${escTxt(who.stationId||who.facility)}</b> · ${escTxt(who.crew)} · ${escTxt(PROF_ROLE[who.role]||who.role)}</div>${pills}</div></div>
       <div class="rings-card"><div class="rings"><svg viewBox="0 0 148 148">${ringArc(62,'#39f0a0',s.acadIds.length?s.complete.length/s.acadIds.length:0)}${ringArc(49,'#ffb24d',(who.positions||[]).length?s.quals.length/(who.positions||[]).length:0)}${ringArc(36,'#5fd0ff',s.tests.length?s.passed/s.tests.length:0)}</svg><div class="rings-center"><b>${escTxt(profileHrs(s.hours))}</b><span>Hours</span></div></div>
       <div class="legend">${leg('#39f0a0','Acads',s.complete.length+'/'+s.acadIds.length,'Complete')}${leg('#ffb24d','Quals',s.quals.length+'/'+(who.positions||[]).length,s.qualNames.join(', ')||'None')}${leg('#5fd0ff','Tests',s.passed+'/'+s.tests.length,'Passed')}</div></div>`;
   }
@@ -7444,7 +7480,7 @@ function vectorAnswerHTML(query, hits){
     S.profileMode='';
     S.profileErr='';
     S.homeSheet=wantHomeSheet();
-    set(S.homeSheet?{screen:'app', tab:'home', profileErr:''}:{screen:'profile', profileErr:''});
+    set({screen:'app', tab:'home', profileErr:''});
   }
   function ensureConfirm(){
     if(S.confirmState||!S.confirmToken||!globalThis.VATC_DATA||!VATC_DATA.confirmEmail) return;
@@ -7467,20 +7503,127 @@ function vectorAnswerHTML(query, hits){
     if(S.pendingConfirm || (who && who.pending)) return confirmWaitHTML(`<p id="prof-err" class="acct-lead"${S.profileErr?' role="alert"':''}>${escTxt(S.profileErr||'Check your email to confirm your account.')}</p>`);
     if(S.passkeyOffer && who && !who.pending) return accountOfferHTML();
     if(!who) return accountHTML();
-    const hours=profileStats(who).hours;
     const face=accountFace()?`<button type="button" class="btn sec" data-action="profface">Turn on Face ID / fingerprint</button>`:'';
     const err=S.profileErr?`<p class="log-err" role="alert">${escTxt(S.profileErr)}</p>`:'';
-    const body=`${profileCardHTML(who)}
-        ${profilePositionsHTML(who)}
-        ${currencyPanelHTML(who)}
-        <h2 class="sec">Hours log <span class="grn" style="letter-spacing:.08em">${escTxt(profileHrs(hours))} h</span></h2>${profileHoursRows(who)}
+    const body=`<div class="home-account">${homeIdentityHTML(who)}
         ${err}
-        <div class="log-tools">${face}<button type="button" class="btn sec" data-action="openlog">Position log</button><button type="button" class="btn sec" data-action="proflogout">Log out</button></div>
-        <p class="log-lead">${profileRemote()?'Signed in to this station. Drafts stay hidden until a station admin approves them.':'Saved on this device until you log out.'}</p>`;
+        <p class="log-lead">${profileRemote()?'Signed in to this station. Drafts stay hidden until a station admin approves them.':'Saved on this device until you log out.'}</p>
+        ${face}<button type="button" class="btn sec" data-action="proflogout">Log out</button></div>`;
     return `<div class="stickhead">${topbar()}${tabs()}</div><div class="scrollmain" id="vatc-main" tabindex="-1"><div class="body">${body}</div>${statusbar()}</div>`;
   }
 
+  function homeMeta(who){
+    const station=who.stationId||who.facility||'';
+    let crew=String(who.crew||'').trim();
+    if(crew && !/^crew\b/i.test(crew)) crew='Crew '+crew;
+    const role=PROF_ROLE[who.role]||who.role||'';
+    return [station, crew, role].filter(Boolean).join(' · ');
+  }
+  function homeIdentityHTML(who){
+    return `<div class="home-id"><div class="av">${escTxt(profileInitials(who.name))}</div><div class="nm">${escTxt(who.name)}</div><div class="meta">${escTxt(homeMeta(who))}</div></div>`;
+  }
+  function lqMarkedDone(who, T){
+    const ids=lessonIds(T, who.facility);
+    return !!ids.length && ids.every(id=>(who.lessonsDone||[]).indexOf(id)>=0);
+  }
+  function homeLqRows(who){
+    const rows=[];
+    POS.forEach(p=>{
+      (syllabusFor(p.k).list||[]).forEach(T=>{
+        rows.push({pos:p.k, n:T.n, title:T.t||T.id||('LQ '+T.n), done:lqMarkedDone(who, T)});
+      });
+    });
+    return rows;
+  }
+  function lastLq(){
+    try{ const o=JSON.parse(localStorage.getItem('vatc.lastLq')||''); if(o&&o.pos&&o.n) return o; }catch(e){}
+    return null;
+  }
+  function rememberLq(pos, n){
+    const num=+n||0;
+    if(!pos||!num) return;
+    try{ localStorage.setItem('vatc.lastLq', JSON.stringify({pos:pos, n:num})); }catch(e){}
+  }
+  function homeContinue(who){
+    const rows=homeLqRows(who);
+    const last=lastLq();
+    if(last){
+      const hit=rows.find(r=>r.pos===last.pos && r.n===+last.n && !r.done);
+      if(hit) return hit;
+    }
+    return rows.find(r=>!r.done)||rows[rows.length-1]||null;
+  }
+  function homeQuizStats(){
+    const stats=S.fcStats||{};
+    let correct=0, count=0;
+    Object.keys(stats).forEach(id=>{
+      const row=stats[id]||{};
+      const c=Number(row.times_correct)||0;
+      const m=Number(row.times_missed)||0;
+      correct+=c;
+      count+=c+m;
+    });
+    return {avg:count?Math.round(100*correct/count):0, count:count};
+  }
+  function homeCardsReviewed(){
+    const stats=S.fcStats||{};
+    let n=0;
+    Object.keys(stats).forEach(id=>{ if(FCQ.status(stats, id)!=='NEW') n++; });
+    return n;
+  }
+  function homeLogEmpty(who){
+    const active=(who.positions||[]).filter(p=>p.status==='qualified'||p.status==='in training');
+    return !active.length && !(who.hoursLog||[]).length && !(who.currency||[]).length;
+  }
+  function homeLogSummary(who){
+    const positions=who.positions||[];
+    const qualified=positions.filter(p=>p.status==='qualified').length;
+    const training=positions.filter(p=>p.status==='in training').length;
+    const hours=(who.hoursLog||[]).reduce((n,h)=>n+(Number(h.hours)||0),0);
+    const months=[...new Set((who.currency||[]).map(r=>r.month))].length;
+    const bits=[];
+    if(qualified) bits.push(qualified+' qualified');
+    if(training) bits.push(training+' in training');
+    if(hours) bits.push(profileHrs(hours)+' h');
+    if(months) bits.push(months+(months===1?' month':' months'));
+    return bits.join(' · ')||'Nothing logged yet';
+  }
+  function homeLogHTML(who){
+    if(homeLogEmpty(who)) return `<button type="button" class="home-quiet" data-action="openlog">Positions and hours · Nothing logged yet</button>`;
+    const hours=profileStats(who).hours;
+    return `<details class="home-fold"><summary>Positions and hours · ${escTxt(homeLogSummary(who))}</summary><div class="home-fold-body">${profilePositionsHTML(who)}${currencyPanelHTML(who)}<h2 class="sec">Hours log <span class="grn">${escTxt(profileHrs(hours))} h</span></h2>${profileHoursRows(who)}<button type="button" class="btn sec" data-action="openlog">Position log</button></div></details>`;
+  }
+  function logSheetHTML(){
+    return `<div class="overlay home-logsheet"><div class="home-logdialog" role="dialog" aria-modal="true" aria-labelledby="logsheet-title"><button type="button" class="acct-text" data-action="logsheetclose">Close</button>${logBody()}</div></div>`;
+  }
+  function homeSignedHTML(who){
+    const rows=homeLqRows(who);
+    const done=rows.filter(r=>r.done).length;
+    const total=rows.length;
+    const pct=total?Math.round(100*done/total):0;
+    const quiz=homeQuizStats();
+    const cards=homeCardsReviewed();
+    const next=homeContinue(who);
+    const s=profileStats(who);
+    const go=next?`<button type="button" class="home-go" data-action="homecont" data-p="${escTxt(next.pos)}" data-n="${next.n}"><b>Continue</b><span>${escTxt(next.title)}</span></button>`:'';
+    const ring=s.hours>0?`<div class="home-hours" aria-label="${escTxt(profileHrs(s.hours))} hours"><svg viewBox="0 0 148 148">${ringArc(54,'#39f0a0',Math.min(1,s.hours/40))}</svg><b>${escTxt(profileHrs(s.hours))}</b></div>`:'';
+    const chip=(k,v)=>`<div class="home-chip"><b>${escTxt(v)}</b><span>${k}</span></div>`;
+    return `<div class="home-calm">${homeIdentityHTML(who)}
+      <section class="home-hero" aria-label="Your progress"><h2>Your progress</h2>
+        <div class="home-lq"><span>LQs completed</span><b>${done} / ${total}</b></div>
+        <div class="home-bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
+        <div class="home-facts"><div>Quiz average <b>${quiz.avg}%</b> · <b>${quiz.count}</b> answered</div><div>Flashcards <b>${cards}</b> reviewed</div></div>
+      </section>
+      ${go}
+      <div class="home-quals">${ring}${chip('Acads', s.complete.length+'/'+s.acadIds.length)}${chip('Quals', s.quals.length+'/'+(who.positions||[]).length)}${chip('Tests', s.passed+'/'+s.tests.length)}</div>
+      ${homeLogHTML(who)}</div>`;
+  }
   function homeView(){
+    const who=profileUser();
+    if(who) return homeSignedHTML(who);
+    return homeStudyHTML();
+  }
+  function homeStudyHTML(){
     /* v0.8.40 home-quiet: tiles keep the percent and ACAD pending. A plus opens the record form. */
     const tile=p=>{
       const P=posProgress(p.k);
@@ -10331,8 +10474,9 @@ function pdfPaneHTML(){
   document.getElementById('vatc').addEventListener('click',e=>{ const el=e.target.closest('[data-action]'); if(!el)return; const a=el.dataset.action;
     if(a.indexOf('crw')===0){ crewAction(a, el, e); return; }
     if(a.indexOf('bld')===0){ if(globalThis.VATC_BUILD) VATC_BUILD.action(a, el); return; }
-    if(a==='openlog'){ set({screen:'log', logPos:el.dataset.p||'all', logMsg:''}); return; }
-    if(a==='logback'){ set({screen:'app', tab:'home', logMsg:''}); return; }
+    if(a==='openlog'){ S.logSheet=true; render(); return; }
+    if(a==='logsheetclose'){ S.logSheet=false; render(); return; }
+    if(a==='logback'){ S.logSheet=false; set({screen:'app', tab:'home', logMsg:''}); return; }
     if(a==='logpos'){ set({logPos:el.dataset.p||'all', logMsg:''}); return; }
     if(a==='profile'){ set({screen:'profile', profileErr:''}); return; }
     if(a==='proflogin'){
@@ -10804,9 +10948,10 @@ function pdfPaneHTML(){
     if(a==='pdffindgo'){ const inp=document.getElementById('pdffind'); const q=inp?inp.value:''; if(pdfHits.length && pdfHits._q===String(q||'').trim().toLowerCase()) return pdfFindNext(true); return pdfFind(q,true); }
     if(a==='srcclose')return set({source:null});
     if(a==='acads')return set({pos:'fin',tab:'learn',learnMode:'acad',trainMode:'practice',rfcTopic:0});
-    if(a==='acad'){const n=+el.dataset.n; const k=el.dataset.p||(syllabusFor(S.pos).list.length?S.pos:'fin'); return set({pos:k,tab:'learn',learnMode:'acad',trainMode:'practice',rfcTopic:n,rfcQi:0,aaFocus:'',rfcReveal:false,posOpen:k});}
+    if(a==='acad'){const n=+el.dataset.n; const k=el.dataset.p||(syllabusFor(S.pos).list.length?S.pos:'fin'); rememberLq(k, n); return set({pos:k,tab:'learn',learnMode:'acad',trainMode:'practice',rfcTopic:n,rfcQi:0,aaFocus:'',rfcReveal:false,posOpen:k});}
+    if(a==='homecont'){ const k=el.dataset.p||'fin'; const n=+el.dataset.n||0; rememberLq(k, n); return set({screen:'app', pos:k, tab:'learn', learnMode:'acad', trainMode:'practice', rfcTopic:n, rfcQi:0, aaFocus:'', rfcReveal:false, posOpen:k, pub:null}); }
     if(a==='skillchip'){const q=el.dataset.q||''; if(S.tab==='reference'&&document.getElementById('reflk')){const inp=document.getElementById('reflk'); inp.value=q; S.refQ=q; drawLookup(q); return;} return set({tab:'reference',refQ:q,lkFocus:true});}
-    if(a==='rfctopic')return set({rfcTopic:+el.dataset.n,tab:'learn'});
+    if(a==='rfctopic'){ rememberLq(S.pos, +el.dataset.n); return set({rfcTopic:+el.dataset.n,tab:'learn'}); }
     if(a==='rfclist')return set({rfcTopic:0,tab:'learn',aaFocus:''});
     if(a==='rfcref'){const cite=el.dataset.cite||''; openLearnCite(cite,{title:el.dataset.title||''}); return;}
     if(a==='acadcheck'){
