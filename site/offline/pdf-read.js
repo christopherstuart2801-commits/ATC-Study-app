@@ -1,5 +1,5 @@
-/* Full-screen publication reader. Gesture math is pure so it can be tested
-   without a PDF. The overlay is created on open and appended to the document. */
+/* Inline publication window. Gesture math is pure so it can be tested
+   without a PDF. The pages are drawn inside the existing Learn page window. */
 (function (root) {
   'use strict';
 
@@ -129,9 +129,10 @@
     restoreAfterResize: restoreAfterResize,
     nextZoom: nextZoom,
     isOpen: function () { return !!live; },
-    open: open,
+    attach: attach,
     close: close,
-    jump: jump
+    jump: jump,
+    nudge: nudge
   };
 
   var live = null;
@@ -149,9 +150,8 @@
     live.gen++;
     if (live.raf) cancelAnimationFrame(live.raf);
     if (live.ro) live.ro.disconnect();
-    if (live.onKey) document.removeEventListener('keydown', live.onKey);
-    if (live.root && live.root.parentNode) live.root.parentNode.removeChild(live.root);
-    document.documentElement.classList.remove('pdfread-lock');
+    if (live.zoomTimer) clearTimeout(live.zoomTimer);
+    if (live.view) live.view.textContent = '';
     live = null;
   }
 
@@ -163,17 +163,19 @@
     live.renderNear();
   }
 
-  function open(opts) {
-    if (!document || !document.body || !opts || !opts.doc) return;
+  function attach(container, opts) {
+    if (!container || !opts || !opts.doc) return;
+    if (live && live.view === container && live.doc === opts.doc) {
+      live.opts = opts;
+      var want = opts.page || 1;
+      if (want !== live.page) jump(want);
+      return;
+    }
     if (live) teardown();
     var doc = opts.doc;
     var n = doc.numPages || 1;
-    var rootEl = document.createElement('div');
-    rootEl.className = 'pdfread';
-    rootEl.innerHTML = '<div class="pdfread-view"></div><div class="pdfread-bar"><button type="button" class="pdfread-x" aria-label="Close">×</button><div class="pdfread-cite"></div><div class="pdfread-pg"></div></div>';
-    document.body.appendChild(rootEl);
-    document.documentElement.classList.add('pdfread-lock');
-    var view = rootEl.querySelector('.pdfread-view');
+    var view = container;
+    view.textContent = '';
     var world = document.createElement('div');
     world.className = 'pdfread-world';
     view.appendChild(world);
@@ -192,7 +194,6 @@
       opts: opts,
       doc: doc,
       n: n,
-      root: rootEl,
       view: view,
       world: world,
       slots: slots,
@@ -219,12 +220,23 @@
       ro: null
     };
     live = state;
-    rootEl.querySelector('.pdfread-cite').textContent = String(opts.cite || '');
-    rootEl.querySelector('.pdfread-x').addEventListener('click', function (e) {
+    var fitBtn = document.createElement('button');
+    fitBtn.type = 'button';
+    fitBtn.className = 'pdfread-fit';
+    fitBtn.textContent = 'Fit';
+    fitBtn.setAttribute('aria-label', 'Fit the page');
+    fitBtn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+    fitBtn.addEventListener('click', function (e) {
       e.preventDefault();
       e.stopPropagation();
-      close();
+      nudgeTo(state, 1);
     });
+    var zoomEl = document.createElement('div');
+    zoomEl.className = 'pdfread-zoom';
+    zoomEl.setAttribute('aria-hidden', 'true');
+    view.appendChild(fitBtn);
+    view.appendChild(zoomEl);
+    state.zoomEl = zoomEl;
     state.gap = function () { return state.viewW * GAP_RATIO; };
     state.heights = function () {
       var out = [];
@@ -246,8 +258,8 @@
       var probe = (state.viewH * 0.28 - sy) / (state.scale || 1);
       var pg = pageAt(probe, state.heights(), state.gap());
       state.page = pg;
-      rootEl.querySelector('.pdfread-pg').textContent = pg + ' / ' + state.n;
-      if (opts.onPage) opts.onPage(pg);
+      noteZoom(state);
+      if (state.opts.onPage) state.opts.onPage(pg);
     };
     state.layout = function () {
       var w = state.viewW * state.settled;
@@ -274,7 +286,6 @@
       state.viewH = Math.max(1, state.view.clientHeight || 1);
     };
     state.renderNear = function () { renderNear(state); };
-    state.arm = function () { armChrome(state); };
     bindPointers(state);
     state.measure();
     state.layout();
@@ -283,9 +294,29 @@
       state.ro = new ResizeObserver(function () { onResize(state); });
       state.ro.observe(state.view);
     }
-    prepare(state).catch(function () {
-      if (live === state) rootEl.querySelector('.pdfread-cite').textContent = opts.cite || 'The page did not load.';
-    });
+    prepare(state).catch(function () { /* the window stays empty if the file cannot be read */ });
+  }
+
+  function noteZoom(state) {
+    if (!state.zoomEl) return;
+    var label = Math.round(state.scale * 100) + '%';
+    if (state.zoomShown === label) return;
+    state.zoomShown = label;
+    state.zoomEl.textContent = label;
+    state.zoomEl.classList.add('is-on');
+    if (state.zoomTimer) clearTimeout(state.zoomTimer);
+    state.zoomTimer = setTimeout(function () {
+      if (live === state && state.zoomEl) state.zoomEl.classList.remove('is-on');
+    }, 700);
+  }
+
+  function nudge(delta) {
+    if (!live) return;
+    nudgeTo(live, clamp((live.scale || 1) + delta, MIN_SCALE, MAX_SCALE));
+  }
+
+  function nudgeTo(state, target) {
+    animateScale(state, target, state.viewW / 2, state.viewH / 2);
   }
 
   function onResize(state) {
@@ -327,16 +358,7 @@
     state.clampHard();
     state.show();
     state.ready = true;
-    state.arm();
     state.renderNear();
-  }
-
-  function armChrome(state) {
-    state.root.classList.remove('is-idle');
-    if (state.hideTimer) clearTimeout(state.hideTimer);
-    state.hideTimer = setTimeout(function () {
-      if (live === state) state.root.classList.add('is-idle');
-    }, 2600);
   }
 
   function renderNear(state) {
@@ -432,10 +454,13 @@
     var view = state.view;
     view.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     view.addEventListener('touchmove', function (e) { if (live === state) e.preventDefault(); }, { passive: false });
+    function eatGesture(e) { e.preventDefault(); }
+    view.addEventListener('gesturestart', eatGesture, { passive: false });
+    view.addEventListener('gesturechange', eatGesture, { passive: false });
+    view.addEventListener('gestureend', eatGesture, { passive: false });
     view.addEventListener('wheel', function (e) {
       if (live !== state) return;
       e.preventDefault();
-      armChrome(state);
       if (e.ctrlKey || e.metaKey) {
         var rect = view.getBoundingClientRect();
         var vx = e.clientX - rect.left;
@@ -456,9 +481,10 @@
     view.addEventListener('pointerdown', function (e) {
       if (live !== state || e.button > 0) return;
       try { view.setPointerCapture(e.pointerId); } catch (err) { /* a synthetic pointer still pans */ }
-      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: e.pointerType || 'mouse' });
       stopMotion(state);
       state.moved = 0;
+      state.panned = false;
       if (state.pointers.size === 2) beginPinch(state);
       else state.mode = 'pan';
     });
@@ -468,21 +494,26 @@
       var prev = state.pointers.get(e.pointerId);
       var dx = e.clientX - prev.x;
       var dy = e.clientY - prev.y;
-      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: prev.type });
       state.moved += Math.abs(dx) + Math.abs(dy);
+      var touchFit = prev.type === 'touch' && state.pointers.size < 2 && state.scale < 1.05;
       if (state.pointers.size >= 2 && state.pinch) {
         var f = focal(state);
         state.scale = pinchScale(state.pinch.startScale, state.pinch.startDist, f.dist);
         var placed = placeAt(f.x, f.y, state.pinch.cx, state.pinch.cy, state.scale);
         state.x = placed.x;
         state.y = placed.y;
-      } else if (state.mode === 'pan') {
-        if (state.scale < 1.05) { state.y += dy; state.x += dx * 0.05; }
-        else { state.x += dx; state.y += dy; }
+        state.panned = true;
+        state.samples.push({ t: performance.now(), x: state.x, y: state.y });
+        if (state.samples.length > 6) state.samples.shift();
+      } else if (state.mode === 'pan' && !touchFit) {
+        state.x += dx;
+        state.y += dy;
+        state.panned = true;
         state.samples.push({ t: performance.now(), x: state.x, y: state.y });
         if (state.samples.length > 6) state.samples.shift();
       }
-      state.show();
+      if (state.panned) state.show();
     });
     function endPointer(e) {
       if (live !== state) return;
@@ -498,16 +529,11 @@
       var wasPinch = state.mode === 'pinch';
       state.pinch = null;
       state.mode = '';
-      if (wasPinch) finishGesture(state);
+      if (wasPinch || state.panned) kick(state);
       else if (state.moved < 8) tap(state, e.clientX, e.clientY);
-      else kick(state);
     }
     view.addEventListener('pointerup', endPointer);
     view.addEventListener('pointercancel', endPointer);
-    state.onKey = function (e) {
-      if (live === state && e.key === 'Escape') close();
-    };
-    document.addEventListener('keydown', state.onKey);
   }
 
   function focal(state) {
@@ -542,11 +568,7 @@
       state.lastTap = null;
       var target = nextZoom(state.scale);
       animateScale(state, target, vx, vy);
-      armChrome(state);
-      return;
     }
-    if (state.root.classList.contains('is-idle')) armChrome(state);
-    else state.root.classList.add('is-idle');
   }
 
   function animateScale(state, target, vx, vy) {
@@ -587,7 +609,7 @@
       vy = (b.y - a.y) / dt * 16;
     }
     state.samples = [];
-    if (state.scale < 1.05) vx = 0;
+    if (state.scale < 1.05) vx *= 0.2;
     function step() {
       if (live !== state) return;
       var size = state.worldSize();
@@ -609,10 +631,7 @@
       else finishGesture(state);
     }
     if (Math.hypot(vx, vy) < 0.4) finishGesture(state);
-    else {
-      armChrome(state);
-      state.raf = requestAnimationFrame(step);
-    }
+    else state.raf = requestAnimationFrame(step);
   }
 
   function finishGesture(state) {

@@ -497,15 +497,9 @@
 #vatc .pdfbox.learn-cite .pdfstage.learn-stage{
   position:relative; overflow:hidden; max-height:none; min-height:70dvh;
   margin-left:-18px; margin-right:-18px; width:calc(100% + 36px); max-width:none;
-  background:#111;
+  background:#111; touch-action:none; overscroll-behavior:contain;
 }
 #vatc .pdfbox.learn-cite .pdfsheet{ box-shadow:0 16px 40px rgba(0,0,0,.35); }
-#vatc .pdfbox.learn-cite .pdfopen{
-  position:absolute; left:50%; bottom:16px; transform:translateX(-50%); z-index:4; pointer-events:none;
-  background:rgba(28,28,30,.82); color:#f5f5f7; border-radius:999px; padding:9px 16px;
-  font-family:Georgia, 'Iowan Old Style', Palatino, serif; font-size:15px; letter-spacing:.01em;
-  box-shadow:0 10px 28px rgba(0,0,0,.35); white-space:nowrap;
-}
 #vatc .pdfstage canvas{ display:block; width:auto; max-width:none; height:auto; aspect-ratio:auto; }
 #vatc .pdfbar .pdfz{ min-width:44px; min-height:44px; padding:0 8px; font-family:var(--sans); font-size:22px; font-weight:700; line-height:1; }
 
@@ -537,37 +531,30 @@
   #vatc .pdfbar .btn-ghost, #vatc .pdfbar .btn-back{ min-height:40px; }
   #vatc .pdfbox.learn-cite .pdfstage.learn-stage{ margin-left:-12px; margin-right:-12px; width:calc(100% + 24px); }
 }
-html.pdfread-lock, html.pdfread-lock body{ overflow:hidden; height:100%; }
-.pdfread{
-  position:fixed; inset:0; z-index:80; height:100dvh; width:100vw; background:#0e0e10; color:#f5f5f7;
-  touch-action:none; overscroll-behavior:contain;
-}
-.pdfread-view{ position:absolute; inset:0; overflow:hidden; touch-action:none; overscroll-behavior:contain; }
-.pdfread-world{ position:absolute; left:0; top:0; transform-origin:0 0; will-change:transform; }
-.pdfread-page{ position:relative; background:#fff; box-shadow:0 12px 36px rgba(0,0,0,.35); }
-.pdfread-page canvas{ display:block; }
-.pdfread .pdftext{
+#vatc .learn-stage .pdfread-world{ position:absolute; left:0; top:0; transform-origin:0 0; will-change:transform; }
+#vatc .learn-stage .pdfread-page{ position:relative; background:#fff; }
+#vatc .learn-stage .pdfread-page canvas{ display:block; }
+#vatc .learn-stage .pdftext{
   position:absolute; left:0; top:0; overflow:hidden; line-height:1; pointer-events:none;
   text-size-adjust:none; -webkit-text-size-adjust:none;
 }
-.pdfread .pdftext span{ color:transparent; position:absolute; white-space:pre; transform-origin:0 0; }
-.pdfread .pdftext span.src-hl{ background-color:rgba(47,116,214,.30); border-radius:1px; }
-.pdfread .pdftext span.src-flash{ animation:pdfreadflash 1.6s ease; }
+#vatc .learn-stage .pdftext span{ color:transparent; position:absolute; white-space:pre; transform-origin:0 0; }
+#vatc .learn-stage .pdftext span.src-hl{ background-color:rgba(47,116,214,.30); border-radius:1px; }
+#vatc .learn-stage .pdftext span.src-flash{ animation:pdfreadflash 1.6s ease; }
 @keyframes pdfreadflash{ 0%{ background-color:rgba(255,214,10,.62); } 100%{ background-color:rgba(47,116,214,.30); } }
-.pdfread-bar{
-  position:absolute; z-index:2; left:0; right:0; top:0; display:flex; align-items:center; gap:12px;
-  padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 22px calc(12px + env(safe-area-inset-left));
-  background:linear-gradient(to bottom, rgba(0,0,0,.66), rgba(0,0,0,0));
-  font-family:Georgia, 'Iowan Old Style', Palatino, serif;
-  transition:opacity .28s ease;
+#vatc .learn-stage .pdfread-fit{
+  position:absolute; right:10px; bottom:10px; z-index:4;
+  border:0; border-radius:999px; padding:5px 9px; cursor:pointer;
+  background:rgba(28,28,30,.45); color:rgba(245,245,247,.92);
+  font:600 11px/1 Georgia, 'Iowan Old Style', Palatino, serif;
 }
-.pdfread.is-idle .pdfread-bar{ opacity:0; pointer-events:none; }
-.pdfread-x{
-  width:44px; height:44px; border:0; border-radius:22px; background:rgba(255,255,255,.16); color:#fff;
-  font-size:26px; line-height:1; cursor:pointer;
+#vatc .learn-stage .pdfread-zoom{
+  position:absolute; left:50%; top:10px; transform:translateX(-50%); z-index:4; pointer-events:none;
+  background:rgba(28,28,30,.5); color:#f5f5f7; border-radius:999px; padding:4px 8px;
+  font:600 11px/1 Georgia, 'Iowan Old Style', Palatino, serif;
+  opacity:0; transition:opacity .35s ease;
 }
-.pdfread-cite{ flex:1; min-width:0; font-size:17px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.pdfread-pg{ font-variant-numeric:tabular-nums; font-size:15px; letter-spacing:.03em; opacity:.88; }
+#vatc .learn-stage .pdfread-zoom.is-on{ opacity:1; }
 @media (prefers-contrast: more){
   #vatc .pdftext span.src-hl{ background-color:rgba(20,78,170,.45); }
   #vatc .pdftext span.src-ul{ box-shadow:inset 0 -2px 0 #041a40; }
@@ -9554,7 +9541,7 @@ function pdfPaneHTML(){
       </div>`;
     const note=`<div id="pdfsrcnote" class="pdfsrcnote" role="status" aria-live="polite" hidden></div>`;
     const stage=learnCite
-      ? `<div class="pdfstage learn-stage" data-action="pdfopen" tabindex="0" role="button" aria-label="Open full screen"><div class="pdfsheet" id="pdfsheet"><canvas id="pdfcanvas"></canvas><div id="pdftext" class="pdftext"></div></div><span class="pdfopen">Tap to open full screen</span></div>`
+      ? `<div class="pdfstage learn-stage"><div class="pdfsheet" id="pdfsheet"><canvas id="pdfcanvas"></canvas><div id="pdftext" class="pdftext"></div></div></div>`
       : `<div class="pdfstage"><div class="pdfsheet" id="pdfsheet"><canvas id="pdfcanvas"></canvas><div id="pdftext" class="pdftext"></div></div></div>`;
     /* Learn cite: page sits under the card header. Viewer controls and the verify note follow the page. */
     if(learnCite) return `<div class="pdfbox learn-cite">${guess}${secBan}${citeStep}${stage}${bar}${note}</div>`;
@@ -9762,8 +9749,24 @@ function pdfPaneHTML(){
     note.className='pdfsrcnote '+(kind==='hit'?'is-hit':'is-verify');
     note.textContent=text;
   }
+  function syncPdfPage(pg){
+    if(!pg || !pdfDoc) return;
+    S.pubPage=pg;
+    const lab=document.getElementById('pdfpglbl');
+    if(lab) lab.textContent=pg+' / '+pdfDoc.numPages;
+  }
   async function pdfDraw(){
     if(!pdfDoc) return;
+    const learn=document.querySelector('#vatc .pdfstage.learn-stage');
+    if(learn && S.learnReturn && globalThis.VATC_PDFREAD){
+      VATC_PDFREAD.attach(learn, {
+        doc:pdfDoc,
+        page:S.pubPage||1,
+        onText:paintReaderText,
+        onPage:syncPdfPage
+      });
+      return;
+    }
     const canvas=document.getElementById('pdfcanvas'); if(!canvas) return;
     const n=pdfDoc.numPages;
     S.pubPage=Math.min(Math.max(1,S.pubPage||1), n);
@@ -9774,9 +9777,7 @@ function pdfPaneHTML(){
     if(gen!==pdfDrawGen) return;
     const sheet=canvas.parentElement;
     const stage=(sheet && sheet.classList && sheet.classList.contains('pdfsheet')) ? sheet.parentElement : sheet;
-    const learn=!!(stage && stage.classList && stage.classList.contains('learn-stage'));
-    const rawW=(stage&&stage.clientWidth)||720;
-    const maxW=learn?Math.max(280, rawW):Math.max(280, Math.min(900, rawW));
+    const maxW=Math.max(280, Math.min(900, (stage&&stage.clientWidth)||720));
     const zkey=(S.pub||'')+'|'+(S.pubPage||'')+'|'+((S.pubHl&&S.pubHl.sec)||'');
     if(pdfZoomKey!==zkey){
       pdfZoomKey=zkey;
@@ -9886,30 +9887,11 @@ function pdfPaneHTML(){
     const spans=match.items.map(i=>divs[i]).filter(sp=>sp&&sp.getBoundingClientRect);
     return sourceBand(spans);
   }
-  function openPdfRead(){
-    if(!pdfDoc || !globalThis.VATC_PDFREAD) return;
-    const pub=pubById(S.pub);
-    const cite=S.pubCiteLab || (pub&&pub.lab) || '';
-    VATC_PDFREAD.open({
-      doc:pdfDoc,
-      page:S.pubPage||1,
-      cite:cite,
-      onText:paintReaderText,
-      onPage:function(pg){ if(pg) S.pubPage=pg; },
-      onClose:function(pg){ if(pg) S.pubPage=pg; if(document.getElementById('pdfcanvas')) pdfDraw(); }
-    });
-  }
   async function bindPdf(){
     paintStudyMarks();
     const canvas=document.getElementById('pdfcanvas');
-    if(!canvas||!S.pub) return;
-    const stage=canvas.closest('.learn-stage');
-    if(stage && !stage.dataset.boundOpen){
-      stage.dataset.boundOpen='1';
-      stage.addEventListener('keydown',function(e){
-        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openPdfRead(); }
-      });
-    }
+    const learn=document.querySelector('#vatc .pdfstage.learn-stage');
+    if(!S.pub || (!canvas && !learn)) return;
     const pub=pubById(S.pub); if(!pub) return;
     const find=document.getElementById('pdffind');
     if(find){
@@ -10645,11 +10627,14 @@ function pdfPaneHTML(){
     if(a==='jumptbl'){ jumpTblRef(el.dataset.tbl||el.textContent||''); return; }
     if(a==='fcgrp'){ const g=el.dataset.g||'tower'; setTimeout(()=>{ const o=Object.assign({tower:false,radar:false,local:false},S.fcOpen||{}); document.querySelectorAll('#vatc details.fc-crt summary[data-g]').forEach(s=>{ const dd=s.closest('details'); if(dd) o[s.dataset.g]=dd.open; }); S.fcOpen=o; S.fcGrp=g; },0); return; }
     if(a==='openpub'){const page=Math.max(1,parseInt(el.dataset.page,10)||1);const same=S.pub===el.dataset.id; if(!same){resetCitePdfFind();} return set({tab:'reference',pub:el.dataset.id,pubPage:page,pubQ:same?S.pubQ:'',pubGuessNote:'',pubPreferPage:page,pubCiteSec:same?S.pubCiteSec:''});}
-    if(a==='pdfopen'){ openPdfRead(); return; }
     if(a==='pdfclose'){ if(globalThis.VATC_PDFREAD && VATC_PDFREAD.isOpen()) VATC_PDFREAD.close(); if(S.learnReturn) return leavePdfToLearn(); resetCitePdfFind(); if(S.hitsScroll!=null){ const y=S.hitsScroll; S.hitsScroll=null; set({pub:null,pubPage:1,pubQ:'',pubGuessNote:'',pubCiteLab:'',pubCiteQuote:'',pubPreferPage:0,pubCiteSec:''}); restoreHitsScroll(y); return; } return set({pub:null,pubPage:1,pubQ:'',pubGuessNote:'',pubCiteLab:'',pubCiteQuote:'',pubPreferPage:0,pubCiteSec:''}); }
     if(a==='pdfprev'){ S.pubPage=Math.max(1,(S.pubPage||1)-1); pdfDraw(); return; }
     if(a==='pdfnext'){ S.pubPage=(S.pubPage||1)+1; pdfDraw(); return; }
     if(a==='pdfzoomout'||a==='pdfzoomin'){
+      if(S.learnReturn && globalThis.VATC_PDFREAD && VATC_PDFREAD.isOpen()){
+        VATC_PDFREAD.nudge(a==='pdfzoomin'?0.25:-0.25);
+        return;
+      }
       pdfZoomTouched=true;
       pdfZoom=Math.round(Math.min(2.25, Math.max(0.75, (pdfZoom||1)+(a==='pdfzoomin'?0.25:-0.25)))*100)/100;
       pdfDraw();

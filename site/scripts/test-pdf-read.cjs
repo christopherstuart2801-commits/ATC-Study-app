@@ -1,4 +1,4 @@
-/* Full-screen reader math and the Learn affordance. No network and no PDF bytes. */
+/* Inline page-window gesture math. No network and no PDF bytes. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -47,15 +47,18 @@ assert.ok(Math.abs(again.docFracY - anchor.docFracY) < 1e-9);
 
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 assert.equal(html, fs.readFileSync(path.join(__dirname, '..', '..', 'index.html'), 'utf8'));
-assert.match(html, /Tap to open full screen/);
+assert.equal(/Tap to open full screen|data-action="pdfopen"|function openPdfRead|pdfread-lock/.test(html), false);
 assert.match(html, /learn-stage/);
-assert.match(html, /data-action="pdfopen"/);
 assert.match(html, /offline\/pdf-read\.js/);
-assert.match(html, /100dvh/);
 assert.match(html, /touch-action:none/);
+assert.match(html, /overscroll-behavior:contain/);
+assert.match(html, /pdfread-fit/);
 assert.match(html, /PREV PAGE/);
 assert.match(html, /NEXT PAGE/);
-assert.match(html, /function openPdfRead\(/);
-assert.match(html, /overscroll-behavior:contain/);
+assert.match(html, /VATC_PDFREAD\.attach/);
+const reader = fs.readFileSync(path.join(__dirname, '..', 'offline', 'pdf-read.js'), 'utf8');
+assert.match(reader, /gesturestart/);
+assert.equal(typeof R.attach, 'function');
+assert.equal(typeof R.nudge, 'function');
 
 console.log('pdf reader checks passed');
