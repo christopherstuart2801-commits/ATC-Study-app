@@ -11,3 +11,6 @@ verify_jwt = false
 
 [functions.signup-admin]
 verify_jwt = true
+
+[functions.reset]
+verify_jwt = false

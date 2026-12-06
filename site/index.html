@@ -7420,10 +7420,13 @@ function vectorAnswerHTML(query, hits){
     if(mode==='checking') return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="sign" onsubmit="return false"><h1>Sign in</h1>${lead}</form></div>`;
     if(S.profileMode==='confirm' || S.pendingConfirm) return confirmWaitHTML('<p class="acct-lead">Check your email to confirm your account.</p>');
     if(S.profileMode==='confirmed') return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="sign" onsubmit="return false"><h1>Email confirmed</h1><p class="acct-lead">Your account is confirmed. Sign in to study.</p><button type="button" class="acct-submit" data-action="profsign">Sign in</button></form></div>`;
+    if(S.profileMode==='forgot') return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="forgot" onsubmit="return false"><h1>Forgot password?</h1>${lead}<label>Personal email<input id="prof-email" type="email" autocomplete="email" maxlength="120"></label><button type="submit" class="acct-submit" data-action="profresetask">Send reset link</button><button type="button" class="acct-text" data-action="profsign">Back to sign in</button></form></div>`;
+    if(S.profileMode==='reset') return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="reset" onsubmit="return false"><h1>Set a new password</h1>${lead}<label>New password<input id="prof-pass" type="password" autocomplete="new-password" maxlength="72"></label><label>New password again<input id="prof-pass2" type="password" autocomplete="new-password" maxlength="72"></label><button type="submit" class="acct-submit" data-action="profreset">Set a new password</button></form></div>`;
     if(join) return joinFormHTML(lead);
     const face=accountFace()?`<button type="button" class="acct-face" data-action="profpasskey">Sign in with Face ID</button>`:'';
     const newer=mode==='station'?`<button type="button" class="acct-text" data-action="profjoin">New here? Create an account</button>`:'';
-    return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="sign" onsubmit="return false"><h1>Sign in</h1>${lead}<label>Username<input id="prof-user" autocomplete="username" maxlength="80" placeholder="first.last"></label><label>Password<input id="prof-pass" type="password" autocomplete="current-password" maxlength="72"></label>${face}<button type="submit" class="acct-submit" data-action="proflogin">Submit</button>${newer}</form></div>`;
+    const forgot=mode==='station'?`<button type="button" class="acct-text" data-action="profforgot">Forgot password?</button>`:'';
+    return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="sign" onsubmit="return false"><h1>Sign in</h1>${lead}<label>Username<input id="prof-user" autocomplete="username" maxlength="80" placeholder="first.last"></label><label>Password<input id="prof-pass" type="password" autocomplete="current-password" maxlength="72"></label>${forgot}${face}<button type="submit" class="acct-submit" data-action="proflogin">Submit</button>${newer}</form></div>`;
   }
   function accountOfferHTML(){
     const alert=S.profileErr?' role="alert"':'';
@@ -10345,6 +10348,32 @@ function pdfPaneHTML(){
     }
     if(a==='profjoin'){ S.profileMode='join'; S.profileErr=''; S.pendingConfirm=false; render(); return; }
     if(a==='profsign'){ S.profileMode=''; S.profileErr=''; S.pendingConfirm=false; render(); return; }
+    if(a==='profforgot'){ S.profileMode='forgot'; S.profileErr=''; render(); return; }
+    if(a==='profresetask'){
+      const email=String((document.getElementById('prof-email')||{}).value||'').trim();
+      if(!globalThis.VATC_DATA||!VATC_DATA.requestReset){ S.profileErr='The station sign-in did not load.'; render(); return; }
+      VATC_DATA.requestReset(email).then(function(err){
+        S.profileErr=err||'If that email has an account, a reset link is on its way.';
+        S.profileMode='forgot';
+        render();
+      });
+      return;
+    }
+    if(a==='profreset'){
+      const pass=String((document.getElementById('prof-pass')||{}).value||'');
+      const pass2=String((document.getElementById('prof-pass2')||{}).value||'');
+      if(pass.length<8||pass!==pass2){ S.profileErr='Use at least 8 characters, and enter the password twice.'; render(); return; }
+      if(!globalThis.VATC_DATA||!VATC_DATA.completeReset){ S.profileErr='The station sign-in did not load.'; render(); return; }
+      VATC_DATA.completeReset(S.resetToken||'', pass, pass2).then(function(res){
+        if(res&&res.error){ S.profileErr=res.error; render(); return; }
+        S.resetToken='';
+        if(res&&res.signedIn){ finishSignIn(); return; }
+        S.profileMode='';
+        S.profileErr='Password updated. Sign in.';
+        render();
+      });
+      return;
+    }
     if(a==='profresend'){
       if(!globalThis.VATC_DATA||!VATC_DATA.resendConfirm){ S.profileErr='The station sign-in did not load.'; render(); return; }
       VATC_DATA.resendConfirm().then(function(err){
@@ -10863,6 +10892,13 @@ function pdfPaneHTML(){
       if(confirm && /^[A-Za-z0-9_-]{20,128}$/.test(confirm)){
         S.confirmToken=confirm;
         S.profileMode='confirming';
+        S.screen='profile';
+        try{ history.replaceState(null, '', location.pathname+location.hash); }catch(err){}
+      }
+      const reset=params.get('reset');
+      if(reset && /^[A-Za-z0-9_-]{20,128}$/.test(reset)){
+        S.resetToken=reset;
+        S.profileMode='reset';
         S.screen='profile';
         try{ history.replaceState(null, '', location.pathname+location.hash); }catch(err){}
       }

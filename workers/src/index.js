@@ -2,7 +2,7 @@ import { buildDrafts, parseModelJson } from './drafts.js';
 import { chunkText, extractText } from './extract.js';
 import { ATTESTATION, DOC_TYPES, acceptedType, blockedMarker, safeName } from './scan.js';
 import { buildMessages, chunksForFacility, verifyItem } from './verify.js';
-import { sameSecret, welcomeLetter } from './welcome.js';
+import { sameSecret, welcomeLetter, resetLetter } from './welcome.js';
 
 const MAX_BYTES = 20000000;
 
@@ -369,7 +369,8 @@ async function handleWelcome(env, request) {
   try { body = await request.json(); } catch (e) { return json(env, request, 400, { error: 'That note could not be read.' }); }
   const to = String(body.to || '').trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) return json(env, request, 400, { error: 'That email address is not usable.' });
-  const letter = welcomeLetter(body);
+  const letter = body.kind === 'reset' ? resetLetter(body) : welcomeLetter(body);
+  if (!letter) return json(env, request, 400, { error: 'That note could not be read.' });
   await env.EMAIL.send({
     to: to,
     from: letter.from,

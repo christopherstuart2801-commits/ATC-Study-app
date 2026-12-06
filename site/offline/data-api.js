@@ -664,6 +664,42 @@
     }
   }
 
+  async function requestReset(email) {
+    if (!enabled()) return 'Station sign-in is off.';
+    try {
+      await callFunction('reset', { email: String(email || '').trim().toLowerCase() });
+      return '';
+    } catch (e) {
+      if (transportDown(e)) {
+        reach = 'down';
+        return DOWN;
+      }
+      return '';
+    }
+  }
+
+  async function completeReset(token, password, password2) {
+    if (!enabled()) return { error: 'Station sign-in is off.' };
+    try {
+      var called = await callFunction('reset', { reset: token, password: password, password2: password2 });
+      if (called.error) return { error: called.error };
+      var data = called.data || {};
+      if (!data.token_hash) return { error: '', signedIn: false };
+      var sb = await getClient();
+      var otp = await sb.auth.verifyOtp({ token_hash: data.token_hash, type: data.type || 'magiclink' });
+      if (!otp || otp.error) return { error: '', signedIn: false };
+      var err = await loadSession(sb);
+      if (err && err !== 'confirm') return { error: err };
+      return { error: '', signedIn: true };
+    } catch (e) {
+      if (transportDown(e)) {
+        reach = 'down';
+        return { error: DOWN };
+      }
+      return { error: 'The station could not set the password.' };
+    }
+  }
+
   async function confirmEmail(token) {
     if (!enabled()) return 'Station sign-in is off.';
     try {
@@ -833,6 +869,8 @@
     signedUpUsername: function () { return signedUpAs; },
     listStations: listStations,
     confirmEmail: confirmEmail,
+    requestReset: requestReset,
+    completeReset: completeReset,
     resendConfirm: resendConfirm,
     listSignups: listSignups,
     removeSignup: removeSignup,
