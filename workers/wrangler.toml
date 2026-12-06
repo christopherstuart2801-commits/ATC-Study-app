@@ -3,6 +3,9 @@ main = "src/index.js"
 compatibility_date = "2026-12-01"
 compatibility_flags = ["nodejs_compat"]
 
+[observability]
+enabled = true
+
 # Public values only. XAI_API_KEY and SUPABASE_SERVICE_ROLE_KEY are secrets.
 [vars]
 SUPABASE_URL = "https://jjvbfasxkcthmmyfwgcj.supabase.co"

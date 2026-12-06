@@ -220,7 +220,7 @@ async function sendWelcome(fields: { firstName: string; contactEmail: string }, 
   if (!secret || !fields.contactEmail) return;
   const url = Deno.env.get('WELCOME_WORKER_URL') || 'https://vector-build.vector-atc.workers.dev/api/welcome';
   try {
-    await fetch(url, {
+    const sent = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + secret },
       body: JSON.stringify({
@@ -232,7 +232,8 @@ async function sendWelcome(fields: { firstName: string; contactEmail: string }, 
         confirmUrl: confirmLink(token)
       })
     });
-  } catch (err) { /* the account exists even if the note does not send */ }
+    if (!sent.ok) console.error('welcome note not sent: worker status', sent.status);
+  } catch (err) { console.error('welcome note not sent: worker unreachable'); /* the account exists even if the note does not send */ }
 }
 
 async function confirmToken(admin: Admin, tokenValue: unknown) {

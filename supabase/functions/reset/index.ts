@@ -104,7 +104,7 @@ async function sendReset(email: string, firstName: string, username: string, tok
   if (!secret) return;
   const url = Deno.env.get('WELCOME_WORKER_URL') || 'https://vector-build.vector-atc.workers.dev/api/welcome';
   try {
-    await fetch(url, {
+    const sent = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + secret },
       body: JSON.stringify({
@@ -115,7 +115,8 @@ async function sendReset(email: string, firstName: string, username: string, tok
         resetUrl: resetLink(token)
       })
     });
-  } catch (err) { /* the same reply is sent even if the note does not go out */ }
+    if (!sent.ok) console.error('reset note not sent: worker status', sent.status);
+  } catch (err) { console.error('reset note not sent: worker unreachable'); /* the same reply is sent even if the note does not go out */ }
 }
 
 async function finishReset(admin: Admin, body: Record<string, unknown>, origin: string) {
