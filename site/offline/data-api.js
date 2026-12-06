@@ -1,13 +1,15 @@
 /* Remote sign-in and station data. Classic script, also required by node tests.
-   The flag in data/vector-config.js stays off until the schema is applied.
-   While it is off, this file does not load the client and does not replace the
-   mock roster. The publishable key is read from that config. This file never
-   reads a service-role key and never writes a password. */
+   The publishable key is read from data/vector-config.js. This file never
+   reads a service-role key and never writes a password. If the station server
+   does not answer, sign-in reports that and the page keeps the demo roster. */
 (function (root) {
   'use strict';
 
   var QUEUE_KEY = 'vatc.syncQueue.v1';
+  var DOWN = 'The station server did not answer. Demo sign-in on this device still works.';
+  var signedUpAs = '';
   var client = null;
+  var reach = 'unknown';
   var bag = emptyBag();
 
   function emptyBag() {
@@ -30,6 +32,23 @@
 
   function enabled() {
     return config().useSupabase === true && !!config().supabaseUrl && !!config().supabasePublishableKey;
+  }
+
+  function transportDown(err) {
+    if (!err) return false;
+    if (err.status === 0) return true;
+    if (String(err.name || '') === 'AuthRetryableFetchError') return true;
+    return /failed to fetch|network|load failed|timeout|aborted/i.test(String(err.message || ''));
+  }
+
+  function doFetch(url, opts) {
+    var fn = root.fetch;
+    if (typeof fn !== 'function') {
+      var err = new Error('network');
+      err.status = 0;
+      throw err;
+    }
+    return fn.call(root, url, opts);
   }
 
   function emailFor(username) {
@@ -138,7 +157,7 @@
       bag = emptyBag();
       return '';
     }
-    var profiles = dataOf(await sb.from('profiles').select('id, username, display_name, facility_id, role, facilities(item_prefix,name), facility_crews(name)').eq('id', user.id));
+    var profiles = dataOf(await sb.from('profiles').select('id, username, display_name, facility_id, role, facilities!profiles_facility_id_fkey(item_prefix,name), facility_crews(name)').eq('id', user.id));
     var profile = profiles[0];
     if (!profile) return 'This account has no station profile yet.';
     var facility = profile.facilities || {};
@@ -153,7 +172,7 @@
     var acads = dataOf(await sb.from('acads').select('id, public_id, title, lesson_id').eq('state', 'approved'));
     var cards = dataOf(await sb.from('flashcards').select('id, prompt, answer, quizlet_id').eq('state', 'approved'));
     var cites = dataOf(await sb.from('citations').select('item_kind, item_id, locator, quote'));
-    var people = dataOf(await sb.from('profiles').select('username, display_name, role, facility_id, facilities(item_prefix), facility_crews(name)'));
+    var people = dataOf(await sb.from('profiles').select('username, display_name, role, facility_id, facilities!profiles_facility_id_fkey(item_prefix), facility_crews(name)'));
     bag.id = profile.id;
     bag.facilityId = profile.facility_id;
     bag.positionsByCode = {};
@@ -219,12 +238,23 @@
     try {
       var sb = await getClient();
       var signed = await sb.auth.signInWithPassword({ email: email, password: password });
-      if (!signed || signed.error) return 'That username or password does not match.';
+      if (!signed || signed.error) {
+        if (transportDown(signed && signed.error)) {
+          reach = 'down';
+          return DOWN;
+        }
+        return 'That username or password does not match.';
+      }
       var err = await loadSession(sb);
       if (err) return err;
       await flush();
       return '';
     } catch (e) {
+      if (e && e.message === 'library') return 'The station sign-in did not load.';
+      if (transportDown(e)) {
+        reach = 'down';
+        return DOWN;
+      }
       return 'The station sign-in did not load.';
     }
   }
@@ -235,13 +265,38 @@
     try { await client.auth.signOut(); } catch (e) { /* local session is already cleared */ }
   }
 
+  async function probe() {
+    if (!enabled()) {
+      reach = 'off';
+      return false;
+    }
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
+    try {
+      var res = await doFetch(String(config().supabaseUrl).replace(/\/$/, '') + '/auth/v1/health', {
+        headers: { apikey: config().supabasePublishableKey },
+        cache: 'no-store',
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      reach = res && res.ok ? 'up' : 'down';
+    } catch (e) {
+      reach = 'down';
+    }
+    if (timer) clearTimeout(timer);
+    return reach === 'up';
+  }
+
   async function restore() {
     if (!enabled()) return;
+    var up = await probe();
+    if (!up) return;
     try {
       var sb = await getClient();
       await loadSession(sb);
       await flush();
-    } catch (e) { /* stay signed out; the mock roster is not used while the flag is on */ }
+    } catch (e) {
+      if (transportDown(e) || transportDown(e && e.cause)) reach = 'down';
+    }
   }
 
   function base() {
@@ -456,12 +511,254 @@
     return '<h2 class="sec">Station build</h2><p class="log-lead">Approved items for this station. Drafts are not listed.</p>' + empty + lessons + cards;
   }
 
+  function b64ToBuf(value) {
+    var s = String(value || '').replace(/-/g, '+').replace(/_/g, '/');
+    var pad = s.length % 4 === 0 ? '' : '='.repeat(4 - (s.length % 4));
+    var bin = atob(s + pad);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out.buffer;
+  }
+
+  function bufToB64(buf) {
+    var bytes = buf instanceof ArrayBuffer ? new Uint8Array(buf) : new Uint8Array(buf);
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+  }
+
+  function creationOptions(options) {
+    var publicKey = {
+      challenge: b64ToBuf(options.challenge),
+      rp: options.rp,
+      user: {
+        id: b64ToBuf(options.user.id),
+        name: options.user.name,
+        displayName: options.user.displayName
+      },
+      pubKeyCredParams: options.pubKeyCredParams,
+      timeout: options.timeout,
+      attestation: options.attestation,
+      authenticatorSelection: options.authenticatorSelection
+    };
+    if (options.excludeCredentials && options.excludeCredentials.length) {
+      publicKey.excludeCredentials = options.excludeCredentials.map(function (row) {
+        return { type: 'public-key', id: b64ToBuf(row.id), transports: row.transports };
+      });
+    }
+    return { publicKey: publicKey };
+  }
+
+  function requestOptions(options) {
+    return {
+      publicKey: {
+        challenge: b64ToBuf(options.challenge),
+        rpId: options.rpId,
+        timeout: options.timeout,
+        userVerification: options.userVerification || 'required'
+      }
+    };
+  }
+
+  function packCredential(cred) {
+    var raw = cred.rawId;
+    var id = typeof raw === 'string' ? raw : bufToB64(raw);
+    var response = cred.response || {};
+    var packed = {
+      id: id,
+      rawId: id,
+      type: cred.type || 'public-key',
+      clientExtensionResults: {},
+      response: { clientDataJSON: bufToB64(response.clientDataJSON) }
+    };
+    if (response.attestationObject) {
+      packed.response.attestationObject = bufToB64(response.attestationObject);
+      if (response.getTransports) packed.response.transports = response.getTransports();
+    } else {
+      packed.response.authenticatorData = bufToB64(response.authenticatorData);
+      packed.response.signature = bufToB64(response.signature);
+      if (response.userHandle) packed.response.userHandle = bufToB64(response.userHandle);
+    }
+    return packed;
+  }
+
+  async function callFunction(name, body) {
+    var sb = await getClient();
+    if (!sb.functions || !sb.functions.invoke) throw new Error('library');
+    var res = await sb.functions.invoke(name, { body: body });
+    if (!res || res.error) {
+      if (transportDown(res && res.error)) {
+        reach = 'down';
+        return { error: DOWN };
+      }
+      return { error: 'The station could not complete that request.' };
+    }
+    if (res.data && res.data.error) return { error: String(res.data.error) };
+    return { data: res.data || {} };
+  }
+
+  function credentialsApi() {
+    return root.navigator && root.navigator.credentials;
+  }
+
+  async function join(fields) {
+    if (!enabled()) return 'Station sign-in is off.';
+    try {
+      var called = await callFunction('join', {
+        accessCode: fields && fields.accessCode,
+        firstName: fields && fields.firstName,
+        lastName: fields && fields.lastName,
+        contactEmail: fields && fields.contactEmail,
+        username: fields && fields.username,
+        password: fields && fields.password
+      });
+      if (called.error) return called.error;
+      var username = (called.data && called.data.username) || (fields && fields.username);
+      var err = await login(username, fields.password);
+      if (err) return err;
+      signedUpAs = username || '';
+      return '';
+    } catch (e) {
+      if (e && e.message === 'library') return 'The station sign-in did not load.';
+      if (transportDown(e)) reach = 'down';
+      return DOWN;
+    }
+  }
+
+  async function previewCode(accessCode) {
+    if (!enabled()) return { error: 'Station sign-in is off.' };
+    try {
+      return await callFunction('join', { preview: true, accessCode: accessCode });
+    } catch (e) {
+      if (transportDown(e)) {
+        reach = 'down';
+        return { error: DOWN };
+      }
+      return { error: 'The station could not read that invite.' };
+    }
+  }
+
+  async function listMembers() {
+    if (!enabled()) return [];
+    var sb = await getClient();
+    var res = await sb.from('profiles').select('id, username, display_name, role, contact_email, created_at, facility_id').order('created_at', { ascending: false });
+    if (res.error) throw res.error;
+    return res.data || [];
+  }
+
+  async function setMemberRole(id, role) {
+    if (role !== 'student' && role !== 'trainer' && role !== 'station_admin') throw new Error('role');
+    if (!enabled()) throw new Error('station');
+    var sb = await getClient();
+    var res = await sb.from('profiles').update({ role: role }).eq('id', id);
+    if (res.error) throw res.error;
+  }
+
+  async function signInWithPasskey() {
+    if (!enabled()) return 'Station sign-in is off.';
+    if (!credentialsApi()) return 'This browser cannot use Face ID. The password still works.';
+    try {
+      var started = await callFunction('passkey', { action: 'login-options' });
+      if (started.error) return started.error;
+      var cred = await credentialsApi().get(requestOptions(started.data.options));
+      if (!cred) return 'Face ID was cancelled. The password still works.';
+      var verified = await callFunction('passkey', {
+        action: 'login-verify',
+        challengeId: started.data.challengeId,
+        credential: packCredential(cred)
+      });
+      if (verified.error) return verified.error;
+      var sb = await getClient();
+      var otp = await sb.auth.verifyOtp({
+        token_hash: verified.data.token_hash,
+        type: verified.data.type || 'magiclink'
+      });
+      if (!otp || otp.error) return 'The station could not start the session.';
+      var err = await loadSession(sb);
+      if (err) return err;
+      await flush();
+      return '';
+    } catch (e) {
+      if (e && (e.name === 'NotAllowedError' || e.name === 'AbortError')) {
+        return 'Face ID was cancelled. The password still works.';
+      }
+      if (transportDown(e)) {
+        reach = 'down';
+        return DOWN;
+      }
+      return 'Face ID could not be checked. The password still works.';
+    }
+  }
+
+  async function registerPasskey() {
+    if (!enabled() || !bag.id) return 'Sign in before turning on Face ID.';
+    if (!credentialsApi()) return 'This browser cannot use Face ID. The password still works.';
+    try {
+      var started = await callFunction('passkey', { action: 'register-options' });
+      if (started.error) return started.error;
+      var cred = await credentialsApi().create(creationOptions(started.data.options));
+      if (!cred) return 'Face ID was cancelled. The password still works.';
+      var verified = await callFunction('passkey', {
+        action: 'register-verify',
+        challengeId: started.data.challengeId,
+        credential: packCredential(cred)
+      });
+      return verified.error || '';
+    } catch (e) {
+      if (e && (e.name === 'NotAllowedError' || e.name === 'AbortError')) {
+        return 'Face ID was cancelled. The password still works.';
+      }
+      return 'Face ID could not be saved. The password still works.';
+    }
+  }
+
+  async function listCodes() {
+    if (!enabled()) return [];
+    var sb = await getClient();
+    var res = await sb.from('access_codes').select('id, code, role, max_uses, use_count, expires_at, revoked_at').is('revoked_at', null).order('id', { ascending: false });
+    if (res.error) throw res.error;
+    return res.data || [];
+  }
+
+  async function createCode(input) {
+    if (!enabled() || !bag.facilityId) throw new Error('station');
+    var role = input && (input.role === 'trainer' || input.role === 'station_admin') ? input.role : 'student';
+    var body = { facility_id: bag.facilityId, role: role };
+    if (input && input.maxUses) body.max_uses = input.maxUses;
+    if (input && input.expiresAt) body.expires_at = input.expiresAt;
+    var sb = await getClient();
+    var res = await sb.from('access_codes').insert(body).select('id, code, role, max_uses, use_count, expires_at, revoked_at');
+    if (res.error || !res.data || !res.data[0]) throw res.error || new Error('code');
+    return res.data[0];
+  }
+
+  async function revokeCode(id) {
+    if (!enabled()) throw new Error('station');
+    var sb = await getClient();
+    var res = await sb.from('access_codes').update({ revoked_at: new Date().toISOString() }).eq('id', id);
+    if (res.error) throw res.error;
+  }
+
   root.VATC_DATA = {
     enabled: enabled,
     emailFor: emailFor,
     login: login,
     logout: logout,
     restore: restore,
+    probe: probe,
+    reachable: function () { return reach === 'up'; },
+    unreachable: function () { return reach === 'down'; },
+    downMessage: function () { return DOWN; },
+    join: join,
+    signedUpUsername: function () { return signedUpAs; },
+    previewCode: previewCode,
+    listMembers: listMembers,
+    setMemberRole: setMemberRole,
+    signInWithPasskey: signInWithPasskey,
+    registerPasskey: registerPasskey,
+    listCodes: listCodes,
+    createCode: createCode,
+    revokeCode: revokeCode,
     base: base,
     roster: roster,
     write: write,

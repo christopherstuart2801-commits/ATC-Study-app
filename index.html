@@ -146,8 +146,6 @@
 #vatc .pcard.ptile .pn{ font-size:16px; line-height:1.2; padding-right:0; }
 #vatc .pcard.ptile .pcpct{ font-size:12px; }
 #vatc .pcard.ptile .psub{ font-family:var(--fm); font-size:9.5px; letter-spacing:.06em; color:var(--muted); margin-top:4px; }
-#vatc .pcard.ptile .psub.lock{ color:var(--amber); }
-#vatc .tk.lq-lock{ box-shadow:inset 0 0 0 1px rgba(255,178,77,.55); }
 #vatc .pgrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px;} @media(max-width:640px){#vatc .pgrid{grid-template-columns:1fr;}}
 #vatc .pcard{ border:1px solid var(--line); border-radius:10px; padding:10px 12px; background:var(--panel); cursor:default; transition:.15s; position:relative;}
 #vatc .pcard:hover{ border-color:var(--green);} #vatc .pcard.on{ border-color:var(--green); box-shadow:0 0 0 1px var(--green) inset;}
@@ -495,6 +493,21 @@
 #vatc .pdfpg{ font-family:var(--fm); font-size:11px; color:var(--green); min-width:64px; text-align:center; letter-spacing:.04em; }
 #vatc .pdfbox{ min-width:0; }
 #vatc .pdfstage{ background:#070d0c; overflow:auto; max-height:72vh; min-width:0; }
+#vatc .pdfbox.learn-cite{ border:0; border-radius:0; background:transparent; overflow:visible; }
+#vatc .scrollmain.learn-read{ display:flex; flex-direction:column; overflow:hidden; }
+#vatc .scrollmain.learn-read .body{ flex:1; min-height:0; display:flex; flex-direction:column; padding:0; overflow:hidden; }
+#vatc .pdfbox.learn-cite{ flex:1; min-height:0; display:flex; flex-direction:column; margin:0; }
+#vatc .pdfbox.learn-cite .citestep{
+  flex:none; margin:0; border-radius:0; border-left:0; border-right:0; padding:6px 8px; gap:6px;
+}
+#vatc .pdfbox.learn-cite .citestep-lab{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+#vatc .pdfbox.learn-cite .pdfbar{ flex:none; }
+#vatc .pdfbox.learn-cite .pdfstage.learn-stage{
+  position:relative; overflow:hidden; flex:1 1 auto; min-height:0; height:auto;
+  margin:0; width:100%; max-width:none;
+  background:#111; touch-action:none; overscroll-behavior:contain;
+}
+#vatc .pdfbox.learn-cite .pdfsheet{ box-shadow:0 16px 40px rgba(0,0,0,.35); }
 #vatc .pdfstage canvas{ display:block; width:auto; max-width:none; height:auto; aspect-ratio:auto; }
 #vatc .pdfbar .pdfz{ min-width:44px; min-height:44px; padding:0 8px; font-family:var(--sans); font-size:22px; font-weight:700; line-height:1; }
 
@@ -524,7 +537,32 @@
 @media (max-width:640px){
   #vatc .pdfsrcnote{ font-size:14px; padding:10px 12px; }
   #vatc .pdfbar .btn-ghost, #vatc .pdfbar .btn-back{ min-height:40px; }
+  #vatc .pdfbox.learn-cite .pdfstage.learn-stage{ margin:0; width:100%; }
 }
+#vatc .learn-stage .pdfread-world{ position:absolute; left:0; top:0; transform-origin:0 0; will-change:transform; }
+#vatc .learn-stage .pdfread-page{ position:relative; background:#fff; }
+#vatc .learn-stage .pdfread-page canvas{ display:block; }
+#vatc .learn-stage .pdftext{
+  position:absolute; left:0; top:0; overflow:hidden; line-height:1; pointer-events:none;
+  text-size-adjust:none; -webkit-text-size-adjust:none;
+}
+#vatc .learn-stage .pdftext span{ color:transparent; position:absolute; white-space:pre; transform-origin:0 0; }
+#vatc .learn-stage .pdftext span.src-hl{ background-color:rgba(47,116,214,.30); border-radius:1px; }
+#vatc .learn-stage .pdftext span.src-flash{ animation:pdfreadflash 1.6s ease; }
+@keyframes pdfreadflash{ 0%{ background-color:rgba(255,214,10,.62); } 100%{ background-color:rgba(47,116,214,.30); } }
+#vatc .learn-stage .pdfread-fit{
+  position:absolute; right:10px; bottom:10px; z-index:4;
+  border:0; border-radius:999px; padding:5px 9px; cursor:pointer;
+  background:rgba(28,28,30,.45); color:rgba(245,245,247,.92);
+  font:600 11px/1 Georgia, 'Iowan Old Style', Palatino, serif;
+}
+#vatc .learn-stage .pdfread-zoom{
+  position:absolute; left:50%; top:10px; transform:translateX(-50%); z-index:4; pointer-events:none;
+  background:rgba(28,28,30,.5); color:#f5f5f7; border-radius:999px; padding:4px 8px;
+  font:600 11px/1 Georgia, 'Iowan Old Style', Palatino, serif;
+  opacity:0; transition:opacity .35s ease;
+}
+#vatc .learn-stage .pdfread-zoom.is-on{ opacity:1; }
 @media (prefers-contrast: more){
   #vatc .pdftext span.src-hl{ background-color:rgba(20,78,170,.45); }
   #vatc .pdftext span.src-ul{ box-shadow:inset 0 -2px 0 #041a40; }
@@ -876,8 +914,8 @@
   #vatc .brand .sub{ display:block; font-size:7px; letter-spacing:.06em; white-space:nowrap; }
   #vatc .stnchip > div{ display:none; }
   #vatc .btn-ghost{ min-height:40px; padding:6px 8px; }
-  #vatc .tabs{ display:flex; gap:3px; padding:4px 4px 0; overflow-x:auto; background:#0a1211; border-bottom:1px solid var(--line); border-top:0; position:sticky; top:0; }
-  #vatc .tab{ flex-direction:row; border-radius:8px 8px 0 0; min-height:42px; }
+  #vatc .tabs{ display:flex; gap:2px; padding:4px 2px 0; overflow-x:hidden; background:#0a1211; border-bottom:1px solid var(--line); border-top:0; position:sticky; top:0; }
+  #vatc .tab{ flex-direction:row; border-radius:8px 8px 0 0; min-height:42px; overflow:hidden; }
   #vatc .tab svg{ display:none; }
   #vatc .tabs:not(:has([data-t="admin"])) .tab[data-t="home"],
   #vatc .tabs:not(:has([data-t="admin"])) .tab[data-t="ask"],
@@ -888,7 +926,8 @@
     justify-content:center; font-size:10px; letter-spacing:.02em; padding:10px 1px;
   }
   #vatc .tabs:has([data-t="admin"]) .tab{
-    flex:1 1 0; min-width:0; justify-content:center; font-size:8.5px; letter-spacing:0; padding:10px 1px;
+    flex:1 1 0; min-width:0; max-width:none; justify-content:center;
+    font-size:10px; letter-spacing:0; padding:8px 0; overflow:hidden;
   }
   #vatc .trackbar{ padding:8px 12px; gap:5px; }
   #vatc .tk{ min-height:36px; font-size:12px; }
@@ -1011,6 +1050,32 @@
 #vatc .log-empty{ color:var(--muted); font-size:13px; line-height:1.4; border:1px dashed var(--line); border-radius:10px; padding:12px; }
 #vatc .log-err{ color:#ffb4b4; font-size:13px; min-height:0; flex:1 0 100%; }
 #vatc .log-err:empty{ display:none; }
+#vatc:has(.acct){ background:#f5f5f7; color:#1d1d1f; border-color:transparent; box-shadow:none; }
+#vatc:has(.acct)::after, #vatc:has(.acct) .grid-bg{ display:none; }
+#vatc .acct{ font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background:#f5f5f7; color:#1d1d1f; min-height:100%; }
+#vatc .acct-banner{ display:flex; align-items:center; gap:12px; padding:28px 22px 0; background:transparent; color:#1d1d1f; }
+#vatc .acct-mark{ width:36px; height:36px; display:grid; place-items:center; border-radius:10px; background:#fff; }
+#vatc .acct-mark svg{ width:22px; height:22px; }
+#vatc .acct-brand b{ display:block; font-family:Georgia, "Iowan Old Style", Palatino, "Times New Roman", serif; font-size:22px; letter-spacing:0; font-weight:600; text-transform:none; }
+#vatc .acct-brand span{ display:block; margin-top:2px; font-size:13px; letter-spacing:0; color:#6e6e73; }
+#vatc .acct-form{ max-width:26rem; margin:18px auto 40px; padding:28px 22px 32px; background:#fff; border-radius:22px; box-shadow:0 10px 30px rgba(0,0,0,.04); }
+#vatc .acct-form h1{ font-family:Georgia, "Iowan Old Style", Palatino, "Times New Roman", serif; font-size:34px; font-weight:600; letter-spacing:0; text-transform:none; color:#1d1d1f; margin:0 0 8px; line-height:1.15; }
+#vatc .acct-lead{ font-size:17px; line-height:1.45; margin:0 0 26px; color:#1d1d1f; }
+#vatc .acct-hint{ display:block; margin:-8px 0 16px; font-size:13px; color:#6e6e73; }
+#vatc .acct-form label{ display:block; margin:0 0 14px; font-size:13px; font-weight:600; color:#6e6e73; }
+#vatc .acct-form input{ display:block; width:100%; box-sizing:border-box; margin-top:6px; min-height:48px; padding:10px 14px; font:17px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-weight:400; color:#1d1d1f; background:#f5f5f7; border:0; border-radius:12px; }
+#vatc .acct-form input[readonly]{ color:#6e6e73; }
+#vatc .acct-face, #vatc .acct-submit{ display:block; width:100%; min-height:52px; border-radius:14px; font:600 17px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; cursor:pointer; }
+#vatc .acct-face{ margin:8px 0 0; color:#1d1d1f; background:#fff; border:1.5px solid #1d1d1f; }
+#vatc .acct-submit{ margin-top:8px; color:#fff; background:#1d1d1f; border:0; }
+#vatc .acct-submit:disabled{ opacity:.45; }
+#vatc .acct-text{ display:inline-block; margin-top:16px; padding:8px 0; background:none; border:0; color:#1d1d1f; font:16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; text-decoration:underline; cursor:pointer; }
+#vatc .acct input:focus-visible, #vatc .acct button:focus-visible{ outline:2px solid #1d1d1f; outline-offset:2px; }
+#vatc .acct-sheet{ background:rgba(0,0,0,.28); }
+#vatc .acct-dialog{ max-width:34rem; margin:10vh auto; background:#fff; color:#1d1d1f; padding:32px 28px 28px; border-radius:22px; font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+#vatc .acct-dialog h2{ font-family:Georgia, "Iowan Old Style", Palatino, serif; font-size:28px; font-weight:600; letter-spacing:0; text-transform:none; margin:0 0 12px; }
+#vatc .acct-dialog p{ font-size:16px; line-height:1.45; margin:0 0 12px; }
+#vatc .acct-dialog .acct-submit{ margin-top:16px; }
 #vatc .log-preview{ border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin:0 0 12px; background:var(--panel); }
 #vatc .log-pick{ display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
 #vatc .log-pick button.on{ color:#04150d; background:var(--green); border-color:var(--green); }
@@ -1057,10 +1122,11 @@
 <script src="data/vector-config.js"></script>
 <script src="offline/data-api.js"></script>
 <script src="offline/station-build.js"></script>
+<script src="offline/pdf-read.js"></script>
 <script>
 (function(){
   const root=document.getElementById('app');
-  const APP_VER='0.8.57'; /* station-build */
+  const APP_VER='0.8.60'; /* station-signup */
   const I={
     radar:'<svg viewBox="0 0 24 24" fill="none" stroke="#39f0a0" stroke-width="1.6"><path d="M19.07 4.93A10 10 0 1 0 22 12"/><path d="M12 12 19 5"/><circle cx="12" cy="12" r="1.6" fill="#39f0a0"/></svg>',
     home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',
@@ -4596,6 +4662,7 @@
     openLearnCite(r[0], {title:r[1]||''});
   }
   function leavePdfToLearn(){
+    if(globalThis.VATC_PDFREAD && VATC_PDFREAD.isOpen()) VATC_PDFREAD.close();
     const lr=S.learnReturn||{};
     resetCitePdfFind();
     const o={tab:'learn', pos:lr.pos||S.pos, rfcTopic:lr.rfcTopic, pub:null, pubPage:1, pubQ:'', pubGuessNote:'', pubCiteLab:'', pubCiteQuote:'', pubPreferPage:0, pubCiteSec:'', learnReturn:null, learnBlockedNote:'', refQ:''};
@@ -5275,7 +5342,7 @@ function vectorAnswerHTML(query, hits){
   function saveFcStats(){ try{ localStorage.setItem(FC_STATS_KEY, JSON.stringify(S.fcStats||{})); }catch(_){} }
   const S={ screen:'app', station:'KNFG', pos:'fin', tab:'home', trainMode:'practice', learnMode:'acad',
     pIdx:0,pSel:null,pAns:false, qIdx:0,qSel:null,qAns:[],qDone:false,quizBest:0, fcIdx:0,fcFlip:false,fcDeck:'pos',fcGrp:'',fcOpen:{},fcOrder:null,fcMode:'cards',fcOnlyNot:false,fcStats:loadFcStats(),fcSess:null,fcLastId:null,fcSetsOpen:false,sqShow:'cs',sqType:'',sqTbl:'', qzFilt:'all',qzPos:'',qzAcad:'',qzTopic:'',qzN:10,
-    lessonsDone:loadLessonsDone(), simStats:{land:0,conf:0,lost:0,runs:0}, scnIdx:0,scnAns:false,scnSel:null,scnScore:0, source:null, refQ:'', askDoneQ:'', rfcTopic:0, rfcChk:loadRfcChk(), rfcQi:0, rfcReveal:false, lkFocus:false, posOpen:null, pub:null, pubPage:1, pubQ:'', pubGuessNote:'', pubCiteLab:'', pubCiteQuote:'', learnReturn:null, aaFocus:'', crewView:'board', crewId:'1', crewFilt:'all', crewDraft:null, crewReadId:'', crewSel:{}, crewAsk:null, crewMsg:'', crewRolesOpen:false, logPos:'all', logMsg:'', profileErr:'' };
+    lessonsDone:loadLessonsDone(), simStats:{land:0,conf:0,lost:0,runs:0}, scnIdx:0,scnAns:false,scnSel:null,scnScore:0, source:null, refQ:'', askDoneQ:'', rfcTopic:0, rfcChk:loadRfcChk(), rfcQi:0, rfcReveal:false, lkFocus:false, posOpen:null, pub:null, pubPage:1, pubQ:'', pubGuessNote:'', pubCiteLab:'', pubCiteQuote:'', learnReturn:null, aaFocus:'', crewView:'board', crewId:'1', crewFilt:'all', crewDraft:null, crewReadId:'', crewSel:{}, crewAsk:null, crewMsg:'', crewRolesOpen:false, logPos:'all', logMsg:'', profileErr:'', profileMode:'', joinCode:'', homeSheet:false, passkeyOffer:false, codes:null, codesLoaded:false, codeMsg:'' };
   /* ===== v0.8.30 NAV: in-app + browser/phone back via history.pushState/popstate.
      Each history entry = snapshot of navigational S keys + UI (scroll, open <details>, search inputs). ===== */
   const NAV_KEYS=['screen','tab','learnMode','trainMode','pos','rfcTopic','pub','pubPage','pubQ','pubGuessNote','pubCiteLab','pubCiteQuote','pubPreferPage','pubCiteSec','pubSecBan','learnReturn','learnBlockedNote',
@@ -5423,7 +5490,7 @@ function vectorAnswerHTML(query, hits){
   function installHelpHTML(){
     const d=deviceSnap();
     const btn=d.canInstall?'<button type="button" class="btn" data-action="installapp">INSTALL</button>':'';
-    return btn+`<div class="note"><p><b>Windows (Chrome or Edge).</b> Use Install when it is shown, the install icon in the address bar, or the menu → Apps → Install VECTOR ATC.</p><p><b>iPhone.</b> In Safari, tap Share, then Add to Home Screen. There is no App Store download.</p><p>Installing adds an icon on this device. It is not an app-store download, and it is not a Department of Defense approval.</p></div>`;
+    return btn+`<div class="note"><p><b>iPhone Safari.</b> Tap Share, then Add to Home Screen. There is no App Store download.</p><p><b>Android Chrome.</b> Tap the menu, then Add to Home screen or Install app.</p><p><b>Desktop.</b> Bookmark this page, or use the install icon in the address bar. In Chrome or Edge, choose Install VECTOR ATC.</p><p>Installing adds an icon on this device. It is not an app-store download, and it is not a Department of Defense approval.</p></div>`;
   }
   function devicePanelHTML(){
     const t=loadTrainee()||{name:'', initials:''};
@@ -5437,7 +5504,7 @@ function vectorAnswerHTML(query, hits){
   function feedbackScreen(){
     return `<div class="stickhead">${topbar()}</div><div class="scrollmain" id="vatc-main" tabindex="-1"><div class="body fbbox" data-route="feedback"><h2 class="sec">REPORT FEEDBACK</h2><p class="hg-lead">Nothing on this page is sent. VECTOR ATC does not transmit feedback, email, or a report by itself. The route is #feedback.</p><label for="fbreport">NOTE</label><textarea id="fbreport" placeholder="What happened"></textarea><div class="row"><button type="button" class="btn" data-action="copyfeedback">COPY REPORT</button><button type="button" class="btn sec" data-action="guide">ONBOARDING</button></div><p class="note">Paste the copy into your own message if you want to share it.</p></div></div>`;
   }
-  function shellWrap(html){ return html+(S.deviceOpen?devicePanelHTML():''); }
+  function shellWrap(html){ return html+(S.deviceOpen?devicePanelHTML():'')+(S.homeSheet?homeSheetHTML():''); }
   async function copyText(text){
     try{ if(navigator.clipboard&&navigator.clipboard.writeText){ await navigator.clipboard.writeText(text); return true; } }catch(e){}
     try{ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); const ok=document.execCommand('copy'); ta.remove(); return !!ok; }catch(e){ return false; }
@@ -5533,7 +5600,7 @@ function vectorAnswerHTML(query, hits){
   const TAB_HINT={ask:'Search every pub and get a cited answer.',learn:'Your LQS ACADs with references and tests.',cards:'Study sets by position and ACAD.',reference:'7110.65, FACMAN, FLIP plates and more.',admin:'Each access code, who it is for, and what it unlocks.',crew:'Each access code, who it is for, and what it unlocks.'};
   function tabHint(){ let tab=S.tab==='train'?'learn':S.tab; if(tab==='learn'&&S.learnMode==='cards') tab='cards'; const h=TAB_HINT[tab]; return h?`<div class="tabhint">${h}</div>`:''; }
   function trackbar(){ let out='<span class="grplbl">TWR</span>';
-    const chip=p=>`<span class="tk ${S.pos===p.k?'on':''}${lqUnlocked(p.k)?'':' lq-lock'}" role="button" tabindex="0" data-action="pos" data-p="${p.k}">${p.sn}</span>`;
+    const chip=p=>`<span class="tk ${S.pos===p.k?'on':''}" role="button" tabindex="0" data-action="pos" data-p="${p.k}">${p.sn}</span>`;
     out+=POS.filter(p=>p.g==='TOWER').map(chip).join('');
     out+='<span class="grplbl">RDR</span>'+POS.filter(p=>p.g==='RADAR').map(chip).join('');
     return `<div class="trackbar">${out}</div>`; }
@@ -6850,8 +6917,8 @@ function vectorAnswerHTML(query, hits){
     const buf=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(text||'')));
     return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
   }
-  function profileRemote(){ return !!(globalThis.VATC_DATA&&VATC_DATA.enabled&&VATC_DATA.enabled()); }
   function profileBase(){
+    if(accountMode()==='checking') return null;
     if(profileRemote()) return VATC_DATA.base();
     const name=profileSession();
     if(!name||!MOCK_USERS) return null;
@@ -6952,34 +7019,7 @@ function vectorAnswerHTML(query, hits){
     return `<h2 class="sec">This month</h2><p class="log-lead">${escTxt(currencyMonthName(month))}. Enter the hours, then tap Log to mark that position current for this month.</p>${msg}${rows}<h2 class="sec">Past months</h2>${history}`;
   }
   const TRAIN_ORDER=['cd','gnd','lcl','rfd','fin','arr'];
-  function profileCurrentPos(u){
-    const by={};
-    ((u&&u.positions)||[]).forEach(p=>{ if(p&&p.code) by[p.code]=p.status||'not started'; });
-    let lastTrain=-1, lastQual=-1;
-    TRAIN_ORDER.forEach((k,i)=>{
-      if(by[k]==='in training') lastTrain=i;
-      if(by[k]==='qualified') lastQual=i;
-    });
-    if(lastTrain>=0) return TRAIN_ORDER[lastTrain];
-    if(lastQual>=0 && lastQual<TRAIN_ORDER.length-1) return TRAIN_ORDER[lastQual+1];
-    if(lastQual>=0) return TRAIN_ORDER[lastQual];
-    return TRAIN_ORDER[0];
-  }
-  function lqUnlocked(pos){
-    const u=profileUser();
-    if(!u||u.role!=='student') return true;
-    if(String(u.accessCode||'').trim()) return true;
-    const ci=TRAIN_ORDER.indexOf(profileCurrentPos(u));
-    const pi=TRAIN_ORDER.indexOf(pos);
-    if(ci<0||pi<0) return true;
-    return pi<=ci;
-  }
-  function lqLockedHTML(){
-    const u=profileUser();
-    const cur=PN[profileCurrentPos(u)]||'the current position';
-    const name=PN[S.pos]||S.pos;
-    return `<div class="qmeta"><span class="pill warn">LQs locked</span></div><h2 class="sec">${escTxt(name)}</h2><p class="log-lead">These LQs are ahead of ${escTxt(cur)}, the position on the record now. An access code opens every position so this student can study ahead.</p>`;
-  }
+  function lqUnlocked(){ return true; }
   function profileWrite(part, list){
     if(profileRemote()){ VATC_DATA.write(part, list); return; }
     const base=profileBase();
@@ -7062,6 +7102,7 @@ function vectorAnswerHTML(query, hits){
     }));
   }
   async function profileLogin(user, pass){
+    if(accountMode()==='checking') return 'Checking the station server.';
     if(profileRemote()) return VATC_DATA.login(user, pass);
     if(!MOCK_USERS) return MOCK_ERR||'The demo roster did not load.';
     const row=profileFindUser(user);
@@ -7264,7 +7305,6 @@ function vectorAnswerHTML(query, hits){
   function profileLqHTML(who){
     const blocks=POS.map(p=>{
       const list=(syllabusFor(p.k).list)||[];
-      if(!lqUnlocked(p.k)) return `<div class="crw-block"><h3>${escTxt(p.n)}</h3><p class="log-lead">Locked. This position is ahead of the one on the record. An access code opens it.</p></div>`;
       if(!list.length) return `<div class="crw-block"><h3>${escTxt(p.n)}</h3><p class="log-lead">No LQs loaded for this position yet.</p></div>`;
       const rows=list.map(t=>{
         const ids=lessonIds(t, who.facility);
@@ -7296,30 +7336,105 @@ function vectorAnswerHTML(query, hits){
       ${logFormHTML(today)}
       ${logToolsHTML()}`;
   }
+  function accountMode(){
+    const api=globalThis.VATC_DATA;
+    if(!api||!api.enabled||!api.enabled()) return 'demo';
+    if(api.reachable&&api.reachable()) return 'station';
+    if(api.unreachable&&api.unreachable()) return 'down';
+    return 'checking';
+  }
+  function profileRemote(){ return accountMode()==='station'; }
+  function accountFace(){ return accountMode()==='station' && typeof PublicKeyCredential!=='undefined'; }
+  function accountLead(){
+    const mode=accountMode();
+    if(S.profileErr) return S.profileErr;
+    if(mode==='checking') return 'Checking the station server.';
+    if(mode==='down') return 'The station server did not answer. Demo sign-in on this device still works. Admin demo username: demo.harris. Student demo username: cs.';
+    if(mode==='demo') return 'Demo sign-in on this device. Admin demo username: demo.harris. Student demo username: cs.';
+    if(S.profileMode==='join') return 'One short form. Then this station is yours.';
+    return 'To sign in, enter your information below.';
+  }
+  function suggestUsername(first, last){
+    const part=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+    const a=part(first), b=part(last);
+    if(!a||!b) return '';
+    const name=(a+'.'+b).slice(0,80);
+    if(!/^[a-z0-9._-]{1,80}$/.test(name)||/^[0-9]+$/.test(name)) return '';
+    return name;
+  }
+  function ensureJoinLook(){
+    const code=String(S.joinCode||'').trim();
+    if(!code||!profileRemote()||!globalThis.VATC_DATA||!VATC_DATA.previewCode) return;
+    if(S.joinLook && S.joinLook.code===code) return;
+    S.joinLook={code:code, state:'loading', name:''};
+    VATC_DATA.previewCode(code).then(function(res){
+      if(!S.joinLook||S.joinLook.code!==code) return;
+      if(res&&res.error) S.joinLook={code:code, state:'used', name:'', error:res.error};
+      else S.joinLook={code:code, state:'ready', name:(res.data&&(res.data.facilityName||res.data.facilityId))||'', role:res.data&&res.data.role, locked:true};
+      render();
+    });
+  }
+  function joinFormHTML(lead){
+    if(!String(S.joinCode||'').trim()){
+      return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="join" onsubmit="return false"><h1>Welcome</h1>${lead}<label>Access code<input id="prof-code" autocomplete="off" maxlength="32" value=""></label><button type="submit" class="acct-submit" data-action="profcode">Continue</button><button type="button" class="acct-text" data-action="profsign">Already have an account? Sign in</button></form></div>`;
+    }
+    ensureJoinLook();
+    const look=S.joinLook||{state:'loading', name:''};
+    if(look.state==='used'){
+      return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="join" onsubmit="return false"><h1>This invite was used</h1><p id="prof-err" class="acct-lead" role="alert">${escTxt(look.error||'This invite link is no longer available.')}</p><button type="button" class="acct-text" data-action="profsign">Sign in</button></form></div>`;
+    }
+    const draft=S.joinDraft||{};
+    const station=look.state==='ready'?look.name:'Finding your station…';
+    const adminNote=look.role==='station_admin'?'<p class="acct-hint">This invite makes you an admin for this station.</p>':'';
+    return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="join" onsubmit="return false"><h1>Welcome</h1>${lead}${adminNote}<label>First name<input id="prof-first" autocomplete="given-name" maxlength="40" value="${escTxt(draft.first||'')}"></label><label>Last name<input id="prof-last" autocomplete="family-name" maxlength="40" value="${escTxt(draft.last||'')}"></label><label>Personal email<input id="prof-email" type="email" autocomplete="email" maxlength="120" value="${escTxt(draft.email||'')}"></label><label>Station<input id="prof-station" readonly value="${escTxt(station)}"></label><label>Password<input id="prof-pass" type="password" autocomplete="new-password" maxlength="72" value="${escTxt(draft.pass||'')}"></label><button type="submit" class="acct-submit" data-action="profsubmit"${look.state==='ready'?'':' disabled'}>Create account</button><button type="button" class="acct-text" data-action="profsign">Already have an account? Sign in</button></form></div>`;
+  }
+  function accountBanner(){
+    return `<header class="acct-banner"><div class="acct-mark">${I.radar}</div><div class="acct-brand"><b>VECTOR</b></div></header>`;
+  }
+  function accountHTML(){
+    const mode=accountMode();
+    const join=mode==='station' && S.profileMode==='join';
+    const alert=S.profileErr||mode==='down'?' role="alert"':'';
+    const lead=`<p id="prof-err" class="acct-lead"${alert}>${escTxt(accountLead())}</p>`;
+    if(mode==='checking') return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="sign" onsubmit="return false"><h1>Sign in</h1>${lead}</form></div>`;
+    if(join) return joinFormHTML(lead);
+    const face=accountFace()?`<button type="button" class="acct-face" data-action="profpasskey">Sign in with Face ID</button>`:'';
+    const newer=mode==='station'?`<button type="button" class="acct-text" data-action="profjoin">New here? Enter your access code</button>`:'';
+    return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="sign" onsubmit="return false"><h1>Sign in</h1>${lead}<label>Username<input id="prof-user" autocomplete="username" maxlength="80" placeholder="first.last"></label><label>Password<input id="prof-pass" type="password" autocomplete="current-password" maxlength="72"></label>${face}<button type="submit" class="acct-submit" data-action="proflogin">Submit</button>${newer}</form></div>`;
+  }
+  function accountOfferHTML(){
+    const alert=S.profileErr?' role="alert"':'';
+    const lead=S.profileErr?escTxt(S.profileErr):'Next time you can sign in with Face ID or a fingerprint. Your password still works.';
+    const who=S.signedInAs?`<p class="acct-lead">You sign in as <b>${escTxt(S.signedInAs)}</b>.</p>`:'';
+    return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="face" onsubmit="return false"><h1>Turn on Face ID / fingerprint</h1>${who}<p id="prof-err" class="acct-lead"${alert}>${lead}</p><p class="acct-hint">On iPhone, the Home Screen icon keeps its own sign-in. Open it once and tap Sign in with Face ID.</p><button type="submit" class="acct-submit" data-action="profface">Turn on Face ID / fingerprint</button><button type="button" class="acct-text" data-action="profskipface">Not now</button></form></div>`;
+  }
+  function homeSheetHTML(){
+    const who=S.signedInAs?`<p>You sign in as <b>${escTxt(S.signedInAs)}</b>.</p>`:'';
+    return `<div class="overlay acct-sheet"><div class="acct-dialog" role="dialog" aria-modal="true" aria-labelledby="homesheet-title"><h2 id="homesheet-title">Put VECTOR on your Home Screen</h2>${who}<p>Keep VECTOR ATC on this device. You stay signed in when you come back.</p><p><b>iPhone Safari.</b> Tap Share, then Add to Home Screen. That icon keeps its own sign-in, separate from Safari. Open it and tap Sign in with Face ID once.</p><p><b>Android Chrome.</b> Tap the menu, then Add to Home screen or Install app.</p><p><b>Desktop.</b> Bookmark this page, or use the install icon in the address bar. In Chrome or Edge, choose Install VECTOR ATC.</p><p>This is not an app-store download, and it is not a Department of Defense approval.</p><button type="button" class="acct-submit" data-action="homesheetok">Got it</button></div></div>`;
+  }
+  function wantHomeSheet(){ try{ return localStorage.getItem('vatc.homeSheet.v1')!=='1'; }catch(e){ return false; } }
+  function finishSignIn(){
+    S.passkeyOffer=false;
+    S.profileMode='';
+    S.profileErr='';
+    S.homeSheet=wantHomeSheet();
+    set(S.homeSheet?{screen:'app', tab:'home', profileErr:''}:{screen:'profile', profileErr:''});
+  }
   function profileScreen(){
     const who=profileUser();
-    let body;
-    if(!who){
-      body=`<p><span class="pill warn">DEMO DATA</span></p><h2 class="sec">Profile</h2>
-        <p class="log-lead">Demo sign-in on this device. A real server comes later. Wrong details are not saved.</p>
-        <form class="log-form" onsubmit="return false">
-          <p id="prof-err" class="log-err" role="alert">${escTxt(S.profileErr||MOCK_ERR||'')}</p>
-          <label>Username<input id="prof-user" autocomplete="username" maxlength="80"></label>
-          <label>Password<input id="prof-pass" type="password" autocomplete="current-password" maxlength="80"></label>
-          <button type="button" class="btn" data-action="proflogin">Log in</button>
-        </form>
-        <p class="log-lead">Username: your operating initials.</p>
-        <p class="log-lead">Admin demo username: demo.harris. Student demo username: cs.</p>`;
-    } else {
-      const hours=profileStats(who).hours;
-      body=`${profileCardHTML(who)}
+    if(S.passkeyOffer && who) return accountOfferHTML();
+    if(!who) return accountHTML();
+    const hours=profileStats(who).hours;
+    const face=accountFace()?`<button type="button" class="btn sec" data-action="profface">Turn on Face ID / fingerprint</button>`:'';
+    const err=S.profileErr?`<p class="log-err" role="alert">${escTxt(S.profileErr)}</p>`:'';
+    const body=`${profileCardHTML(who)}
         ${profilePositionsHTML(who)}
         ${currencyPanelHTML(who)}
         <h2 class="sec">Hours log <span class="grn" style="letter-spacing:.08em">${escTxt(profileHrs(hours))} h</span></h2>${profileHoursRows(who)}
-        <div class="log-tools"><button type="button" class="btn sec" data-action="openlog">Position log</button><button type="button" class="btn sec" data-action="proflogout">Log out</button></div>
-        <p class="log-lead">${profileRemote()?'Signed in to this station. Drafts stay hidden until a station admin approves them.':'Saved on this device until you log out. A server comes later.'}</p>`;
-    }
-    return `<div class="stickhead">${topbar()}${who?tabs():''}</div><div class="scrollmain" id="vatc-main" tabindex="-1"><div class="body">${body}</div>${statusbar()}</div>`;
+        ${err}
+        <div class="log-tools">${face}<button type="button" class="btn sec" data-action="openlog">Position log</button><button type="button" class="btn sec" data-action="proflogout">Log out</button></div>
+        <p class="log-lead">${profileRemote()?'Signed in to this station. Drafts stay hidden until a station admin approves them.':'Saved on this device until you log out.'}</p>`;
+    return `<div class="stickhead">${topbar()}${tabs()}</div><div class="scrollmain" id="vatc-main" tabindex="-1"><div class="body">${body}</div>${statusbar()}</div>`;
   }
 
   function homeView(){
@@ -7327,8 +7442,7 @@ function vectorAnswerHTML(query, hits){
     const tile=p=>{
       const P=posProgress(p.k);
       const pending=!syllabusFor(p.k).list.length;
-      const locked=!lqUnlocked(p.k);
-      const sub=locked?'<div class="psub lock">LQs locked</div>':(pending?'<div class="psub">ACAD pending</div>':'');
+      const sub=pending?'<div class="psub">ACAD pending</div>':'';
       return `<div class="home-row" data-station="${escTxt(S.station)}" data-pos="${escTxt(p.k)}"><div class="pcard ptile ${S.pos===p.k?'on':''}" data-action="poslearn" data-p="${p.k}" tabindex="0" role="button">
         <span class="pcpct">${P.pct}%</span><div class="pn">${p.n}</div>${sub}</div>${posRecHTML(p)}</div>`;
     };
@@ -7441,7 +7555,6 @@ function vectorAnswerHTML(query, hits){
   function learnView(){
     // ACAD cite open: PDF only — no FIND / pub shelf / text overview (those stay on Reference)
     if(S.pub && S.learnReturn) return pdfPaneHTML();
-    if((S.learnMode||'acad')!=='cards' && !lqUnlocked(S.pos)) return lqLockedHTML();
     const hasAcad=!!syllabusFor(S.pos).list.length;
     let mode=S.learnMode||'acad';
     if(mode!=='acad' && mode!=='cards' && mode!=='test') mode='acad';
@@ -8590,6 +8703,72 @@ function vectorAnswerHTML(query, hits){
     const meta=[role, u.crew||'', u.facility||''].filter(Boolean).join(' · ');
     return `<article class="code-card"><p class="code-line"><span>Code</span><b>${escTxt(code||'None')}</b></p><p class="code-line"><span>For</span><b>${escTxt(u.name||'Unnamed')}</b></p><p class="code-for">${escTxt(meta)}</p><p class="code-line"><span>Unlocks</span></p><p class="code-unlock">${escTxt(accessUnlockText(u))}</p></article>`;
   }
+  function ensureCodes(){
+    if(!profileRemote()||S.codesLoaded) return;
+    S.codesLoaded=true;
+    if(!globalThis.VATC_DATA||!VATC_DATA.listCodes) return;
+    VATC_DATA.listCodes().then(function(rows){
+      S.codes=rows||[];
+      render();
+    }).catch(function(){
+      S.codes=[];
+      S.codeMsg='The sign-up codes did not load.';
+      render();
+    });
+  }
+  function signUpCodesHTML(){
+    ensureCodes();
+    const rows=S.codes||[];
+    const waiting=S.codes==null;
+    const cards=waiting?'<p class="log-lead">Loading sign-up codes.</p>':(rows.length?rows.map(function(c){
+      const used=c.max_uses?(c.use_count+' of '+c.max_uses):(c.use_count+' used');
+      const exp=c.expires_at?' · until '+String(c.expires_at).slice(0,10):'';
+      const roleLab=c.role==='station_admin'?'Admin':(PROF_ROLE[c.role]||c.role);
+      return `<article class="code-card"><p class="code-line"><span>Code</span><b>${escTxt(c.code)}</b></p><p class="code-line"><span>Role</span><b>${escTxt(roleLab)}</b></p><p class="code-for">${escTxt(used+exp)}</p><button type="button" class="btn sec" data-action="codecopy" data-code="${escTxt(c.code)}">Copy link</button><button type="button" class="btn sec" data-action="coderevoke" data-id="${escTxt(String(c.id))}">Revoke</button></article>`;
+    }).join(''):'<p class="log-lead">No sign-up code yet.</p>');
+    const msg=S.codeMsg?`<p class="log-err" role="alert">${escTxt(S.codeMsg)}</p>`:'';
+    return `<section class="crw-block"><h3>Invites</h3><p class="log-lead">An invite link creates one account for this station. Admin on the invite makes that person a station admin. They cannot pick a different station.</p>${msg}<form class="log-form" onsubmit="return false"><label>Role<select id="code-role"><option value="student">Student</option><option value="station_admin">Admin</option></select></label><label>Max uses<input id="code-max" inputmode="numeric" maxlength="4" placeholder="No limit" autocomplete="off"></label><label>Expires<input id="code-exp" type="date"></label><button type="button" class="btn" data-action="codecreate">Create invite</button></form>${cards}</section>`;
+  }
+  function ensureMembers(){
+    if(!profileRemote()||S.membersLoaded) return;
+    S.membersLoaded=true;
+    if(!globalThis.VATC_DATA||!VATC_DATA.listMembers) return;
+    VATC_DATA.listMembers().then(function(rows){
+      S.members=rows||[];
+      render();
+    }).catch(function(){
+      S.members=[];
+      S.memberMsg='The people at this station did not load.';
+      render();
+    });
+  }
+  function membersHTML(){
+    ensureMembers();
+    const mine=profileUser();
+    const rows=S.members||[];
+    const waiting=S.members==null;
+    const cards=waiting?'<p class="log-lead">Loading people.</p>':(rows.length?rows.map(function(m){
+      const when=m.created_at?profileDay(String(m.created_at).slice(0,10), true):'';
+      const self=mine&&m.username===mine.username;
+      let btn='';
+      if(!self && m.role!=='owner'){
+        if(m.role==='station_admin') btn=`<button type="button" class="btn sec" data-action="memrole" data-id="${escTxt(String(m.id))}" data-role="student">Make student</button>`;
+        else btn=`<button type="button" class="btn sec" data-action="memrole" data-id="${escTxt(String(m.id))}" data-role="station_admin">Make admin</button>`;
+      }
+      const mail=m.contact_email?`<p class="code-for">${escTxt(m.contact_email)}</p>`:'';
+      return `<article class="code-card"><p class="code-line"><span>Name</span><b>${escTxt(m.display_name||m.username)}</b></p><p class="code-line"><span>Role</span><b>${escTxt(PROF_ROLE[m.role]||m.role)}</b></p>${mail}${when?`<p class="code-for">Joined ${escTxt(when)}</p>`:''}${btn}</article>`;
+    }).join(''):'<p class="log-lead">No one has joined this station yet.</p>');
+    const msg=S.memberMsg?`<p class="log-err" role="alert">${escTxt(S.memberMsg)}</p>`:'';
+    return `<section class="crw-block"><h3>People</h3><p class="log-lead">Station admins for this facility can invite people and change who is an admin. You cannot change your own role.</p>${msg}${cards}</section>`;
+  }
+  function joinLink(code){
+    try{
+      const u=new URL(location.href);
+      u.search='?join='+encodeURIComponent(code);
+      u.hash='';
+      return u.origin+u.pathname+u.search;
+    }catch(e){ return '?join='+code; }
+  }
   function adminCrewHTML(){
     const id=crewCanon(S.crewId)||'1';
     const mine=profileUser();
@@ -8598,11 +8777,14 @@ function vectorAnswerHTML(query, hits){
     const users=source.filter(u=>u.facility===fac && u.crew==='Crew '+id);
     const cards=users.length?users.map(accessCodeCard).join(''):`<p class="log-lead">No one is on Crew ${id} in this demo.</p>`;
     const roster=users.length?users.map(u=>`<p class="log-posline"><b>${escTxt(u.name)}</b><span>${escTxt(PROF_ROLE[u.role]||u.role)}</span></p>`).join(''):'';
+    const codeBlock=profileRemote()?signUpCodesHTML():`<section class="crw-block"><h3>Access codes</h3><p class="log-lead">Each code is for one person. A student code opens all of the LQs so they can study ahead. A code does not sign anyone in.</p>${cards}</section>`;
+    const demoPill=(accountMode()==='demo'||accountMode()==='down')?'<p><span class="pill warn">DEMO DATA</span></p>':'';
     return `<div class="crw" data-crw="board"><h2 class="sec">Admin</h2>
-      <p><span class="pill warn">DEMO DATA</span></p>
-      <p class="log-lead">Each code is for one person. A student code opens all of the LQs so they can study ahead. A code does not sign anyone in.</p>
+      ${demoPill}
+      ${profileRemote()?'<p class="log-lead">Invites and people for this station.</p>':''}
       <div class="crw-seg"><button type="button" class="${id==='1'?'on':''}" data-action="crwcrew" data-c="1">Crew 1</button><button type="button" class="${id==='2'?'on':''}" data-action="crwcrew" data-c="2">Crew 2</button></div>
-      <section class="crw-block"><h3>Access codes</h3>${cards}</section>
+      ${codeBlock}
+      ${profileRemote()?membersHTML():''}
       ${roster?`<section class="crw-block"><h3>Roster</h3>${roster}</section>`:''}
       ${adminCurrencyHTML()}
       ${(globalThis.VATC_BUILD&&VATC_BUILD.html)?VATC_BUILD.html(escTxt):''}
@@ -9366,7 +9548,9 @@ function pdfPaneHTML(){
         <button class="btn-ghost" data-action="pdfclose">CLOSE</button>
       </div>`;
     const note=`<div id="pdfsrcnote" class="pdfsrcnote" role="status" aria-live="polite" hidden></div>`;
-    const stage=`<div class="pdfstage"><div class="pdfsheet" id="pdfsheet"><canvas id="pdfcanvas"></canvas><div id="pdftext" class="pdftext"></div></div></div>`;
+    const stage=learnCite
+      ? `<div class="pdfstage learn-stage"><div class="pdfsheet" id="pdfsheet"><canvas id="pdfcanvas"></canvas><div id="pdftext" class="pdftext"></div></div></div>`
+      : `<div class="pdfstage"><div class="pdfsheet" id="pdfsheet"><canvas id="pdfcanvas"></canvas><div id="pdftext" class="pdftext"></div></div></div>`;
     /* Learn cite: page sits under the card header. Viewer controls and the verify note follow the page. */
     if(learnCite) return `<div class="pdfbox learn-cite">${guess}${secBan}${citeStep}${stage}${bar}${note}</div>`;
     return `<div class="pdfbox">${guess}${secBan}${citeStep}${tblBits}${bar}${note}${stage}</div>`;
@@ -9573,8 +9757,24 @@ function pdfPaneHTML(){
     note.className='pdfsrcnote '+(kind==='hit'?'is-hit':'is-verify');
     note.textContent=text;
   }
+  function syncPdfPage(pg){
+    if(!pg || !pdfDoc) return;
+    S.pubPage=pg;
+    const lab=document.getElementById('pdfpglbl');
+    if(lab) lab.textContent=pg+' / '+pdfDoc.numPages;
+  }
   async function pdfDraw(){
     if(!pdfDoc) return;
+    const learn=document.querySelector('#vatc .pdfstage.learn-stage');
+    if(learn && S.learnReturn && globalThis.VATC_PDFREAD){
+      VATC_PDFREAD.attach(learn, {
+        doc:pdfDoc,
+        page:S.pubPage||1,
+        onText:paintReaderText,
+        onPage:syncPdfPage
+      });
+      return;
+    }
     const canvas=document.getElementById('pdfcanvas'); if(!canvas) return;
     const n=pdfDoc.numPages;
     S.pubPage=Math.min(Math.max(1,S.pubPage||1), n);
@@ -9666,10 +9866,67 @@ function pdfPaneHTML(){
       maybeReadableZoom(stage, spans);
     });
   }
+  function citeHeading(){
+    const head=S.pubHl&&S.pubHl.heading;
+    if(head) return head;
+    const lab=String(S.pubCiteLab||'');
+    const cut=lab.split('·');
+    return (cut.length>1?cut.slice(1).join('·'):'').trim();
+  }
+  async function paintReaderText(num, textDiv, cssVp){
+    if(!textDiv || !window.pdfjsLib || !window.pdfjsLib.renderTextLayer || !pdfDoc) return null;
+    textDiv.textContent='';
+    textDiv.style.setProperty('--scale-factor', String(cssVp.scale));
+    let tc;
+    try{ tc=await pdfDoc.getPage(num).then(function(page){ return page.getTextContent(); }); }
+    catch(_){ return null; }
+    let task;
+    try{
+      task=window.pdfjsLib.renderTextLayer({textContentSource:tc, container:textDiv, viewport:cssVp});
+      await task.promise;
+    }catch(_){ return null; }
+    const textItems=(tc.items||[]).filter(it=>it && it.str!=null);
+    const divs=task._textDivs||[];
+    const hl=S.pubHl;
+    if(hl && divs.length===textItems.length){
+      const match=matchSourceSpans(textItems, {sec:hl.sec, heading:hl.heading, phrase:hl.phrase, needles:hl.needles});
+      if(match && match.status==='hit'){
+        const ul=new Set(match.underline||[]);
+        match.items.forEach(i=>{
+          const sp=divs[i];
+          if(!sp || !sp.classList) return;
+          sp.classList.add('src-hl');
+          sp.classList.add('src-flash');
+          if(ul.has(i)) sp.classList.add('src-ul');
+        });
+      }
+    }
+    const root=textDiv.getBoundingClientRect();
+    const spans=textDiv.querySelectorAll('span');
+    const items=[];
+    spans.forEach(sp=>{
+      const r=sp.getBoundingClientRect();
+      if(!(r.height>0)) return;
+      items.push({str:sp.textContent||'', top:r.top-root.top});
+    });
+    const pageH=root.height||cssVp.height||0;
+    const sec=(hl&&hl.sec)||S.pubCiteSec||'';
+    const hit=globalThis.VATC_PDFREAD&&VATC_PDFREAD.headingRel(items, sec, citeHeading(), pageH);
+    if(!hit) return null;
+    spans.forEach(sp=>{
+      const r=sp.getBoundingClientRect();
+      if(Math.abs((r.top-root.top)-hit.top)<8){
+        sp.classList.add('src-hl');
+        sp.classList.add('src-flash');
+      }
+    });
+    return {rel:hit.rel, top:hit.top};
+  }
   async function bindPdf(){
     paintStudyMarks();
     const canvas=document.getElementById('pdfcanvas');
-    if(!canvas||!S.pub) return;
+    const learn=document.querySelector('#vatc .pdfstage.learn-stage');
+    if(!S.pub || (!canvas && !learn)) return;
     const pub=pubById(S.pub); if(!pub) return;
     const find=document.getElementById('pdffind');
     if(find){
@@ -9853,8 +10110,9 @@ function pdfPaneHTML(){
     if(S.tab==='home')inner=homeView(); else if(S.tab==='ask')inner=askView(); else if(S.tab==='learn'||S.tab==='train')inner=learnView();
     else if(S.tab==='reference')inner=refView();
     else if(S.tab==='admin'||S.tab==='crew') inner=profileIsAdmin()?adminCrewHTML():homeView();
-    const track=(S.tab==='home'||S.tab==='crew'||S.tab==='admin')?'':trackbar();
-    return `<div class="stickhead">${topbar()}${tabs()}</div><div class="scrollmain" ${studyPanelAttrs()}>${track}<div class="body">${inner}</div>${statusbar()}</div>`+(S.source!=null?modal():''); }
+    const learnRead=(S.tab==='learn'||S.tab==='train') && S.pub && S.learnReturn;
+    const track=(learnRead||S.tab==='home'||S.tab==='crew'||S.tab==='admin')?'':trackbar();
+    return `<div class="stickhead">${topbar()}${tabs()}</div><div class="scrollmain${learnRead?' learn-read':''}" ${studyPanelAttrs()}>${track}<div class="body">${inner}</div>${learnRead?'':statusbar()}</div>`+(S.source!=null?modal():''); }
 
   function doAsk(){
     const inp=document.getElementById('reflk')||document.getElementById('askq');
@@ -9976,6 +10234,14 @@ function pdfPaneHTML(){
   }
   document.getElementById('vatc').addEventListener('input',function(e){
     const el=e.target;
+    if(el&&(el.id==='prof-first'||el.id==='prof-last'||el.id==='prof-email'||el.id==='prof-pass')){
+      S.joinDraft=S.joinDraft||{};
+      if(el.id==='prof-first') S.joinDraft.first=el.value;
+      if(el.id==='prof-last') S.joinDraft.last=el.value;
+      if(el.id==='prof-email') S.joinDraft.email=el.value;
+      if(el.id==='prof-pass') S.joinDraft.pass=el.value;
+      return;
+    }
     if(!el||!el.getAttribute||!el.getAttribute('data-lq')) return;
     const n=el.getAttribute('data-n');
     const pack=lqOf(n), sh=pack.sh, kind=el.getAttribute('data-lq');
@@ -9996,13 +10262,140 @@ function pdfPaneHTML(){
     if(a==='proflogin'){
       const user=(document.getElementById('prof-user')||{}).value||'';
       const pass=(document.getElementById('prof-pass')||{}).value||'';
+      if(accountMode()==='checking'){ S.profileErr='Checking the station server.'; render(); return; }
       profileLogin(user, pass).then(function(err){
-        if(err){ S.profileErr=err; render(); return; }
-        set({screen:'profile', profileErr:''});
+        if(err){ S.profileErr=accountMode()==='down'?'':err; render(); return; }
+        finishSignIn();
       });
       return;
     }
-    if(a==='proflogout'){ if(profileRemote()) VATC_DATA.logout(); profileSetSession(''); set({screen:'app', tab:'home', profileErr:''}); return; }
+    if(a==='profjoin'){ S.profileMode='join'; S.profileErr=''; S.joinLook=null; render(); return; }
+    if(a==='profcode'){
+      S.joinCode=String((document.getElementById('prof-code')||{}).value||'').replace(/\s+/g,'').slice(0,32);
+      S.joinLook=null;
+      S.profileErr=S.joinCode?'':'Enter the access code from your station.';
+      render();
+      return;
+    }
+    if(a==='profsign'){ S.profileMode=''; S.profileErr=''; render(); return; }
+    if(a==='profsubmit'){
+      const fields={
+        accessCode:S.joinCode||'',
+        firstName:(document.getElementById('prof-first')||{}).value||'',
+        lastName:(document.getElementById('prof-last')||{}).value||'',
+        contactEmail:(document.getElementById('prof-email')||{}).value||'',
+        username:suggestUsername((document.getElementById('prof-first')||{}).value,(document.getElementById('prof-last')||{}).value),
+        password:(document.getElementById('prof-pass')||{}).value||''
+      };
+      S.joinDraft={first:fields.firstName, last:fields.lastName, email:fields.contactEmail, pass:fields.password};
+      if(!String(fields.firstName).trim()||!String(fields.lastName).trim()||!String(fields.contactEmail).trim()||!String(fields.password)){
+        S.profileErr='Enter your first name, last name, email, and a password.';
+        render();
+        return;
+      }
+      if(!S.joinLook||S.joinLook.state!=='ready'){
+        S.profileErr='This invite link is no longer available.';
+        render();
+        return;
+      }
+      if(!globalThis.VATC_DATA||!VATC_DATA.join){ S.profileErr='The station sign-in did not load.'; render(); return; }
+      VATC_DATA.join(fields).then(function(err){
+        if(err){ S.profileErr=accountMode()==='down'?'':err; if(/no longer available|not valid/i.test(String(err||''))) S.joinLook=null; render(); return; }
+        S.signedInAs=(VATC_DATA.signedUpUsername&&VATC_DATA.signedUpUsername())||fields.username;
+        S.joinDraft=null;
+        if(accountFace()){ S.passkeyOffer=true; S.profileErr=''; set({screen:'profile', profileErr:''}); return; }
+        finishSignIn();
+      });
+      return;
+    }
+    if(a==='profpasskey'){
+      if(!globalThis.VATC_DATA||!VATC_DATA.signInWithPasskey){ S.profileErr='This browser cannot use Face ID. The password still works.'; render(); return; }
+      VATC_DATA.signInWithPasskey().then(function(err){
+        if(err){ S.profileErr=err; render(); return; }
+        finishSignIn();
+      });
+      return;
+    }
+    if(a==='profface'){
+      if(!globalThis.VATC_DATA||!VATC_DATA.registerPasskey){ S.profileErr='This browser cannot use Face ID. The password still works.'; render(); return; }
+      VATC_DATA.registerPasskey().then(function(err){
+        if(err){ S.profileErr=err; render(); return; }
+        if(S.passkeyOffer){ finishSignIn(); return; }
+        S.profileErr='Face ID is on for this device.';
+        render();
+      });
+      return;
+    }
+    if(a==='profskipface'){ finishSignIn(); return; }
+    if(a==='homesheetok'){
+      try{ localStorage.setItem('vatc.homeSheet.v1','1'); }catch(e){}
+      S.homeSheet=false;
+      render();
+      return;
+    }
+    if(a==='codecreate'){
+      if(!profileIsAdmin()||!profileRemote()||!VATC_DATA.createCode) return;
+      const role=(document.getElementById('code-role')||{}).value||'student';
+      const maxRaw=String((document.getElementById('code-max')||{}).value||'').trim();
+      const exp=String((document.getElementById('code-exp')||{}).value||'').trim();
+      let maxUses=null;
+      if(maxRaw){
+        maxUses=Number(maxRaw);
+        if(!/^\d+$/.test(maxRaw)||maxUses<1||maxUses>1000){ S.codeMsg='Max uses is a number from 1 to 1000, or leave it blank.'; render(); return; }
+      }
+      VATC_DATA.createCode({role:role, maxUses:maxUses, expiresAt:exp?exp+'T23:59:59Z':null}).then(function(row){
+        S.codeMsg=row&&row.code?('Invite ready. Link: '+joinLink(row.code)):'Invite created.';
+        S.codesLoaded=false;
+        S.codes=null;
+        render();
+      }).catch(function(){
+        S.codeMsg='Could not create a code.';
+        render();
+      });
+      return;
+    }
+    if(a==='codecopy'){
+      copyText(joinLink(el.dataset.code||'')).then(function(ok){ S.codeMsg=ok?'Link copied.':'Could not copy the link.'; render(); });
+      return;
+    }
+    if(a==='memrole'){
+      if(!profileIsAdmin()||!profileRemote()||!VATC_DATA.setMemberRole) return;
+      const id=el.dataset.id||'';
+      const role=el.dataset.role||'';
+      const row=(S.members||[]).find(function(m){ return String(m.id)===String(id); });
+      const mine=profileUser();
+      if(row&&mine&&row.username===mine.username){ S.memberMsg='You cannot change your own role.'; render(); return; }
+      VATC_DATA.setMemberRole(id, role).then(function(){
+        S.memberMsg=role==='station_admin'?'They are an admin for this station.':'They are a student again.';
+        S.membersLoaded=false;
+        S.members=null;
+        render();
+      }).catch(function(){
+        S.memberMsg='That role was not changed.';
+        render();
+      });
+      return;
+    }
+    if(a==='coderevoke'){
+      if(!profileIsAdmin()||!profileRemote()||!VATC_DATA.revokeCode) return;
+      VATC_DATA.revokeCode(el.dataset.id).then(function(){
+        S.codeMsg='Code revoked.';
+        S.codesLoaded=false;
+        S.codes=null;
+        render();
+      }).catch(function(){
+        S.codeMsg='Could not revoke that code.';
+        render();
+      });
+      return;
+    }
+    if(a==='proflogout'){
+      if(globalThis.VATC_DATA&&VATC_DATA.enabled&&VATC_DATA.enabled()&&VATC_DATA.logout) VATC_DATA.logout();
+      profileSetSession('');
+      S.codes=null; S.codesLoaded=false; S.members=null; S.membersLoaded=false; S.joinLook=null; S.joinDraft=null; S.passkeyOffer=false; S.homeSheet=false; S.profileMode='';
+      set({screen:'app', tab:'home', profileErr:''});
+      return;
+    }
     if(a==='profpass'){
       profileToggleTest(el.dataset.test||'');
       render();
@@ -10270,10 +10663,14 @@ function pdfPaneHTML(){
     if(a==='jumptbl'){ jumpTblRef(el.dataset.tbl||el.textContent||''); return; }
     if(a==='fcgrp'){ const g=el.dataset.g||'tower'; setTimeout(()=>{ const o=Object.assign({tower:false,radar:false,local:false},S.fcOpen||{}); document.querySelectorAll('#vatc details.fc-crt summary[data-g]').forEach(s=>{ const dd=s.closest('details'); if(dd) o[s.dataset.g]=dd.open; }); S.fcOpen=o; S.fcGrp=g; },0); return; }
     if(a==='openpub'){const page=Math.max(1,parseInt(el.dataset.page,10)||1);const same=S.pub===el.dataset.id; if(!same){resetCitePdfFind();} return set({tab:'reference',pub:el.dataset.id,pubPage:page,pubQ:same?S.pubQ:'',pubGuessNote:'',pubPreferPage:page,pubCiteSec:same?S.pubCiteSec:''});}
-    if(a==='pdfclose'){ if(S.learnReturn) return leavePdfToLearn(); resetCitePdfFind(); if(S.hitsScroll!=null){ const y=S.hitsScroll; S.hitsScroll=null; set({pub:null,pubPage:1,pubQ:'',pubGuessNote:'',pubCiteLab:'',pubCiteQuote:'',pubPreferPage:0,pubCiteSec:''}); restoreHitsScroll(y); return; } return set({pub:null,pubPage:1,pubQ:'',pubGuessNote:'',pubCiteLab:'',pubCiteQuote:'',pubPreferPage:0,pubCiteSec:''}); }
+    if(a==='pdfclose'){ if(globalThis.VATC_PDFREAD && VATC_PDFREAD.isOpen()) VATC_PDFREAD.close(); if(S.learnReturn) return leavePdfToLearn(); resetCitePdfFind(); if(S.hitsScroll!=null){ const y=S.hitsScroll; S.hitsScroll=null; set({pub:null,pubPage:1,pubQ:'',pubGuessNote:'',pubCiteLab:'',pubCiteQuote:'',pubPreferPage:0,pubCiteSec:''}); restoreHitsScroll(y); return; } return set({pub:null,pubPage:1,pubQ:'',pubGuessNote:'',pubCiteLab:'',pubCiteQuote:'',pubPreferPage:0,pubCiteSec:''}); }
     if(a==='pdfprev'){ S.pubPage=Math.max(1,(S.pubPage||1)-1); pdfDraw(); return; }
     if(a==='pdfnext'){ S.pubPage=(S.pubPage||1)+1; pdfDraw(); return; }
     if(a==='pdfzoomout'||a==='pdfzoomin'){
+      if(S.learnReturn && globalThis.VATC_PDFREAD && VATC_PDFREAD.isOpen()){
+        VATC_PDFREAD.nudge(a==='pdfzoomin'?0.25:-0.25);
+        return;
+      }
       pdfZoomTouched=true;
       pdfZoom=Math.round(Math.min(2.25, Math.max(0.75, (pdfZoom||1)+(a==='pdfzoomin'?0.25:-0.25)))*100)/100;
       pdfDraw();
@@ -10358,6 +10755,14 @@ function pdfPaneHTML(){
     if(h==='guide'||h==='head-guide') S.screen='guide';
     else if(h==='feedback'||h==='report') S.screen='feedback';
     else if(h==='log'||h==='position-log') S.screen='log';
+    try{
+      const q=new URLSearchParams(location.search).get('join');
+      if(q && String(q).trim()){
+        S.joinCode=String(q).trim().replace(/\s+/g,'').slice(0,32);
+        S.profileMode='join';
+        S.screen='profile';
+      }
+    }catch(e){}
   })();
   if(globalThis.VATC_DEVICE){
     VATC_DEVICE.paint=function(){
@@ -10400,7 +10805,7 @@ function pdfPaneHTML(){
     if(S.screen==='profile') render();
   });
   qzLoad();
-  if(profileRemote()&&VATC_DATA.restore) VATC_DATA.restore().then(function(){ render(); });
+  if(globalThis.VATC_DATA&&VATC_DATA.enabled&&VATC_DATA.enabled()&&VATC_DATA.restore) VATC_DATA.restore().then(function(){ render(); });
   document.addEventListener('vatc-build', function(){ render(); });
   render();
   navInit();

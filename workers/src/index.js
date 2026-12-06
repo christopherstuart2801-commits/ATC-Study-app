@@ -2,6 +2,7 @@ import { buildDrafts, parseModelJson } from './drafts.js';
 import { chunkText, extractText } from './extract.js';
 import { ATTESTATION, DOC_TYPES, acceptedType, blockedMarker, safeName } from './scan.js';
 import { buildMessages, chunksForFacility, verifyItem } from './verify.js';
+import { sameSecret, welcomeLetter } from './welcome.js';
 
 const MAX_BYTES = 20000000;
 
@@ -355,11 +356,36 @@ async function handleVerify(env, request, profile) {
   return json(env, request, 200, { id: id, verify_status: status, state: 'draft' });
 }
 
+async function handleWelcome(env, request) {
+  const header = request.headers.get('Authorization') || '';
+  const token = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
+  if (!sameSecret(token, env.WELCOME_HOOK_SECRET)) {
+    return json(env, request, 401, { error: 'Not signed.' });
+  }
+  if (!env.EMAIL || typeof env.EMAIL.send !== 'function') {
+    return json(env, request, 503, { error: 'Mail is not configured.' });
+  }
+  let body = {};
+  try { body = await request.json(); } catch (e) { return json(env, request, 400, { error: 'That note could not be read.' }); }
+  const to = String(body.to || '').trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) return json(env, request, 400, { error: 'That email address is not usable.' });
+  const letter = welcomeLetter(body);
+  await env.EMAIL.send({
+    to: to,
+    from: letter.from,
+    subject: letter.subject,
+    text: letter.text,
+    html: letter.html
+  });
+  return json(env, request, 200, { ok: true });
+}
+
 export default {
   async fetch(request, env) {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders(env, request) });
     const url = new URL(request.url);
     try {
+      if (request.method === 'POST' && url.pathname === '/api/welcome') return handleWelcome(env, request);
       const profile = await caller(env, request);
       if (!profile) return json(env, request, 401, { error: 'Sign in as a station admin.' });
       if (request.method === 'POST' && url.pathname === '/api/uploads') return handleUpload(env, request, profile);
