@@ -371,13 +371,19 @@ async function handleWelcome(env, request) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) return json(env, request, 400, { error: 'That email address is not usable.' });
   const letter = body.kind === 'reset' ? resetLetter(body) : welcomeLetter(body);
   if (!letter) return json(env, request, 400, { error: 'That note could not be read.' });
-  await env.EMAIL.send({
-    to: to,
-    from: letter.from,
-    subject: letter.subject,
-    text: letter.text,
-    html: letter.html
-  });
+  try {
+    await env.EMAIL.send({
+      to: to,
+      from: letter.from,
+      subject: letter.subject,
+      text: letter.text,
+      html: letter.html
+    });
+  } catch (err) {
+    // Log the reason, never the address. A plan limit shows up here.
+    console.error('mail send failed:', String(err && err.code || ''), String(err && err.message || err).slice(0, 200));
+    return json(env, request, 502, { error: 'The note could not be sent.', code: String(err && err.code || 'send_failed') });
+  }
   return json(env, request, 200, { ok: true });
 }
 
