@@ -22,6 +22,7 @@
       acadsByPublic: {},
       lessonsByPublic: {},
       study: { lessons: [], cards: [] },
+      pendingConfirm: false,
       flushing: false
     };
   }
@@ -157,9 +158,34 @@
       bag = emptyBag();
       return '';
     }
-    var profiles = dataOf(await sb.from('profiles').select('id, username, display_name, facility_id, role, facilities!profiles_facility_id_fkey(item_prefix,name), facility_crews(name)').eq('id', user.id));
+    var profiles = dataOf(await sb.from('profiles').select('id, username, display_name, facility_id, role, email_confirmed_at, contact_email, facilities!profiles_facility_id_fkey(item_prefix,name), facility_crews(name)').eq('id', user.id));
     var profile = profiles[0];
     if (!profile) return 'This account has no station profile yet.';
+    if (!profile.email_confirmed_at) {
+      bag.id = profile.id;
+      bag.facilityId = profile.facility_id;
+      bag.pendingConfirm = true;
+      bag.user = {
+        username: profile.username,
+        name: profile.display_name,
+        facility: profile.facility_id,
+        stationId: profile.facility_id,
+        crew: '',
+        role: profile.role,
+        email: profile.contact_email || '',
+        pending: true,
+        accessCode: '',
+        positions: [],
+        lessonsDone: [],
+        testsPassed: [],
+        hoursLog: [],
+        currency: []
+      };
+      bag.roster = [];
+      bag.study = { lessons: [], cards: [] };
+      return 'confirm';
+    }
+    bag.pendingConfirm = false;
     var facility = profile.facilities || {};
     var crew = profile.facility_crews || {};
     var positions = dataOf(await sb.from('user_positions').select('status, training_start_date, qualification_date, positions(code)').eq('profile_id', profile.id));
@@ -605,7 +631,7 @@
     if (!enabled()) return 'Station sign-in is off.';
     try {
       var called = await callFunction('join', {
-        accessCode: fields && fields.accessCode,
+        facilityId: fields && fields.facilityId,
         firstName: fields && fields.firstName,
         lastName: fields && fields.lastName,
         contactEmail: fields && fields.contactEmail,
@@ -615,14 +641,68 @@
       if (called.error) return called.error;
       var username = (called.data && called.data.username) || (fields && fields.username);
       var err = await login(username, fields.password);
-      if (err) return err;
+      if (err && err !== 'confirm') return err;
       signedUpAs = username || '';
-      return '';
+      return err === 'confirm' ? 'confirm' : '';
     } catch (e) {
       if (e && e.message === 'library') return 'The station sign-in did not load.';
       if (transportDown(e)) reach = 'down';
       return DOWN;
     }
+  }
+
+  async function listStations(accessCode) {
+    if (!enabled()) return { error: 'Station sign-in is off.' };
+    try {
+      return await callFunction('join', { stations: true, accessCode: accessCode || '' });
+    } catch (e) {
+      if (transportDown(e)) {
+        reach = 'down';
+        return { error: DOWN };
+      }
+      return { error: 'The station list did not load.' };
+    }
+  }
+
+  async function confirmEmail(token) {
+    if (!enabled()) return 'Station sign-in is off.';
+    try {
+      var called = await callFunction('join', { confirm: token });
+      return called.error || '';
+    } catch (e) {
+      if (transportDown(e)) {
+        reach = 'down';
+        return DOWN;
+      }
+      return 'The station could not confirm the account.';
+    }
+  }
+
+  async function resendConfirm() {
+    if (!enabled()) return 'Station sign-in is off.';
+    try {
+      var called = await callFunction('join', { resend: true });
+      return called.error || '';
+    } catch (e) {
+      if (transportDown(e)) {
+        reach = 'down';
+        return DOWN;
+      }
+      return 'The station could not resend the confirmation.';
+    }
+  }
+
+  async function listSignups() {
+    if (!enabled()) return [];
+    var sb = await getClient();
+    var res = await sb.from('signup_log').select('id, display_name, email, facility_id, created_at, confirmed_at').order('created_at', { ascending: false });
+    if (res.error) throw res.error;
+    return res.data || [];
+  }
+
+  async function removeSignup(id) {
+    var called = await callFunction('signup-admin', { id: id });
+    if (called.error) throw new Error(called.error);
   }
 
   async function previewCode(accessCode) {
@@ -751,6 +831,12 @@
     downMessage: function () { return DOWN; },
     join: join,
     signedUpUsername: function () { return signedUpAs; },
+    listStations: listStations,
+    confirmEmail: confirmEmail,
+    resendConfirm: resendConfirm,
+    listSignups: listSignups,
+    removeSignup: removeSignup,
+    pendingConfirm: function () { return !!bag.pendingConfirm; },
     previewCode: previewCode,
     listMembers: listMembers,
     setMemberRole: setMemberRole,

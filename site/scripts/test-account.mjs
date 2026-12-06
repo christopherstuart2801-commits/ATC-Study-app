@@ -12,7 +12,7 @@ assert.equal(emailFor('cs'), 'cs@users.vector.invalid');
 assert.equal(suggestUsername('Ada', 'Ortiz'), 'ada.ortiz');
 assert.deepEqual(usernameCandidates('Christopher', 'Stuart', 3), ['christopher.stuart', 'christopher.stuart2', 'christopher.stuart3']);
 assert.equal(validateJoin({
-  accessCode: 'PENDLETON',
+  facilityId: 'knfg',
   firstName: 'Christopher',
   lastName: 'Stuart',
   contactEmail: 'chris@example.com',
@@ -20,7 +20,7 @@ assert.equal(validateJoin({
   password: 'long-enough'
 }).fields.username, 'christopher.stuart');
 const ok = validateJoin({
-  accessCode: 'pen dleton',
+  facilityId: ' knfg ',
   firstName: ' Ada ',
   lastName: 'Ortiz',
   contactEmail: 'Ada@Example.com',
@@ -28,16 +28,17 @@ const ok = validateJoin({
   password: 'long-enough'
 });
 assert.equal(ok.ok, true);
-assert.equal(ok.fields.accessCode, 'PENDLETON');
+assert.equal(ok.fields.facilityId, 'KNFG');
 assert.equal(ok.fields.displayName, 'Ada Ortiz');
 assert.equal(ok.fields.username, 'ada.ortiz');
 assert.equal(ok.fields.contactEmail, 'ada@example.com');
 assert.equal(ok.fields.email, 'ada.ortiz@users.vector.invalid');
-assert.equal(validateJoin({ accessCode: 'SHORT', firstName: 'Ada', lastName: 'Ortiz', contactEmail: 'ada@example.com', password: 'long-enough' }).ok, false);
-assert.equal(validateJoin({ accessCode: 'PENDLETON', firstName: 'Ada', lastName: '', contactEmail: 'ada@example.com', password: 'long-enough' }).error, 'Enter your first and last name.');
-assert.equal(validateJoin({ accessCode: 'PENDLETON', firstName: 'Ada', lastName: 'Ortiz', contactEmail: 'not-an-email', password: 'long-enough' }).ok, false);
-assert.equal(validateJoin({ accessCode: 'PENDLETON', firstName: 'Ada', lastName: 'Ortiz', contactEmail: 'ada@example.com', username: '1234', password: 'long-enough' }).fields.username, 'ada.ortiz');
-assert.equal(validateJoin({ accessCode: 'PENDLETON', firstName: 'Ada', lastName: 'Ortiz', contactEmail: 'ada@example.com', password: 'short' }).ok, false);
+assert.equal(validateJoin({ facilityId: 'NO', firstName: 'Ada', lastName: 'Ortiz', contactEmail: 'ada@example.com', password: 'long-enough' }).ok, false);
+assert.equal(validateJoin({ facilityId: 'KNFG', firstName: 'Ada', lastName: '', contactEmail: 'ada@example.com', password: 'long-enough' }).error, 'Enter your first and last name.');
+assert.equal(validateJoin({ facilityId: 'KNFG', firstName: 'Ada', lastName: 'Ortiz', contactEmail: 'not-an-email', password: 'long-enough' }).ok, false);
+assert.equal(validateJoin({ facilityId: 'KNFG', firstName: 'Ada', lastName: 'Ortiz', contactEmail: 'ada@example.com', username: '1234', password: 'long-enough' }).fields.username, 'ada.ortiz');
+assert.equal(validateJoin({ facilityId: 'KNFG', firstName: 'Ada', lastName: 'Ortiz', contactEmail: 'ada@example.com', password: 'short' }).ok, false);
+assert.equal(validateJoin({ facilityId: 'KNFG', firstName: 'Ada', lastName: 'Ortiz', contactEmail: ' Ada@Example.com ', password: 'long-enough' }).fields.contactEmail, 'ada@example.com');
 
 const pages = originFrom('https://vector-atc.pages.dev/index.html');
 const github = originFrom('https://christopherstuart2801-commits.github.io/');
@@ -65,13 +66,16 @@ assert.equal(httpsAppUrl('https://preview.vector-atc.pages.dev/'), 'https://prev
 const joinSrc = fs.readFileSync(path.join(root, 'supabase/functions/join/index.ts'), 'utf8');
 const passSrc = fs.readFileSync(path.join(root, 'supabase/functions/passkey/index.ts'), 'utf8');
 assert.equal(joinSrc.includes('body.role'), false);
-assert.equal(joinSrc.includes('grant.role'), true);
+assert.equal(joinSrc.includes("role: 'student'"), true);
+assert.equal(joinSrc.includes('consume_access_code'), false);
+assert.equal(joinSrc.includes('signup_throttle'), true);
+assert.equal(joinSrc.includes('email_confirmed_at'), true);
 assert.equal(joinSrc.includes('first_name'), true);
 assert.equal(joinSrc.includes('usernameCandidates'), true);
 assert.equal(joinSrc.includes("Deno.env.get('VECTOR_APP_URL')"), true);
 assert.equal(joinSrc.includes('httpsAppUrl('), true);
 assert.equal(joinSrc.includes('That username is not available.'), false);
-assert.equal(joinSrc.includes('preview === true'), true);
+assert.equal(joinSrc.includes('stations === true'), true);
 assert.equal(joinSrc.includes('body.role'), false);
 assert.equal(joinSrc.includes('serviceClient'), true);
 assert.equal(/sb_secret|service_role_key\s*=\s*['"]/i.test(joinSrc + passSrc), false);

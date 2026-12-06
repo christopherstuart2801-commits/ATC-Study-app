@@ -12,7 +12,7 @@
         id: 'crews',
         title: 'Crews and codes',
         badge: 'NOW',
-        html: '<p>Sign in with the demo admin account. Open Admin. Choose Crew 1 or Crew 2.</p><p>Each access code names one person. A student code opens all of the LQs so that student can study ahead of the position they are in now. The code does not sign anyone in.</p><p>A station admin can make a sign-up code for this station. That code creates an account. The station and the role come from the code.</p><p>The roster is the demo names on that crew. It is not a live personnel file.</p>'
+        html: '<p>Sign in with the demo admin account. Open Admin. Choose Crew 1 or Crew 2.</p><p>A new person signs up with their name and email. The account is a student. They can study ahead of the position they are in now. The form does not sign anyone in until they confirm the email.</p><p>A station admin, or cs, can make someone an admin from the people list.</p><p>The roster is the demo names on that crew. It is not a live personnel file.</p>'
       },
       {
         id: 'pubs',

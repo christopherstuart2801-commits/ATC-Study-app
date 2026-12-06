@@ -7362,31 +7362,52 @@ function vectorAnswerHTML(query, hits){
     if(!/^[a-z0-9._-]{1,80}$/.test(name)||/^[0-9]+$/.test(name)) return '';
     return name;
   }
-  function ensureJoinLook(){
-    const code=String(S.joinCode||'').trim();
-    if(!code||!profileRemote()||!globalThis.VATC_DATA||!VATC_DATA.previewCode) return;
-    if(S.joinLook && S.joinLook.code===code) return;
-    S.joinLook={code:code, state:'loading', name:''};
-    VATC_DATA.previewCode(code).then(function(res){
-      if(!S.joinLook||S.joinLook.code!==code) return;
-      if(res&&res.error) S.joinLook={code:code, state:'used', name:'', error:res.error};
-      else S.joinLook={code:code, state:'ready', name:(res.data&&(res.data.facilityName||res.data.facilityId))||'', role:res.data&&res.data.role, locked:true};
+  function ensureStations(){
+    if(!profileRemote()||!globalThis.VATC_DATA||!VATC_DATA.listStations) return;
+    const code=String(S.joinCode||'');
+    if(S.joinStations && S.joinStations.code===code && S.joinStations.state!=='idle') return;
+    S.joinStations={code:code, state:'loading', stations:[], selected:'KNFG'};
+    VATC_DATA.listStations(code).then(function(res){
+      if(!S.joinStations||S.joinStations.code!==code) return;
+      if(!res||res.error){
+        S.joinStations={code:code, state:'error', stations:[], selected:''};
+        S.profileErr=res&&res.error||'The station list did not load.';
+        render();
+        return;
+      }
+      const stations=(res.data&&res.data.stations)||[];
+      let selected=(res.data&&res.data.selected)||'';
+      if(!stations.some(function(s){ return s.id===selected; })) selected='';
+      if(!selected && stations.some(function(s){ return s.id==='KNFG'; })) selected='KNFG';
+      if(!selected && stations[0]) selected=stations[0].id;
+      S.joinStations={code:code, state:'ready', stations:stations, selected:selected};
       render();
     });
   }
+  function stationField(){
+    ensureStations();
+    const pack=S.joinStations||{state:'loading', stations:[], selected:'KNFG'};
+    if(pack.state==='error') return `<p class="acct-lead">The station list did not load.</p>`;
+    if(pack.state!=='ready') return `<label>Station<input id="prof-station" readonly value="Loading stations…"></label>`;
+    const list=pack.stations||[];
+    if(list.length<=1){
+      const one=list[0]||{id:'KNFG', name:'KNFG'};
+      return `<p class="acct-lead">Joining ${escTxt(one.id)}</p><input id="prof-station" type="hidden" value="${escTxt(one.id)}">`;
+    }
+    const sel=pack.selected||'KNFG';
+    const opts=list.map(function(s){
+      return `<option value="${escTxt(s.id)}"${s.id===sel?' selected':''}>${escTxt(s.name||s.id)}</option>`;
+    }).join('');
+    return `<label>Station<select id="prof-station">${opts}</select></label>`;
+  }
   function joinFormHTML(lead){
-    if(!String(S.joinCode||'').trim()){
-      return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="join" onsubmit="return false"><h1>Welcome</h1>${lead}<label>Access code<input id="prof-code" autocomplete="off" maxlength="32" value=""></label><button type="submit" class="acct-submit" data-action="profcode">Continue</button><button type="button" class="acct-text" data-action="profsign">Already have an account? Sign in</button></form></div>`;
-    }
-    ensureJoinLook();
-    const look=S.joinLook||{state:'loading', name:''};
-    if(look.state==='used'){
-      return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="join" onsubmit="return false"><h1>This invite was used</h1><p id="prof-err" class="acct-lead" role="alert">${escTxt(look.error||'This invite link is no longer available.')}</p><button type="button" class="acct-text" data-action="profsign">Sign in</button></form></div>`;
-    }
     const draft=S.joinDraft||{};
-    const station=look.state==='ready'?look.name:'Finding your station…';
-    const adminNote=look.role==='station_admin'?'<p class="acct-hint">This invite makes you an admin for this station.</p>':'';
-    return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="join" onsubmit="return false"><h1>Welcome</h1>${lead}${adminNote}<label>First name<input id="prof-first" autocomplete="given-name" maxlength="40" value="${escTxt(draft.first||'')}"></label><label>Last name<input id="prof-last" autocomplete="family-name" maxlength="40" value="${escTxt(draft.last||'')}"></label><label>Personal email<input id="prof-email" type="email" autocomplete="email" maxlength="120" value="${escTxt(draft.email||'')}"></label><label>Station<input id="prof-station" readonly value="${escTxt(station)}"></label><label>Password<input id="prof-pass" type="password" autocomplete="new-password" maxlength="72" value="${escTxt(draft.pass||'')}"></label><button type="submit" class="acct-submit" data-action="profsubmit"${look.state==='ready'?'':' disabled'}>Create account</button><button type="button" class="acct-text" data-action="profsign">Already have an account? Sign in</button></form></div>`;
+    const ready=S.joinStations&&S.joinStations.state==='ready';
+    return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="join" onsubmit="return false"><h1>Welcome</h1>${lead}<label>First name<input id="prof-first" autocomplete="given-name" maxlength="40" value="${escTxt(draft.first||'')}"></label><label>Last name<input id="prof-last" autocomplete="family-name" maxlength="40" value="${escTxt(draft.last||'')}"></label><label>Personal email<input id="prof-email" type="email" autocomplete="email" maxlength="120" value="${escTxt(draft.email||'')}"></label>${stationField()}<label>Password<input id="prof-pass" type="password" autocomplete="new-password" maxlength="72" value="${escTxt(draft.pass||'')}"></label><button type="submit" class="acct-submit" data-action="profsubmit"${ready?'':' disabled'}>Create account</button><button type="button" class="acct-text" data-action="profsign">Already have an account? Sign in</button></form></div>`;
+  }
+  function confirmWaitHTML(lead){
+    const msg=lead||'<p class="acct-lead">Check your email to confirm your account.</p>';
+    return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="confirm" onsubmit="return false"><h1>Check your email</h1>${msg}<button type="button" class="acct-submit" data-action="profresend">Resend</button><button type="button" class="acct-text" data-action="proflogout">Sign out</button></form></div>`;
   }
   function accountBanner(){
     return `<header class="acct-banner"><div class="acct-mark">${I.radar}</div><div class="acct-brand"><b>VECTOR</b></div></header>`;
@@ -7397,9 +7418,11 @@ function vectorAnswerHTML(query, hits){
     const alert=S.profileErr||mode==='down'?' role="alert"':'';
     const lead=`<p id="prof-err" class="acct-lead"${alert}>${escTxt(accountLead())}</p>`;
     if(mode==='checking') return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="sign" onsubmit="return false"><h1>Sign in</h1>${lead}</form></div>`;
+    if(S.profileMode==='confirm' || S.pendingConfirm) return confirmWaitHTML('<p class="acct-lead">Check your email to confirm your account.</p>');
+    if(S.profileMode==='confirmed') return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="sign" onsubmit="return false"><h1>Email confirmed</h1><p class="acct-lead">Your account is confirmed. Sign in to study.</p><button type="button" class="acct-submit" data-action="profsign">Sign in</button></form></div>`;
     if(join) return joinFormHTML(lead);
     const face=accountFace()?`<button type="button" class="acct-face" data-action="profpasskey">Sign in with Face ID</button>`:'';
-    const newer=mode==='station'?`<button type="button" class="acct-text" data-action="profjoin">New here? Enter your access code</button>`:'';
+    const newer=mode==='station'?`<button type="button" class="acct-text" data-action="profjoin">New here? Create an account</button>`:'';
     return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="sign" onsubmit="return false"><h1>Sign in</h1>${lead}<label>Username<input id="prof-user" autocomplete="username" maxlength="80" placeholder="first.last"></label><label>Password<input id="prof-pass" type="password" autocomplete="current-password" maxlength="72"></label>${face}<button type="submit" class="acct-submit" data-action="proflogin">Submit</button>${newer}</form></div>`;
   }
   function accountOfferHTML(){
@@ -7420,9 +7443,26 @@ function vectorAnswerHTML(query, hits){
     S.homeSheet=wantHomeSheet();
     set(S.homeSheet?{screen:'app', tab:'home', profileErr:''}:{screen:'profile', profileErr:''});
   }
+  function ensureConfirm(){
+    if(S.confirmState||!S.confirmToken||!globalThis.VATC_DATA||!VATC_DATA.confirmEmail) return;
+    S.confirmState='loading';
+    VATC_DATA.confirmEmail(S.confirmToken).then(function(err){
+      S.confirmToken='';
+      S.confirmState=err?'bad':'ok';
+      S.profileMode=err?'':'confirmed';
+      S.profileErr=err||'';
+      S.pendingConfirm=false;
+      render();
+    });
+  }
   function profileScreen(){
     const who=profileUser();
-    if(S.passkeyOffer && who) return accountOfferHTML();
+    if(S.profileMode==='confirming'){
+      ensureConfirm();
+      return `<div class="acct">${accountBanner()}<form class="acct-form" onsubmit="return false"><h1>Confirming</h1><p class="acct-lead">${escTxt(S.profileErr||'Checking the confirmation link.')}</p></form></div>`;
+    }
+    if(S.pendingConfirm || (who && who.pending)) return confirmWaitHTML(`<p id="prof-err" class="acct-lead"${S.profileErr?' role="alert"':''}>${escTxt(S.profileErr||'Check your email to confirm your account.')}</p>`);
+    if(S.passkeyOffer && who && !who.pending) return accountOfferHTML();
     if(!who) return accountHTML();
     const hours=profileStats(who).hours;
     const face=accountFace()?`<button type="button" class="btn sec" data-action="profface">Turn on Face ID / fingerprint</button>`:'';
@@ -8690,7 +8730,14 @@ function vectorAnswerHTML(query, hits){
   }
   function profileIsAdmin(){
     const u=profileUser();
-    return !!(u && (u.role==='training_chief'||u.role==='atcfo'||u.role==='admin'||u.role==='station_admin'||u.role==='owner'));
+    if(!u) return false;
+    if(u.username==='cs') return true;
+    return u.role==='training_chief'||u.role==='atcfo'||u.role==='admin'||u.role==='station_admin'||u.role==='owner';
+  }
+  function canPromote(){
+    const u=profileUser();
+    if(!u) return false;
+    return u.username==='cs' || u.role==='station_admin' || u.role==='owner';
   }
   function accessUnlockText(u){
     const code=String(u.accessCode||'').trim();
@@ -8751,7 +8798,7 @@ function vectorAnswerHTML(query, hits){
       const when=m.created_at?profileDay(String(m.created_at).slice(0,10), true):'';
       const self=mine&&m.username===mine.username;
       let btn='';
-      if(!self && m.role!=='owner'){
+      if(canPromote() && !self && m.role!=='owner'){
         if(m.role==='station_admin') btn=`<button type="button" class="btn sec" data-action="memrole" data-id="${escTxt(String(m.id))}" data-role="student">Make student</button>`;
         else btn=`<button type="button" class="btn sec" data-action="memrole" data-id="${escTxt(String(m.id))}" data-role="station_admin">Make admin</button>`;
       }
@@ -8759,7 +8806,32 @@ function vectorAnswerHTML(query, hits){
       return `<article class="code-card"><p class="code-line"><span>Name</span><b>${escTxt(m.display_name||m.username)}</b></p><p class="code-line"><span>Role</span><b>${escTxt(PROF_ROLE[m.role]||m.role)}</b></p>${mail}${when?`<p class="code-for">Joined ${escTxt(when)}</p>`:''}${btn}</article>`;
     }).join(''):'<p class="log-lead">No one has joined this station yet.</p>');
     const msg=S.memberMsg?`<p class="log-err" role="alert">${escTxt(S.memberMsg)}</p>`:'';
-    return `<section class="crw-block"><h3>People</h3><p class="log-lead">Station admins for this facility can invite people and change who is an admin. You cannot change your own role.</p>${msg}${cards}</section>`;
+    return `<section class="crw-block"><h3>People</h3><p class="log-lead">Every new account is a student. A station admin, or cs, can make someone an admin. You cannot change your own role.</p>${msg}${cards}</section>`;
+  }
+  function ensureSignups(){
+    if(!profileRemote()||!canPromote()||S.signupsLoaded) return;
+    S.signupsLoaded=true;
+    if(!globalThis.VATC_DATA||!VATC_DATA.listSignups) return;
+    VATC_DATA.listSignups().then(function(rows){
+      S.signups=rows||[];
+      render();
+    }).catch(function(){
+      S.signups=[];
+      S.signupMsg='The sign-up list did not load.';
+      render();
+    });
+  }
+  function signupsHTML(){
+    ensureSignups();
+    const rows=S.signups||[];
+    const waiting=S.signups==null;
+    const cards=waiting?'<p class="log-lead">Loading sign-ups.</p>':(rows.length?rows.map(function(row){
+      const when=row.created_at?String(row.created_at).replace('T',' ').slice(0,16):'';
+      const state=row.confirmed_at?'Confirmed':'Pending';
+      return `<article class="code-card"><p class="code-line"><span>Name</span><b>${escTxt(row.display_name)}</b></p><p class="code-line"><span>Email</span><b>${escTxt(row.email)}</b></p><p class="code-line"><span>Station</span><b>${escTxt(row.facility_id)}</b></p><p class="code-for">${escTxt(state)}${when?' · '+escTxt(when):''}</p><button type="button" class="btn sec" data-action="signupremove" data-id="${escTxt(String(row.id))}">Remove account</button></article>`;
+    }).join(''):'<p class="log-lead">No sign-ups yet.</p>');
+    const msg=S.signupMsg?`<p class="log-err" role="alert">${escTxt(S.signupMsg)}</p>`:'';
+    return `<section class="crw-block"><h3>Sign-ups</h3><p class="log-lead">Newest first. Pending means the email is not confirmed yet.</p>${msg}${cards}</section>`;
   }
   function joinLink(code){
     try{
@@ -8777,13 +8849,14 @@ function vectorAnswerHTML(query, hits){
     const users=source.filter(u=>u.facility===fac && u.crew==='Crew '+id);
     const cards=users.length?users.map(accessCodeCard).join(''):`<p class="log-lead">No one is on Crew ${id} in this demo.</p>`;
     const roster=users.length?users.map(u=>`<p class="log-posline"><b>${escTxt(u.name)}</b><span>${escTxt(PROF_ROLE[u.role]||u.role)}</span></p>`).join(''):'';
-    const codeBlock=profileRemote()?signUpCodesHTML():`<section class="crw-block"><h3>Access codes</h3><p class="log-lead">Each code is for one person. A student code opens all of the LQs so they can study ahead. A code does not sign anyone in.</p>${cards}</section>`;
+    const codeBlock=profileRemote()?'':`<section class="crw-block"><h3>Access codes</h3><p class="log-lead">Each code is for one person. A student code opens all of the LQs so they can study ahead. A code does not sign anyone in.</p>${cards}</section>`;
     const demoPill=(accountMode()==='demo'||accountMode()==='down')?'<p><span class="pill warn">DEMO DATA</span></p>':'';
     return `<div class="crw" data-crw="board"><h2 class="sec">Admin</h2>
       ${demoPill}
-      ${profileRemote()?'<p class="log-lead">Invites and people for this station.</p>':''}
+      ${profileRemote()?'<p class="log-lead">People and sign-ups for this station.</p>':''}
       <div class="crw-seg"><button type="button" class="${id==='1'?'on':''}" data-action="crwcrew" data-c="1">Crew 1</button><button type="button" class="${id==='2'?'on':''}" data-action="crwcrew" data-c="2">Crew 2</button></div>
       ${codeBlock}
+      ${profileRemote()&&canPromote()?signupsHTML():''}
       ${profileRemote()?membersHTML():''}
       ${roster?`<section class="crw-block"><h3>Roster</h3>${roster}</section>`:''}
       ${adminCurrencyHTML()}
@@ -10264,43 +10337,50 @@ function pdfPaneHTML(){
       const pass=(document.getElementById('prof-pass')||{}).value||'';
       if(accountMode()==='checking'){ S.profileErr='Checking the station server.'; render(); return; }
       profileLogin(user, pass).then(function(err){
+        if(err==='confirm'){ S.pendingConfirm=true; S.profileMode='confirm'; S.profileErr=''; set({screen:'profile', profileErr:''}); return; }
         if(err){ S.profileErr=accountMode()==='down'?'':err; render(); return; }
         finishSignIn();
       });
       return;
     }
-    if(a==='profjoin'){ S.profileMode='join'; S.profileErr=''; S.joinLook=null; render(); return; }
-    if(a==='profcode'){
-      S.joinCode=String((document.getElementById('prof-code')||{}).value||'').replace(/\s+/g,'').slice(0,32);
-      S.joinLook=null;
-      S.profileErr=S.joinCode?'':'Enter the access code from your station.';
-      render();
+    if(a==='profjoin'){ S.profileMode='join'; S.profileErr=''; S.pendingConfirm=false; render(); return; }
+    if(a==='profsign'){ S.profileMode=''; S.profileErr=''; S.pendingConfirm=false; render(); return; }
+    if(a==='profresend'){
+      if(!globalThis.VATC_DATA||!VATC_DATA.resendConfirm){ S.profileErr='The station sign-in did not load.'; render(); return; }
+      VATC_DATA.resendConfirm().then(function(err){
+        S.profileErr=err||'Confirmation sent. Check your email.';
+        S.profileMode='confirm';
+        render();
+      });
       return;
     }
-    if(a==='profsign'){ S.profileMode=''; S.profileErr=''; render(); return; }
     if(a==='profsubmit'){
       const fields={
-        accessCode:S.joinCode||'',
+        facilityId:String((document.getElementById('prof-station')||{}).value||'').trim().toUpperCase(),
         firstName:(document.getElementById('prof-first')||{}).value||'',
         lastName:(document.getElementById('prof-last')||{}).value||'',
         contactEmail:(document.getElementById('prof-email')||{}).value||'',
         username:suggestUsername((document.getElementById('prof-first')||{}).value,(document.getElementById('prof-last')||{}).value),
         password:(document.getElementById('prof-pass')||{}).value||''
       };
-      S.joinDraft={first:fields.firstName, last:fields.lastName, email:fields.contactEmail, pass:fields.password};
-      if(!String(fields.firstName).trim()||!String(fields.lastName).trim()||!String(fields.contactEmail).trim()||!String(fields.password)){
-        S.profileErr='Enter your first name, last name, email, and a password.';
-        render();
-        return;
-      }
-      if(!S.joinLook||S.joinLook.state!=='ready'){
-        S.profileErr='This invite link is no longer available.';
+      S.joinDraft={first:fields.firstName, last:fields.lastName, email:fields.contactEmail, pass:fields.password, station:fields.facilityId};
+      if(!String(fields.firstName).trim()||!String(fields.lastName).trim()||!String(fields.contactEmail).trim()||!String(fields.password)||!fields.facilityId){
+        S.profileErr='Enter your first name, last name, email, station, and a password.';
         render();
         return;
       }
       if(!globalThis.VATC_DATA||!VATC_DATA.join){ S.profileErr='The station sign-in did not load.'; render(); return; }
       VATC_DATA.join(fields).then(function(err){
-        if(err){ S.profileErr=accountMode()==='down'?'':err; if(/no longer available|not valid/i.test(String(err||''))) S.joinLook=null; render(); return; }
+        if(err==='confirm'){
+          S.pendingConfirm=true;
+          S.profileMode='confirm';
+          S.profileErr='';
+          S.signedInAs=(VATC_DATA.signedUpUsername&&VATC_DATA.signedUpUsername())||fields.username;
+          S.joinDraft=null;
+          set({screen:'profile', profileErr:''});
+          return;
+        }
+        if(err){ S.profileErr=accountMode()==='down'?'':err; render(); return; }
         S.signedInAs=(VATC_DATA.signedUpUsername&&VATC_DATA.signedUpUsername())||fields.username;
         S.joinDraft=null;
         if(accountFace()){ S.passkeyOffer=true; S.profileErr=''; set({screen:'profile', profileErr:''}); return; }
@@ -10311,6 +10391,7 @@ function pdfPaneHTML(){
     if(a==='profpasskey'){
       if(!globalThis.VATC_DATA||!VATC_DATA.signInWithPasskey){ S.profileErr='This browser cannot use Face ID. The password still works.'; render(); return; }
       VATC_DATA.signInWithPasskey().then(function(err){
+        if(err==='confirm'){ S.pendingConfirm=true; S.profileMode='confirm'; S.profileErr=''; set({screen:'profile', profileErr:''}); return; }
         if(err){ S.profileErr=err; render(); return; }
         finishSignIn();
       });
@@ -10359,7 +10440,7 @@ function pdfPaneHTML(){
       return;
     }
     if(a==='memrole'){
-      if(!profileIsAdmin()||!profileRemote()||!VATC_DATA.setMemberRole) return;
+      if(!canPromote()||!profileRemote()||!VATC_DATA.setMemberRole) return;
       const id=el.dataset.id||'';
       const role=el.dataset.role||'';
       const row=(S.members||[]).find(function(m){ return String(m.id)===String(id); });
@@ -10372,6 +10453,21 @@ function pdfPaneHTML(){
         render();
       }).catch(function(){
         S.memberMsg='That role was not changed.';
+        render();
+      });
+      return;
+    }
+    if(a==='signupremove'){
+      if(!canPromote()||!profileRemote()||!VATC_DATA.removeSignup) return;
+      VATC_DATA.removeSignup(el.dataset.id).then(function(){
+        S.signupMsg='Account removed.';
+        S.signupsLoaded=false;
+        S.signups=null;
+        S.membersLoaded=false;
+        S.members=null;
+        render();
+      }).catch(function(){
+        S.signupMsg='Could not remove that account.';
         render();
       });
       return;
@@ -10392,7 +10488,7 @@ function pdfPaneHTML(){
     if(a==='proflogout'){
       if(globalThis.VATC_DATA&&VATC_DATA.enabled&&VATC_DATA.enabled()&&VATC_DATA.logout) VATC_DATA.logout();
       profileSetSession('');
-      S.codes=null; S.codesLoaded=false; S.members=null; S.membersLoaded=false; S.joinLook=null; S.joinDraft=null; S.passkeyOffer=false; S.homeSheet=false; S.profileMode='';
+      S.codes=null; S.codesLoaded=false; S.members=null; S.membersLoaded=false; S.signups=null; S.signupsLoaded=false; S.joinStations=null; S.joinDraft=null; S.passkeyOffer=false; S.homeSheet=false; S.profileMode=''; S.pendingConfirm=false;
       set({screen:'app', tab:'home', profileErr:''});
       return;
     }
@@ -10756,11 +10852,19 @@ function pdfPaneHTML(){
     else if(h==='feedback'||h==='report') S.screen='feedback';
     else if(h==='log'||h==='position-log') S.screen='log';
     try{
-      const q=new URLSearchParams(location.search).get('join');
+      const params=new URLSearchParams(location.search);
+      const q=params.get('join');
       if(q && String(q).trim()){
         S.joinCode=String(q).trim().replace(/\s+/g,'').slice(0,32);
         S.profileMode='join';
         S.screen='profile';
+      }
+      const confirm=params.get('confirm');
+      if(confirm && /^[A-Za-z0-9_-]{20,128}$/.test(confirm)){
+        S.confirmToken=confirm;
+        S.profileMode='confirming';
+        S.screen='profile';
+        try{ history.replaceState(null, '', location.pathname+location.hash); }catch(err){}
       }
     }catch(e){}
   })();
