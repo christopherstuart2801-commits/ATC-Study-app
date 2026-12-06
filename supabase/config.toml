@@ -8,3 +8,6 @@ verify_jwt = false
 
 [functions.passkey]
 verify_jwt = false
+
+[functions.signup-admin]
+verify_jwt = true

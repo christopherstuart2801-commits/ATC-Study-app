@@ -85,6 +85,7 @@ const fake = {
           display_name: 'Cpl Stuart (Demo)',
           facility_id: 'KNFG',
           role: 'student',
+          email_confirmed_at: '2026-01-01T00:00:00Z',
           facilities: { item_prefix: 'NFG', name: 'MCAS Camp Pendleton' },
           facility_crews: { name: 'Crew 1' }
         }],
@@ -159,7 +160,7 @@ const fake = {
     }
   };
   const joinErr = await api.join({
-    accessCode: 'PENDLETON',
+    facilityId: 'KNFG',
     firstName: 'Ada',
     lastName: 'Ortiz',
     contactEmail: 'ada@example.com',
@@ -168,7 +169,9 @@ const fake = {
   });
   assert.equal(joinErr, '');
   assert.equal(joined.name, 'join');
+  assert.equal(joined.body.facilityId, 'KNFG');
   assert.equal(joined.body.firstName, 'Ada');
+  assert.equal(Object.prototype.hasOwnProperty.call(joined.body, 'role'), false);
   assert.equal(seen.email, 'ada.ortiz2@users.vector.invalid');
   assert.equal(api.signedUpUsername(), 'ada.ortiz2');
   assert.equal(joined.body.preview, undefined);
@@ -213,7 +216,7 @@ const fake = {
   fake.functions.invoke = async function () {
     return { data: null, error: { message: 'not found', status: 404, name: 'FunctionsHttpError' } };
   };
-  assert.equal(await api.join({ accessCode: 'PENDLETON', displayName: 'Cpl Ada', username: 'ada', password: secret }), 'The station could not complete that request.');
+  assert.equal(await api.join({ facilityId: 'KNFG', displayName: 'Cpl Ada', username: 'ada', password: secret }), 'The station could not complete that request.');
   assert.equal(api.reachable(), true);
   assert.equal(api.unreachable(), false);
   console.log('data-api checks passed');

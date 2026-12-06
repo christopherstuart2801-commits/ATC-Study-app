@@ -116,6 +116,23 @@ test('welcome note names the person and the home-screen steps', () => {
   assert.match(letter.text, /Add to Home Screen/);
   assert.match(letter.text, /Add to Home screen or Install app/);
   assert.match(letter.html, /Open VECTOR/);
+  const pending = welcomeLetter({
+    firstName: 'Ada',
+    stationName: 'KNFG',
+    username: 'ada.ortiz',
+    appUrl: 'https://vectoratc.dev/',
+    confirmUrl: 'https://vectoratc.dev/?confirm=abcDEF_123'
+  });
+  assert.match(pending.text, /https:\/\/vectoratc\.dev\/\?confirm=abcDEF_123/);
+  assert.match(pending.text, /24 hours/);
+  assert.match(pending.html, /Confirm your email/);
+  const junk = welcomeLetter({
+    firstName: 'Ada',
+    stationName: 'KNFG',
+    username: 'ada.ortiz',
+    confirmUrl: 'javascript:alert(1)'
+  });
+  assert.equal(junk.text.includes('javascript:'), false);
   assert.equal(sameSecret('same-secret', 'same-secret'), true);
   assert.equal(sameSecret('same-secret', 'other-secret'), false);
 });

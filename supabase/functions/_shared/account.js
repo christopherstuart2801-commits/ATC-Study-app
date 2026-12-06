@@ -55,14 +55,14 @@ function validPersonName(value) {
 
 function validateJoin(body) {
   const src = body && typeof body === 'object' ? body : {};
-  const accessCode = String(src.accessCode || '').replace(/\s+/g, '').toUpperCase();
+  const facilityId = String(src.facilityId || '').trim().toUpperCase();
   const firstName = cleanName(src.firstName);
   const lastName = cleanName(src.lastName);
   const contactEmail = String(src.contactEmail || '').trim().toLowerCase();
   const password = String(src.password || '');
 
-  if (!/^[A-Z0-9]{6,12}$/.test(accessCode)) {
-    return { ok: false, error: 'Enter the access code from your station.' };
+  if (!/^[A-Z0-9]{3,4}$/.test(facilityId)) {
+    return { ok: false, error: 'Choose a station.' };
   }
   if (!validPersonName(firstName) || !validPersonName(lastName)) {
     return { ok: false, error: 'Enter your first and last name.' };
@@ -80,7 +80,7 @@ function validateJoin(body) {
   return {
     ok: true,
     fields: {
-      accessCode: accessCode,
+      facilityId: facilityId,
       firstName: firstName,
       lastName: lastName,
       displayName: firstName + ' ' + lastName,
