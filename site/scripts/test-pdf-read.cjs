@@ -36,6 +36,30 @@ assert.ok(px * 1000 * px * 1400 <= 2800000 + 1);
 assert.equal(R.nextZoom(1), R.TAP_ZOOM);
 assert.equal(R.nextZoom(2.5), 1);
 
+const pageH = 1000;
+const prevPage = [
+  { str: '2-1-16', top: 40 },
+  { str: 'GENERAL', top: 40 },
+  { str: 'Some general rule text', top: 80 },
+  { str: '2-1-25', top: 860 },
+  { str: 'WHEELS DOWN CHECK', top: 860 },
+  { str: '2-1-16 General', top: 960 }
+];
+const nextPage = [
+  { str: '1.', top: 40 },
+  { str: 'To aircraft conducting ASR, PAR', top: 40 },
+  { str: 'see 2-1-25 wheels down check', top: 200 }
+];
+const heading = R.headingRel(prevPage, '2-1-25', 'Wheels Down Check', pageH);
+assert.ok(heading && Math.abs(heading.rel - 0.86) < 0.01);
+assert.equal(R.headingRel(nextPage, '2-1-25', 'Wheels Down Check', pageH), null);
+const pageHeights = [1000, 1000];
+const landed = R.landingY(1, heading.rel, pageHeights, 8, 12);
+assert.ok(-landed > 840 && -landed < 860);
+assert.ok(-landed < 960);
+const pageTop = R.landingY(2, 0, pageHeights, 8, 12);
+assert.equal(-pageTop, 1008);
+
 const aspects = [1.3, 1.3];
 const fit = R.worldFitH(400, aspects, 400 * 0.018);
 const anchor = R.captureAnchor(-100, -400, 400, 800, 2, fit);

@@ -494,9 +494,17 @@
 #vatc .pdfbox{ min-width:0; }
 #vatc .pdfstage{ background:#070d0c; overflow:auto; max-height:72vh; min-width:0; }
 #vatc .pdfbox.learn-cite{ border:0; border-radius:0; background:transparent; overflow:visible; }
+#vatc .scrollmain.learn-read{ display:flex; flex-direction:column; overflow:hidden; }
+#vatc .scrollmain.learn-read .body{ flex:1; min-height:0; display:flex; flex-direction:column; padding:0; overflow:hidden; }
+#vatc .pdfbox.learn-cite{ flex:1; min-height:0; display:flex; flex-direction:column; margin:0; }
+#vatc .pdfbox.learn-cite .citestep{
+  flex:none; margin:0; border-radius:0; border-left:0; border-right:0; padding:6px 8px; gap:6px;
+}
+#vatc .pdfbox.learn-cite .citestep-lab{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+#vatc .pdfbox.learn-cite .pdfbar{ flex:none; }
 #vatc .pdfbox.learn-cite .pdfstage.learn-stage{
-  position:relative; overflow:hidden; max-height:none; min-height:70dvh;
-  margin-left:-18px; margin-right:-18px; width:calc(100% + 36px); max-width:none;
+  position:relative; overflow:hidden; flex:1 1 auto; min-height:0; height:auto;
+  margin:0; width:100%; max-width:none;
   background:#111; touch-action:none; overscroll-behavior:contain;
 }
 #vatc .pdfbox.learn-cite .pdfsheet{ box-shadow:0 16px 40px rgba(0,0,0,.35); }
@@ -529,7 +537,7 @@
 @media (max-width:640px){
   #vatc .pdfsrcnote{ font-size:14px; padding:10px 12px; }
   #vatc .pdfbar .btn-ghost, #vatc .pdfbar .btn-back{ min-height:40px; }
-  #vatc .pdfbox.learn-cite .pdfstage.learn-stage{ margin-left:-12px; margin-right:-12px; width:calc(100% + 24px); }
+  #vatc .pdfbox.learn-cite .pdfstage.learn-stage{ margin:0; width:100%; }
 }
 #vatc .learn-stage .pdfread-world{ position:absolute; left:0; top:0; transform-origin:0 0; will-change:transform; }
 #vatc .learn-stage .pdfread-page{ position:relative; background:#fff; }
@@ -9858,9 +9866,15 @@ function pdfPaneHTML(){
       maybeReadableZoom(stage, spans);
     });
   }
+  function citeHeading(){
+    const head=S.pubHl&&S.pubHl.heading;
+    if(head) return head;
+    const lab=String(S.pubCiteLab||'');
+    const cut=lab.split('·');
+    return (cut.length>1?cut.slice(1).join('·'):'').trim();
+  }
   async function paintReaderText(num, textDiv, cssVp){
-    const hl=S.pubHl;
-    if(!hl || num!==hl.page || !textDiv || !window.pdfjsLib || !window.pdfjsLib.renderTextLayer || !pdfDoc) return null;
+    if(!textDiv || !window.pdfjsLib || !window.pdfjsLib.renderTextLayer || !pdfDoc) return null;
     textDiv.textContent='';
     textDiv.style.setProperty('--scale-factor', String(cssVp.scale));
     let tc;
@@ -9873,19 +9887,40 @@ function pdfPaneHTML(){
     }catch(_){ return null; }
     const textItems=(tc.items||[]).filter(it=>it && it.str!=null);
     const divs=task._textDivs||[];
-    if(divs.length!==textItems.length) return null;
-    const match=matchSourceSpans(textItems, {sec:hl.sec, heading:hl.heading, phrase:hl.phrase, needles:hl.needles});
-    if(!match || match.status!=='hit') return null;
-    const ul=new Set(match.underline||[]);
-    match.items.forEach(i=>{
-      const sp=divs[i];
-      if(!sp || !sp.classList) return;
-      sp.classList.add('src-hl');
-      sp.classList.add('src-flash');
-      if(ul.has(i)) sp.classList.add('src-ul');
+    const hl=S.pubHl;
+    if(hl && divs.length===textItems.length){
+      const match=matchSourceSpans(textItems, {sec:hl.sec, heading:hl.heading, phrase:hl.phrase, needles:hl.needles});
+      if(match && match.status==='hit'){
+        const ul=new Set(match.underline||[]);
+        match.items.forEach(i=>{
+          const sp=divs[i];
+          if(!sp || !sp.classList) return;
+          sp.classList.add('src-hl');
+          sp.classList.add('src-flash');
+          if(ul.has(i)) sp.classList.add('src-ul');
+        });
+      }
+    }
+    const root=textDiv.getBoundingClientRect();
+    const spans=textDiv.querySelectorAll('span');
+    const items=[];
+    spans.forEach(sp=>{
+      const r=sp.getBoundingClientRect();
+      if(!(r.height>0)) return;
+      items.push({str:sp.textContent||'', top:r.top-root.top});
     });
-    const spans=match.items.map(i=>divs[i]).filter(sp=>sp&&sp.getBoundingClientRect);
-    return sourceBand(spans);
+    const pageH=root.height||cssVp.height||0;
+    const sec=(hl&&hl.sec)||S.pubCiteSec||'';
+    const hit=globalThis.VATC_PDFREAD&&VATC_PDFREAD.headingRel(items, sec, citeHeading(), pageH);
+    if(!hit) return null;
+    spans.forEach(sp=>{
+      const r=sp.getBoundingClientRect();
+      if(Math.abs((r.top-root.top)-hit.top)<8){
+        sp.classList.add('src-hl');
+        sp.classList.add('src-flash');
+      }
+    });
+    return {rel:hit.rel, top:hit.top};
   }
   async function bindPdf(){
     paintStudyMarks();
@@ -10075,8 +10110,9 @@ function pdfPaneHTML(){
     if(S.tab==='home')inner=homeView(); else if(S.tab==='ask')inner=askView(); else if(S.tab==='learn'||S.tab==='train')inner=learnView();
     else if(S.tab==='reference')inner=refView();
     else if(S.tab==='admin'||S.tab==='crew') inner=profileIsAdmin()?adminCrewHTML():homeView();
-    const track=(S.tab==='home'||S.tab==='crew'||S.tab==='admin')?'':trackbar();
-    return `<div class="stickhead">${topbar()}${tabs()}</div><div class="scrollmain" ${studyPanelAttrs()}>${track}<div class="body">${inner}</div>${statusbar()}</div>`+(S.source!=null?modal():''); }
+    const learnRead=(S.tab==='learn'||S.tab==='train') && S.pub && S.learnReturn;
+    const track=(learnRead||S.tab==='home'||S.tab==='crew'||S.tab==='admin')?'':trackbar();
+    return `<div class="stickhead">${topbar()}${tabs()}</div><div class="scrollmain${learnRead?' learn-read':''}" ${studyPanelAttrs()}>${track}<div class="body">${inner}</div>${learnRead?'':statusbar()}</div>`+(S.source!=null?modal():''); }
 
   function doAsk(){
     const inp=document.getElementById('reflk')||document.getElementById('askq');

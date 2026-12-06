@@ -112,6 +112,62 @@
     return Math.abs((scale || 1) - 1) < 0.08 ? TAP_ZOOM : 1;
   }
 
+  function normWords(value) {
+    return String(value || '').toUpperCase().replace(/[\u2010-\u2015]/g, '-').replace(/[^A-Z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  /* Heading line: the paragraph number at the start, plus title words.
+     A footer or a mid-sentence cross-reference does not count. */
+  function headingRel(items, sec, title, pageHeight) {
+    if (!items || !items.length || !(pageHeight > 0)) return null;
+    var secN = normWords(sec).replace(/ /g, '');
+    if (!secN) return null;
+    var titleWords = normWords(title).split(' ').filter(function (w) { return w.length > 2; });
+    var groups = [];
+    items.forEach(function (it) {
+      var top = Number(it.top) || 0;
+      var found = null;
+      var i;
+      for (i = 0; i < groups.length; i++) {
+        if (Math.abs(groups[i].top - top) < 4) { found = groups[i]; break; }
+      }
+      if (!found) groups.push({ top: top, strs: [String(it.str || '')] });
+      else found.strs.push(String(it.str || ''));
+    });
+    groups.sort(function (a, b) { return a.top - b.top; });
+    function score(line) {
+      var compact = line.replace(/ /g, '');
+      if (compact.indexOf(secN) !== 0) return 0;
+      if (!titleWords.length) return 1;
+      var hits = 0;
+      titleWords.forEach(function (w) { if (line.indexOf(w) >= 0) hits++; });
+      return hits;
+    }
+    var best = null;
+    var i;
+    for (i = 0; i < groups.length; i++) {
+      var line = normWords(groups[i].strs.join(' '));
+      var hits = score(line);
+      if (!hits && i + 1 < groups.length && normWords(groups[i].strs.join(' ')).replace(/ /g, '') === secN) {
+        hits = score(normWords(groups[i].strs.join(' ') + ' ' + groups[i + 1].strs.join(' ')));
+      }
+      var need = titleWords.length >= 2 ? 2 : (titleWords.length ? 1 : 1);
+      if (hits >= need && (!best || groups[i].top < best.top)) best = groups[i];
+    }
+    if (!best) return null;
+    return { rel: Math.max(0, Math.min(1, best.top / pageHeight)), top: best.top };
+  }
+
+  /* Screen translate that puts the heading margin px below the window top.
+     A heading at the top of a page does not pull the previous page into view. */
+  function landingY(page, rel, heights, gap, margin) {
+    var top = offsetForPage(page, heights, gap);
+    var h = heights[page - 1] || 0;
+    var into = Math.max(0, rel || 0) * h;
+    var inset = Math.min(Math.max(0, margin || 0), into);
+    return -(top + into - inset);
+  }
+
   var api = {
     MIN_SCALE: MIN_SCALE,
     MAX_SCALE: MAX_SCALE,
@@ -128,6 +184,8 @@
     captureAnchor: captureAnchor,
     restoreAfterResize: restoreAfterResize,
     nextZoom: nextZoom,
+    headingRel: headingRel,
+    landingY: landingY,
     isOpen: function () { return !!live; },
     attach: attach,
     close: close,
@@ -155,10 +213,27 @@
     live = null;
   }
 
+  function applyLanding(state) {
+    if (!state.land || state.userMoved) return;
+    var sig = state.heights().join(',');
+    if (state.landSig && state.landSig !== sig && state.relanded) return;
+    if (state.landSig && state.landSig !== sig) state.relanded = true;
+    state.landSig = sig;
+    var margin = state.land.found ? 12 : 0;
+    var yFit = landingY(state.land.page, state.land.rel, state.heights(), state.gap(), margin / (state.scale || 1));
+    state.y = yFit * state.scale;
+    state.x = 0;
+    state.clampHard();
+  }
+
   function jump(page) {
     if (!live) return;
-    var fit = offsetForPage(page, live.heights(), live.gap());
-    live.y = -fit * live.scale;
+    live.userMoved = true;
+    live.land = { page: page, rel: 0, found: false };
+    var yFit = landingY(page, 0, live.heights(), live.gap(), 0);
+    live.y = yFit * live.scale;
+    live.x = 0;
+    live.clampHard();
     live.show();
     live.renderNear();
   }
@@ -214,6 +289,11 @@
       lastTap: null,
       samples: [],
       focusTried: false,
+      land: null,
+      landSig: '',
+      relanded: false,
+      userMoved: false,
+      asked: {},
       ready: false,
       hideTimer: 0,
       wheelTimer: 0,
@@ -323,11 +403,14 @@
     if (live !== state || !state.ready) return;
     var anchor = captureAnchor(state.x, state.y, state.viewW, state.viewH, state.scale, state.fitH());
     state.measure();
-    var pos = restoreAfterResize(anchor, state.viewW, state.viewH, state.scale, state.fitH());
-    state.x = pos.x;
-    state.y = pos.y;
     state.layout();
-    state.clampHard();
+    if (!state.userMoved && state.land) applyLanding(state);
+    else {
+      var pos = restoreAfterResize(anchor, state.viewW, state.viewH, state.scale, state.fitH());
+      state.x = pos.x;
+      state.y = pos.y;
+      state.clampHard();
+    }
     state.show();
     state.renderNear();
   }
@@ -352,10 +435,8 @@
     state.settled = 1;
     state.scale = 1;
     state.layout();
-    var fit = offsetForPage(target, state.heights(), state.gap());
-    state.y = -fit * state.scale;
-    state.x = 0;
-    state.clampHard();
+    state.land = { page: target, rel: 0, found: false };
+    applyLanding(state);
     state.show();
     state.ready = true;
     state.renderNear();
@@ -403,6 +484,7 @@
     if (Math.abs(aspect - state.aspects[index]) > 0.02) {
       state.aspects[index] = aspect;
       state.layout();
+      applyLanding(state);
       state.show();
     }
     var cssW = state.viewW * state.settled;
@@ -432,19 +514,25 @@
     if (live !== state || job !== slot.job) return;
     slot.drawn = state.settled;
     slot.task = null;
-    if (state.opts.onText && (index + 1) === (state.opts.page || 1) && !state.focusTried) {
-      state.focusTried = true;
+    var pageNum = index + 1;
+    var target = state.opts.page || 1;
+    if (state.opts.onText && !state.userMoved && (pageNum === target || pageNum === target - 1) && !state.asked[pageNum]) {
+      state.asked[pageNum] = true;
       try {
-        var band = await state.opts.onText(index + 1, textDiv, cssVp);
-        if (live === state && band && band.top != null) {
-          var slotRect = slot.el.getBoundingClientRect();
-          var rel = slotRect.height ? (band.top - slotRect.top) / slotRect.height : 0;
-          var fitTop = offsetForPage(index + 1, state.heights(), state.gap());
-          var cy = fitTop + rel * state.heights()[index];
-          state.y = state.viewH * 0.16 - cy * state.scale;
-          state.clampHard();
+        var found = await state.opts.onText(pageNum, textDiv, cssVp);
+        if (live !== state || state.userMoved) return;
+        if (found && found.rel != null) {
+          if (!state.land || !state.land.found || pageNum < state.land.page) {
+            state.land = { page: pageNum, rel: found.rel, found: true };
+            state.landSig = '';
+            state.relanded = false;
+            applyLanding(state);
+            state.show();
+          }
+        } else if (pageNum === target && !(state.land && state.land.found)) {
+          state.land = { page: target, rel: 0, found: false };
+          applyLanding(state);
           state.show();
-          state.renderNear();
         }
       } catch (err2) { /* the page still shows without a highlight */ }
     }
@@ -461,6 +549,7 @@
     view.addEventListener('wheel', function (e) {
       if (live !== state) return;
       e.preventDefault();
+      state.userMoved = true;
       if (e.ctrlKey || e.metaKey) {
         var rect = view.getBoundingClientRect();
         var vx = e.clientX - rect.left;
@@ -485,6 +574,7 @@
       stopMotion(state);
       state.moved = 0;
       state.panned = false;
+      if (state.pointers.size === 1 && (e.pointerType || 'mouse') !== 'touch') state.userMoved = true;
       if (state.pointers.size === 2) beginPinch(state);
       else state.mode = 'pan';
     });
@@ -504,12 +594,14 @@
         state.x = placed.x;
         state.y = placed.y;
         state.panned = true;
+        state.userMoved = true;
         state.samples.push({ t: performance.now(), x: state.x, y: state.y });
         if (state.samples.length > 6) state.samples.shift();
       } else if (state.mode === 'pan' && !touchFit) {
         state.x += dx;
         state.y += dy;
         state.panned = true;
+        state.userMoved = true;
         state.samples.push({ t: performance.now(), x: state.x, y: state.y });
         if (state.samples.length > 6) state.samples.shift();
       }
