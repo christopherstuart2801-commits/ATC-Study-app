@@ -4,7 +4,7 @@ import { buildDrafts } from '../src/drafts.js';
 import { chunkText, extractText } from '../src/extract.js';
 import { ATTESTATION, blockedMarker } from '../src/scan.js';
 import { buildMessages, chunksForFacility, quoteFound, verifyItem } from '../src/verify.js';
-import { welcomeLetter, sameSecret } from '../src/welcome.js';
+import { welcomeLetter, resetLetter, sameSecret } from '../src/welcome.js';
 import worker from '../src/index.js';
 
 const SOURCE = 'Ground Control coordinates runway crossings with Local Control before the aircraft moves.';
@@ -133,6 +133,16 @@ test('welcome note names the person and the home-screen steps', () => {
     confirmUrl: 'javascript:alert(1)'
   });
   assert.equal(junk.text.includes('javascript:'), false);
+  const reset = resetLetter({
+    firstName: 'Ada',
+    username: 'ada.ortiz',
+    resetUrl: 'https://vectoratc.dev/?reset=abcDEF_123'
+  });
+  assert.equal(reset.subject, 'Reset your VECTOR ATC password');
+  assert.match(reset.text, /You sign in as ada\.ortiz/);
+  assert.match(reset.text, /https:\/\/vectoratc\.dev\/\?reset=abcDEF_123/);
+  assert.match(reset.text, /1 hour/);
+  assert.equal(resetLetter({ username: 'ada.ortiz', resetUrl: 'javascript:alert(1)' }), null);
   assert.equal(sameSecret('same-secret', 'same-secret'), true);
   assert.equal(sameSecret('same-secret', 'other-secret'), false);
 });

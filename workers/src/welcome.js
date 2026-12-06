@@ -63,4 +63,37 @@ function sameSecret(a, b) {
   return diff === 0;
 }
 
-export { welcomeLetter, sameSecret, FROM };
+function resetLetter(input) {
+  const first = clean(input && input.firstName, 40) || 'there';
+  const username = clean(input && input.username, 80);
+  const resetUrl = /^https:\/\/[a-z0-9.-]+\/\?reset=[A-Za-z0-9_-]+$/i.test(String(input && input.resetUrl || ''))
+    ? String(input.resetUrl)
+    : '';
+  if (!resetUrl || !username) return null;
+  const subject = 'Reset your VECTOR ATC password';
+  const text = [
+    'Hello ' + first + ',',
+    '',
+    'A password reset was requested for your VECTOR ATC account.',
+    'You sign in as ' + username + '.',
+    '',
+    'Set a new password (this link works once, for 1 hour):',
+    resetUrl,
+    '',
+    'If you did not ask for this, you can ignore this note.',
+    '',
+    'VECTOR ATC'
+  ].join('\n');
+  const html = [
+    '<div style="font-family:Georgia,Times,serif;color:#1d1d1f;max-width:32rem;margin:0 auto;padding:24px">',
+    '<p style="font-size:28px;margin:0 0 12px">Hello ' + first + '</p>',
+    '<p>A password reset was requested for your VECTOR ATC account.</p>',
+    '<p>You sign in as <b>' + username + '</b>.</p>',
+    '<p><a href="' + resetUrl + '" style="display:inline-block;background:#1d1d1f;color:#fff;text-decoration:none;padding:12px 18px;border-radius:12px">Set a new password</a></p>',
+    '<p>This link works once, for 1 hour. If you did not ask for this, you can ignore this note.</p>',
+    '</div>'
+  ].join('');
+  return { from: FROM, subject: subject, text: text, html: html };
+}
+
+export { welcomeLetter, resetLetter, sameSecret, FROM };
