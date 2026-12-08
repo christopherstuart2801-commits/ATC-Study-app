@@ -1126,7 +1126,7 @@
 <script>
 (function(){
   const root=document.getElementById('app');
-  const APP_VER='0.8.60'; /* station-signup */
+  const APP_VER='0.8.61'; /* station-signup */
   const I={
     radar:'<svg viewBox="0 0 24 24" fill="none" stroke="#39f0a0" stroke-width="1.6"><path d="M19.07 4.93A10 10 0 1 0 22 12"/><path d="M12 12 19 5"/><circle cx="12" cy="12" r="1.6" fill="#39f0a0"/></svg>',
     home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',
@@ -4009,10 +4009,12 @@
     }
     const ban=citeBannerFromBook(resolved.book, opts.cite||'', opts.title||'');
     const sec=(info && info.sec)||'';
-    { const sm=document.querySelector('#vatc .scrollmain'); S.hitsScroll=(sm&&sm.scrollTop)||0; }
+    const keepAr=S.askReturn;
+    if(!keepAr){ const sm=document.querySelector('#vatc .scrollmain'); S.hitsScroll=(sm&&sm.scrollTop)||0; }
+    const ar=keepAr||{tab:(S.tab==='ask'||S.tab==='reference')?S.tab:'reference', scroll:S.hitsScroll||0, q:(S.tab==='ask'?(S.askDoneQ||S.refQ||''):(S.refQ||''))};
     // Mapped chapter/section page wins first; Find must not jump to early TOC/cover hits.
     resetCitePdfFind();
-    set({tab:(S.tab==='ask'||S.tab==='reference')?S.tab:'reference', pub, pubPage:page, pubQ:needle, pubGuessNote:guessNote, pubCiteLab:ban.lab, pubCiteQuote:ban.quote, pubPreferPage:page, pubCiteSec:sec, learnReturn:null});
+    set({tab:ar.tab||((S.tab==='ask'||S.tab==='reference')?S.tab:'reference'), pub, pubPage:page, pubQ:needle, pubGuessNote:guessNote, pubCiteLab:ban.lab, pubCiteQuote:ban.quote, pubPreferPage:page, pubCiteSec:sec, learnReturn:null, askReturn:ar});
   }
 
 
@@ -4138,11 +4140,13 @@
   function openSecHit(o){
     const pub=String(o.pub||''); if(!pub || !PUBS.some(x=>x.id===pub)) return;
     const page=Math.max(1, parseInt(o.page,10)||1);
-    const sm=document.querySelector('#vatc .scrollmain'); S.hitsScroll=(sm&&sm.scrollTop)||0;
+    const keepAr=S.askReturn;
+    if(!keepAr){ const sm=document.querySelector('#vatc .scrollmain'); S.hitsScroll=(sm&&sm.scrollTop)||0; }
+    const ar=keepAr||{tab:(S.tab==='ask'||S.tab==='reference')?S.tab:'ask', scroll:S.hitsScroll||0, q:(S.tab==='ask'?(S.askDoneQ||S.refQ||''):(S.refQ||''))};
     const lab=(SEC_PUB_LAB[pub]||pub)+' · '+secHitLabel({sec:o.sec, title:o.title||''})+(o.sub?' · subpara ('+o.sub+')':'');
     S.pubSecBan=lab;
     resetCitePdfFind();
-    set({tab:(S.tab==='ask'||S.tab==='reference')?S.tab:'ask', pub, pubPage:page, pubQ:'', pubGuessNote:'', pubCiteLab:lab, pubCiteQuote:'', pubPreferPage:page, pubCiteSec:String(o.sec||''), learnReturn:null});
+    set({tab:ar.tab||((S.tab==='ask'||S.tab==='reference')?S.tab:'ask'), pub, pubPage:page, pubQ:'', pubGuessNote:'', pubCiteLab:lab, pubCiteQuote:'', pubPreferPage:page, pubCiteSec:String(o.sec||''), learnReturn:null, askReturn:ar});
   }
   /* Chapter PDF page jumps (same as SECTIONS dropdowns) — section → best start page */
   const PUB_CH_PAGES={jo:{"1":25,"2":37,"3":121,"4":213,"5":279,"6":379,"7":411,"8":443,"PCG":577,"2-1-7":42,"2-1-10":42,"2-1-13":44,"2-1-18":48,"2-1-19":49,"2-1-20":49,"2-1-21":50,"2-1-23":52,"2-1-26":53,"2-3-3":66,"2-3-4":67,"2-3-5":71,"2-3-10":74,"2-3-11":74,"2-3-12":74,"2-4-1":79,"2-4-2":79,"2-4-3":79,"2-4-4":80,"2-4-5":80,"2-4-6":80,"2-4-7":80,"2-4-8":80,"2-4-9":81,"2-4-10":81,"2-4-11":81,"2-4-12":82,"2-4-13":83,"2-4-14":83,"2-4-15":84,"2-4-16":84,"2-4-17":85,"2-4-18":89,"2-4-19":89,"2-4-20":90,"2-4-21":94,"2-6-2":99,"2-9-1":111,"3-1-6":123,"3-1-10":127,"3-3-1":133,"3-3-3":134,"3-10-10":196,"4-2-4":218,"4-5-1":241,"4-7-3":258,"4-8-6":273,"5-3-2":297,"5-3-3":297,"5-3-5":298,"5-4-2":301,"5-4-3":301,"5-5-2":310,"5-5-3":310,"5-5-4":310,"5-5-8":316,"5-5-10":316,"5-5-11":317,"5-9-1":339,"5-9-2":339,"5-9-3":340,"5-9-4":340,"5-9-5":344,"5-10-3":356,"5-10-9":359,"5-10-10":359,"5-10-11":359,"5-10-12":359,"5-10-13":360,"TBL 2-3-3":68,"TBL 2-3-4":69,"TBL 2-3-5":70,"TBL 2-3-10":73,"TBL 2-3-11":74,"TBL 2-3-12":74,"TBL 2-4-1":84,"TBL 5-9-1":339,"2-1-25":52,"4-2-1":217,"4-2-2":217,"4-2-3":218,"4-2-5":218,"4-2-6":219,"4-2-7":219,"4-3-2":223,"4-3-3":227,"4-3-6":233,"4-3-8":233,"4-3-10":234,"5-1-9":282,"5-6-2":319,"5-7-1":323,"5-7-2":324,"5-7-4":328,"5-10-4":357,"5-10-5":358,"5-10-6":358,"5-10-7":358,"5-10-8":359,"5-10-14":360,"5-10-15":361,"5-11-1":363,"5-11-2":363,"5-11-3":363,"5-11-5":364,"5-11-6":364,"5-12-1":367,"5-12-2":367,"5-12-3":367,"5-12-4":367,"5-12-5":368,"5-12-6":368,"5-12-7":368,"5-12-8":368,"5-12-10":369,"PCG-F":577,"2-2-1":57,"2-2-3":57,"4-3-4":231,"4-3-9":233,"4-5-2":241,"5-1-2":279,"5-2-16":291,"5-2-24":295},facman:{"1":18,"2":22,"3":38,"4":42,"5":49,"6":77,"7":103,"8":105,"6-2":84,"6-4":91,"6-5":99,"D-4":152,"D-5":153,"D-1":149,"D-2":150,"D-3":151,"D-6":154,"5-1":49,"5-1-1":49,"5-1-2":49,"5-1-12":52,"5-3":49,"5-4":63,"5-4-2":63,"5-4-3":63,"5-4-4":63,"5-4-5":64,"5-4-6":64,"5-5":49,"5-5-12":68,"5-6":49,"5-7":49,"6-1":77,"6-1-5":79,"6-1-10":79,"6-1-11":82,"6-2-2":84,"6-2-7":85,"6-2-8":86,"6-2-10":86,"6-2-12":87,"6-2-13":88,"6-3":89,"6-4-13":97,"8-1":105,"8-2":105,"8-3":105,"8-4":105,"8-5":105,"C-1":128,"C-2":129,"C-3":129,"2-1-13":24,"2-1-15":25,"TBL 5-1":54,"TBL 5-3":55,"TBL 5-4":55,"TBL 5-5":55,"TBL 5-6":58,"TBL 5-7":58,"TBL 6-1":78,"TBL 6-2":79,"TBL 6-3":83,"TBL 6-4":90,"TBL 8-1":106,"TBL 8-2":106,"TBL 8-3":107,"TBL 8-4":108,"TBL 8-5":110,"TBL C-1":128,"TBL C-2":129,"TBL C-3":129,"FIG D-1":149,"FIG D-2":150,"FIG D-3":151,"FIG D-4":152,"FIG D-5":153,"FIG D-6":154,"Appendix D":148,"Appendix C":126,"5-1-7":51,"5-1-9":52,"TBL 5-2":55,"6-2-3":84,"6-3-6":89,"6-3-7":90,"6-4-1":91,"6-4-8":94,"6-4-10":95,"8-1-1":105}};
@@ -4620,7 +4624,7 @@
       const why=(info.book && info.book.note) ? info.book.note : 'Pub PDF not loaded in app — blocked until paper lands.';
       if(opts.from==='fc') return fcKeep({fcNote:rawCite+' — '+why}); if(opts.from==='test') return set({tstNote:rawCite+' — '+why}); /* stay on the card; don't dump to the ACAD list */
       resetCitePdfFind();
-      return set({tab:'learn', learnMode:'acad', pub:null, pubPage:1, pubQ:'', pubGuessNote:'', pubCiteLab:'', pubCiteQuote:'', pubPreferPage:0, pubCiteSec:'', learnReturn:null, learnBlockedNote:rawCite+' — '+why, lkFocus:false, refQ:''});
+      return set({tab:'learn', learnMode:'acad', pub:null, pubPage:1, pubQ:'', pubGuessNote:'', pubCiteLab:'', pubCiteQuote:'', pubPreferPage:0, pubCiteSec:'', learnReturn:null, askReturn:null, learnBlockedNote:rawCite+' — '+why, lkFocus:false, refQ:''});
     }
     let pub=info.pub;
     // Always re-resolve mapped page from chapter/section map (BOOK.pg is section id; PUB_CH_PAGES is PDF page).
@@ -4637,7 +4641,7 @@
       :{pos:S.pos, rfcTopic:S.rfcTopic, cite:rawCite, from:(opts.from||'acad'), learnMode:S.learnMode, trainMode:S.trainMode, scroll:(smNow&&smNow.scrollTop)||0};
     // Every checklist cite click: clear stale Find hits / in-flight scan so 2nd+ cites re-jump.
     resetCitePdfFind();
-    set({tab:'learn', learnMode:'acad', pub, pubPage:page, pubQ:needle, pubGuessNote:guessNote, pubCiteLab:ban.lab, pubCiteQuote:ban.quote, pubPreferPage:page, pubCiteSec:info.sec||'', learnReturn:lr, learnBlockedNote:'', lkFocus:false, refQ:''});
+    set({tab:'learn', learnMode:'acad', pub, pubPage:page, pubQ:needle, pubGuessNote:guessNote, pubCiteLab:ban.lab, pubCiteQuote:ban.quote, pubPreferPage:page, pubCiteSec:info.sec||'', learnReturn:lr, askReturn:null, learnBlockedNote:'', lkFocus:false, refQ:''});
   }
   function acadTopicRefs(pos, topicN){
     const pack=syllabusFor(pos);
@@ -4665,13 +4669,44 @@
     if(globalThis.VATC_PDFREAD && VATC_PDFREAD.isOpen()) VATC_PDFREAD.close();
     const lr=S.learnReturn||{};
     resetCitePdfFind();
-    const o={tab:'learn', pos:lr.pos||S.pos, rfcTopic:lr.rfcTopic, pub:null, pubPage:1, pubQ:'', pubGuessNote:'', pubCiteLab:'', pubCiteQuote:'', pubPreferPage:0, pubCiteSec:'', learnReturn:null, learnBlockedNote:'', refQ:''};
+    const o={tab:'learn', pos:lr.pos||S.pos, rfcTopic:lr.rfcTopic, pub:null, pubPage:1, pubQ:'', pubGuessNote:'', pubCiteLab:'', pubCiteQuote:'', pubPreferPage:0, pubCiteSec:'', learnReturn:null, askReturn:null, learnBlockedNote:'', refQ:''};
     if(lr.learnMode) o.learnMode=lr.learnMode;
     if(lr.trainMode) o.trainMode=lr.trainMode;
     set(o);
     if(o.learnMode==='cards') fcAfterPaint();
     const y=+lr.scroll||0, sm=document.querySelector('#vatc .scrollmain');
     if(sm && y){ sm.scrollTop=y; requestAnimationFrame(()=>{ sm.scrollTop=y; }); }
+  }
+  /* Ask/Reference lookup → same Books-style continuous reader as Learn cites. askReturn is back-stack only. */
+  function isPubReader(){ return !!(S.pub && (S.learnReturn || S.askReturn)); }
+  function leavePdfToAsk(){
+    if(globalThis.VATC_PDFREAD && VATC_PDFREAD.isOpen()) VATC_PDFREAD.close();
+    const ar=S.askReturn||{};
+    const y=(S.hitsScroll!=null)?S.hitsScroll:(+ar.scroll||0);
+    S.hitsScroll=null; S.pubSecBan='';
+    resetCitePdfFind();
+    set({tab:ar.tab||S.tab||'ask', pub:null, pubPage:1, pubQ:'', pubGuessNote:'', pubCiteLab:'', pubCiteQuote:'', pubPreferPage:0, pubCiteSec:'', askReturn:null, learnReturn:null});
+    restoreHitsScroll(y);
+  }
+  function secIdxKeys(pub){
+    const bag=SEC_IDX[pub];
+    return bag?Object.keys(bag):[];
+  }
+  function stepAskSec(delta){
+    if(!S.askReturn || !S.pub) return;
+    const keys=secIdxKeys(S.pub);
+    if(!keys.length) return;
+    const cur=String(S.pubCiteSec||'');
+    let i=keys.indexOf(cur);
+    if(i<0){
+      const pg=S.pubPage||1;
+      i=keys.findIndex(k=>{ const e=SEC_IDX[S.pub][k]; return e && (+e[1]===+pg); });
+    }
+    if(i<0) i=0;
+    const n=i+delta;
+    if(n<0 || n>=keys.length) return;
+    const k=keys[n], e=SEC_IDX[S.pub][k];
+    openSecHit({pub:S.pub, sec:k, page:e[1], title:e[0]||''});
   }
 
   const STUDY_MARKS_KEY='vatc.studymarks';
@@ -5342,10 +5377,10 @@ function vectorAnswerHTML(query, hits){
   function saveFcStats(){ try{ localStorage.setItem(FC_STATS_KEY, JSON.stringify(S.fcStats||{})); }catch(_){} }
   const S={ screen:'app', station:'KNFG', pos:'fin', tab:'home', trainMode:'practice', learnMode:'acad',
     pIdx:0,pSel:null,pAns:false, qIdx:0,qSel:null,qAns:[],qDone:false,quizBest:0, fcIdx:0,fcFlip:false,fcDeck:'pos',fcGrp:'',fcOpen:{},fcOrder:null,fcMode:'cards',fcOnlyNot:false,fcStats:loadFcStats(),fcSess:null,fcLastId:null,fcSetsOpen:false,sqShow:'cs',sqType:'',sqTbl:'', qzFilt:'all',qzPos:'',qzAcad:'',qzTopic:'',qzN:10,
-    lessonsDone:loadLessonsDone(), simStats:{land:0,conf:0,lost:0,runs:0}, scnIdx:0,scnAns:false,scnSel:null,scnScore:0, source:null, refQ:'', askDoneQ:'', rfcTopic:0, rfcChk:loadRfcChk(), rfcQi:0, rfcReveal:false, lkFocus:false, posOpen:null, pub:null, pubPage:1, pubQ:'', pubGuessNote:'', pubCiteLab:'', pubCiteQuote:'', learnReturn:null, aaFocus:'', crewView:'board', crewId:'1', crewFilt:'all', crewDraft:null, crewReadId:'', crewSel:{}, crewAsk:null, crewMsg:'', crewRolesOpen:false, logPos:'all', logMsg:'', profileErr:'', profileMode:'', joinCode:'', homeSheet:false, passkeyOffer:false, codes:null, codesLoaded:false, codeMsg:'' };
+    lessonsDone:loadLessonsDone(), simStats:{land:0,conf:0,lost:0,runs:0}, scnIdx:0,scnAns:false,scnSel:null,scnScore:0, source:null, refQ:'', askDoneQ:'', rfcTopic:0, rfcChk:loadRfcChk(), rfcQi:0, rfcReveal:false, lkFocus:false, posOpen:null, pub:null, pubPage:1, pubQ:'', pubGuessNote:'', pubCiteLab:'', pubCiteQuote:'', learnReturn:null, askReturn:null, aaFocus:'', crewView:'board', crewId:'1', crewFilt:'all', crewDraft:null, crewReadId:'', crewSel:{}, crewAsk:null, crewMsg:'', crewRolesOpen:false, logPos:'all', logMsg:'', profileErr:'', profileMode:'', joinCode:'', homeSheet:false, passkeyOffer:false, codes:null, codesLoaded:false, codeMsg:'' };
   /* ===== v0.8.30 NAV: in-app + browser/phone back via history.pushState/popstate.
      Each history entry = snapshot of navigational S keys + UI (scroll, open <details>, search inputs). ===== */
-  const NAV_KEYS=['screen','tab','learnMode','trainMode','pos','rfcTopic','pub','pubPage','pubQ','pubGuessNote','pubCiteLab','pubCiteQuote','pubPreferPage','pubCiteSec','pubSecBan','learnReturn','learnBlockedNote',
+  const NAV_KEYS=['screen','tab','learnMode','trainMode','pos','rfcTopic','pub','pubPage','pubQ','pubGuessNote','pubCiteLab','pubCiteQuote','pubPreferPage','pubCiteSec','pubSecBan','learnReturn','askReturn','learnBlockedNote',
     'fcPick','fcDeck','fcIdx','fcFlip','fcOrder','fcMode','fcGrp','fcOpen','tst','tstNote','refQ','askDoneQ','aaFocus','posOpen','hitsScroll','sqShow','sqType','sqTbl','crewView','crewId','crewFilt','crewDraft','crewReadId','crewRolesOpen','logPos','qzFilt','qzPos','qzAcad','qzTopic','qzN'];
   const NAV={n:0, restoring:false, ready:false};
   function navKey(){ const t=S.tst; const d=S.crewDraft; return [S.screen,S.tab,S.learnMode,S.pos,S.rfcTopic,S.pub||'',S.fcPick?1:0,S.fcPick?'':S.fcDeck,t?(t.pos+t.n+t.kind+(t.phase==='done'?'d':'')):'',S.crewView||'',S.crewId||'',S.crewReadId||'',d&&d.token?d.token:'',S.logPos||''].join('|'); }
@@ -5366,7 +5401,7 @@ function vectorAnswerHTML(query, hits){
     go(); requestAnimationFrame(go); setTimeout(go,120); setTimeout(go,400);
   }
   function navEntry(){ return (history.state&&history.state.vatc)?history.state:null; }
-  function navMini(s){ return {tab:s.tab, learnMode:s.learnMode, pub:s.pub||null, fcPick:!!s.fcPick, tst:!!s.tst, lr:!!s.learnReturn}; }
+  function navMini(s){ return {tab:s.tab, learnMode:s.learnMode, pub:s.pub||null, fcPick:!!s.fcPick, tst:!!s.tst, lr:!!s.learnReturn, ar:!!s.askReturn}; }
   /* in-app Back buttons: pop history when the previous entry is where the button goes; else plain set() */
   function navBackIf(pred){ const e=navEntry(); if(e && e.n>0 && e.p && pred(e.p)){ history.back(); return true; } return false; }
   function navInit(){
@@ -7499,6 +7534,7 @@ function vectorAnswerHTML(query, hits){
       ${quiz}${(globalThis.VATC_DATA&&VATC_DATA.studyBlock)?VATC_DATA.studyBlock(escTxt):''}`; }
 
   function askView(){
+    if(S.pub && S.askReturn) return pdfPaneHTML();
     return askConsole()+pdfPaneHTML();
   }
   function askMatch(query){ const q=(query||'').toLowerCase(); if(!q.trim())return null; const tok=q.split(/[^a-z0-9]+/).filter(Boolean);
@@ -9578,6 +9614,8 @@ function pdfPaneHTML(){
     const guess=plateMetaHTML(p)+(S.pubGuessNote?`<div class="note">${escTxt(S.pubGuessNote)}</div>`:'');
     // No excerpt overview / Highlight-Underline bar — PDF is the book section.
     const learnCite=!!S.learnReturn;
+    const askRead=!!S.askReturn;
+    const pubRead=learnCite||askRead;
     const backTitle=learnCite?(S.learnReturn.from==='fc'?'Back to flashcards':S.learnReturn.from==='test'?'Back to test':'Back to Learn checklist'):'Back to hits';
     let citeStep='';
     if(learnCite && S.learnReturn.from!=='fc'){
@@ -9605,13 +9643,28 @@ function pdfPaneHTML(){
         const opts=pack.refs.map((r,ix)=>`<option value="${escTxt(r[0]).replace(/"/g,'&quot;')}" ${ix===i?'selected':''}>${escTxt(r[0])} · ${escTxt(r[1]||'')}</option>`).join('');
         citeStep=`<div class="citestep"><button type="button" class="btn-ghost" data-action="citeprev"${prevDis}>PREV</button><span class="muted">${at}/${tot}</span><button type="button" class="btn-ghost" data-action="citenext"${nextDis}>NEXT</button><label class="cite-dd-wrap"><span class="muted">REFS</span><select class="cite-dd" data-action="citesel" aria-label="All references">${opts}</select></label>${aaChips?`<div class="aa-nav citestep-aa">${aaChips}</div>`:''}<span class="citestep-lab">${escTxt(lab)}</span>${mkDoneHTML(pack.T.n+':'+cur[0])}</div>`;
       }
+    } else if(askRead){
+      const keys=secIdxKeys(S.pub);
+      const cur=String(S.pubCiteSec||'');
+      let i=keys.indexOf(cur);
+      if(i<0 && keys.length){
+        const pg=S.pubPage||1;
+        i=keys.findIndex(k=>{ const e=SEC_IDX[S.pub][k]; return e && (+e[1]===+pg); });
+      }
+      if(i<0) i=0;
+      const tot=keys.length;
+      const prevDis=(!tot || i<=0)?' disabled':'';
+      const nextDis=(!tot || i>=tot-1)?' disabled':'';
+      const lab=S.pubCiteLab||(cur?(cur+(keys[i]&&SEC_IDX[S.pub][keys[i]]?' · '+SEC_IDX[S.pub][keys[i]][0]:'')):(p.lab||''));
+      const at=tot?(i+1):0;
+      citeStep=`<div class="citestep"><button type="button" class="btn-ghost" data-action="asksecprev"${prevDis}>PREV</button><span class="muted">${at}/${tot||'—'}</span><button type="button" class="btn-ghost" data-action="asksecnext"${nextDis}>NEXT</button><span class="citestep-lab">${escTxt(lab)}</span></div>`;
     }
-    // Learn ACAD cite: clean PDF-only (no FIND / tables bar). Reference keeps FIND + dropdowns.
-    const findBits=learnCite?'':`<input id="pdffind" placeholder="Find in this pub (Enter / Shift+Enter)" autocomplete="off" spellcheck="false"><button class="btn-ghost" data-action="pdffindgo">FIND</button><span class="muted" id="pdfhits"></span>`;
-    const tblBits=learnCite?'':tblBarHTML();
-    // Hidden find input so cite auto-Find + bindPdf still have a target on Learn opens
-    const hiddenFind=learnCite?`<input id="pdffind" type="hidden" value="${escTxt(S.pubQ||'')}"><span class="muted" id="pdfhits" style="display:none"></span>`:'';
-    const secBan=(S.pubSecBan && S.pubCiteLab===S.pubSecBan)?`<div class="secban"><span class="sj-k">SECTION</span> ${escTxt(S.pubSecBan)} <span class="muted">· p.${escTxt(String(S.pubPreferPage||S.pubPage||''))}</span></div>`:'';
+    // Books-style pub reader (Learn cite / Ask section): clean PDF-only (no FIND / tables bar).
+    const findBits=pubRead?'':`<input id="pdffind" placeholder="Find in this pub (Enter / Shift+Enter)" autocomplete="off" spellcheck="false"><button class="btn-ghost" data-action="pdffindgo">FIND</button><span class="muted" id="pdfhits"></span>`;
+    const tblBits=pubRead?'':tblBarHTML();
+    // Hidden find input so cite auto-Find + bindPdf still have a target on Learn/Ask opens
+    const hiddenFind=pubRead?`<input id="pdffind" type="hidden" value="${escTxt(S.pubQ||'')}"><span class="muted" id="pdfhits" style="display:none"></span>`:'';
+    const secBan=(!askRead && S.pubSecBan && S.pubCiteLab===S.pubSecBan)?`<div class="secban"><span class="sj-k">SECTION</span> ${escTxt(S.pubSecBan)} <span class="muted">· p.${escTxt(String(S.pubPreferPage||S.pubPage||''))}</span></div>`:'';
     const bar=`<div class="pdfbar">
         <button type="button" class="btn-back" data-action="findback" title="${backTitle}">← BACK</button>
         <span class="pill ok">${escTxt(p.lab)}</span>
@@ -9624,11 +9677,11 @@ function pdfPaneHTML(){
         <button class="btn-ghost" data-action="pdfclose">CLOSE</button>
       </div>`;
     const note=`<div id="pdfsrcnote" class="pdfsrcnote" role="status" aria-live="polite" hidden></div>`;
-    const stage=learnCite
+    const stage=pubRead
       ? `<div class="pdfstage learn-stage"><div class="pdfsheet" id="pdfsheet"><canvas id="pdfcanvas"></canvas><div id="pdftext" class="pdftext"></div></div></div>`
       : `<div class="pdfstage"><div class="pdfsheet" id="pdfsheet"><canvas id="pdfcanvas"></canvas><div id="pdftext" class="pdftext"></div></div></div>`;
-    /* Learn cite: page sits under the card header. Viewer controls and the verify note follow the page. */
-    if(learnCite) return `<div class="pdfbox learn-cite">${guess}${secBan}${citeStep}${stage}${bar}${note}</div>`;
+    /* Books chrome: fixed top section tools + page under header + bottom page tools. */
+    if(pubRead) return `<div class="pdfbox learn-cite">${guess}${secBan}${citeStep}${stage}${bar}${note}</div>`;
     return `<div class="pdfbox">${guess}${secBan}${citeStep}${tblBits}${bar}${note}${stage}</div>`;
   }
   /* Full Reference shelf order for Ask PDF scan — every PUBS id, primary editions first. */
@@ -9842,7 +9895,7 @@ function pdfPaneHTML(){
   async function pdfDraw(){
     if(!pdfDoc) return;
     const learn=document.querySelector('#vatc .pdfstage.learn-stage');
-    if(learn && S.learnReturn && globalThis.VATC_PDFREAD){
+    if(learn && isPubReader() && globalThis.VATC_PDFREAD){
       VATC_PDFREAD.attach(learn, {
         doc:pdfDoc,
         page:S.pubPage||1,
@@ -10112,7 +10165,7 @@ function pdfPaneHTML(){
     };
     // Stay on the mapped page. Do not scan every PDF page to guess another location.
     const hitsEl=document.getElementById('pdfhits');
-    if(hitsEl && !S.learnReturn) hitsEl.textContent='';
+    if(hitsEl && !isPubReader()) hitsEl.textContent='';
     try{
       if(NAV.ready && !NAV.restoring && history.state && history.state.vatc && history.state.s){
         history.state.s.pubPage=S.pubPage;
@@ -10164,7 +10217,7 @@ function pdfPaneHTML(){
   }
   globalThis.vatcQrFilter=function(v){ const n=String(v||'').toLowerCase().trim().split(/\s+/).filter(Boolean);
     document.querySelectorAll('#vatc .qr-sec').forEach(d=>{ let vis=0; d.querySelectorAll('tr').forEach(tr=>{ const ok=!n.length||n.every(t=>tr.dataset.s.indexOf(t)>=0); tr.hidden=!ok; if(ok) vis++; }); d.hidden=!vis; d.open=!!n.length&&vis>0; }); };
-  function refView(){ if(S.learnReturn && S.pub) return pdfPaneHTML(); const lk=refConsole(); 
+  function refView(){ if((S.learnReturn||S.askReturn) && S.pub) return pdfPaneHTML(); const lk=refConsole(); 
     const hide=(S.refQ||'').trim()?' hidden':'';
     return lk+pubShelfHTML()+pdfPaneHTML()+`<details class="pos-acads" id="refdump"${hide}><summary>FIELD QUICK REF</summary><div class="refdump-inner">${quickRefHTML()}</div></details>`; }
 
@@ -10186,7 +10239,7 @@ function pdfPaneHTML(){
     if(S.tab==='home')inner=homeView(); else if(S.tab==='ask')inner=askView(); else if(S.tab==='learn'||S.tab==='train')inner=learnView();
     else if(S.tab==='reference')inner=refView();
     else if(S.tab==='admin'||S.tab==='crew') inner=profileIsAdmin()?adminCrewHTML():homeView();
-    const learnRead=(S.tab==='learn'||S.tab==='train') && S.pub && S.learnReturn;
+    const learnRead=S.pub && ((S.learnReturn && (S.tab==='learn'||S.tab==='train')) || (S.askReturn && (S.tab==='ask'||S.tab==='reference')));
     const track=(learnRead||S.tab==='home'||S.tab==='crew'||S.tab==='admin')?'':trackbar();
     return `<div class="stickhead">${topbar()}${tabs()}</div><div class="scrollmain${learnRead?' learn-read':''}" ${studyPanelAttrs()}>${track}<div class="body">${inner}</div>${learnRead?'':statusbar()}</div>`+(S.source!=null?modal():''); }
 
@@ -10219,7 +10272,7 @@ function pdfPaneHTML(){
     if(tabBar && tabOn){ const right=tabOn.offsetLeft+tabOn.offsetWidth; if(tabOn.offsetLeft<tabBar.scrollLeft) tabBar.scrollLeft=tabOn.offsetLeft; else if(right>tabBar.scrollLeft+tabBar.clientWidth) tabBar.scrollLeft=right-tabBar.clientWidth; }
     if(vk===lastViewKey && yOld){ const smNew=document.querySelector('#vatc .scrollmain'); if(smNew) smNew.scrollTop=yOld; }
     lastViewKey=vk;
-    if(S.tab==='ask'||S.tab==='reference'){ bindLookup(); bindPdf(); if(S.tab==='reference'&&!S.pub){ document.querySelectorAll('#vatc .scrollmain details.pos-acads').forEach(d=>{ d.open=false; }); } if(S.tab==='ask'||S.lkFocus){ S.lkFocus=false; setTimeout(()=>focusLookup(),20); } if(S.tab==='reference'&&(S.refQ||'').trim()) drawLookup(S.refQ); }
+    if(S.tab==='ask'||S.tab==='reference'){ bindLookup(); bindPdf(); if(S.tab==='reference'&&!S.pub){ document.querySelectorAll('#vatc .scrollmain details.pos-acads').forEach(d=>{ d.open=false; }); } if((S.tab==='ask'||S.lkFocus) && !(S.pub&&S.askReturn)){ S.lkFocus=false; setTimeout(()=>focusLookup(),20); } if(S.tab==='reference'&&(S.refQ||'').trim()) drawLookup(S.refQ); }
     if(S.tab==='learn'&&S.pub&&S.learnReturn){ bindPdf(); }
     bindFcGroups(); if(document.getElementById('fcwr')) fcAfterPaint(); if(S.tab==='crew'){ try{ crewHydrateThumbs(); }catch(e){} }
     keepDeviceFocus(); paint();
@@ -10712,14 +10765,15 @@ function pdfPaneHTML(){
     if(a==='simspeed'){document.querySelectorAll('#vatc #spd button').forEach(b=>b.classList.remove('on'));el.classList.add('on');return;}
     if(a==='asksubmit'||a==='findgo')return doAsk();
     if(a==='askchip'||a==='skillchip'){const inp=document.getElementById('reflk')||document.getElementById('askq');if(inp){inp.value=el.dataset.q;doAsk();}return;}
-    if(a==='findclear'){ S.refQ=''; S.askDoneQ=''; S.pub=null; S.pubPage=1; S.pubQ=''; S.pubGuessNote=''; S.pubCiteLab=''; S.pubCiteQuote=''; S.pubPreferPage=0; S.pubCiteSec=''; S.learnReturn=null; resetCitePdfFind(); pdfDoc=null; pdfSrc=''; pdfTextIndex=null; return set({refQ:'',askDoneQ:'',pub:null,pubPage:1,pubQ:'',pubGuessNote:'',pubCiteLab:'',pubCiteQuote:'',pubPreferPage:0,pubCiteSec:'',learnReturn:null}); }
+    if(a==='findclear'){ S.refQ=''; S.askDoneQ=''; S.pub=null; S.pubPage=1; S.pubQ=''; S.pubGuessNote=''; S.pubCiteLab=''; S.pubCiteQuote=''; S.pubPreferPage=0; S.pubCiteSec=''; S.learnReturn=null; S.askReturn=null; resetCitePdfFind(); pdfDoc=null; pdfSrc=''; pdfTextIndex=null; return set({refQ:'',askDoneQ:'',pub:null,pubPage:1,pubQ:'',pubGuessNote:'',pubCiteLab:'',pubCiteQuote:'',pubPreferPage:0,pubCiteSec:'',learnReturn:null,askReturn:null}); }
     if(a==='findback'){
-      if(S.pub && navBackIf(p=>!p.pub && (p.tab===S.tab || (S.learnReturn&&p.tab==='learn')))) return;
+      if(S.pub && navBackIf(p=>!p.pub && (p.tab===S.tab || (S.learnReturn&&p.tab==='learn') || (S.askReturn&&(p.tab==='ask'||p.tab==='reference'))))) return;
       if(S.learnReturn && S.pub){ return leavePdfToLearn(); }
-      if(S.pub){ resetCitePdfFind(); const y=S.hitsScroll; S.hitsScroll=null; set({pub:null,pubPage:1,pubQ:'',pubGuessNote:'',pubCiteLab:'',pubCiteQuote:'',pubPreferPage:0,pubCiteSec:''}); restoreHitsScroll(y); return; }
-      S.refQ=''; S.askDoneQ=''; S.pub=null; S.pubPage=1; S.pubQ=''; S.pubGuessNote=''; S.pubCiteLab=''; S.pubCiteQuote=''; S.pubPreferPage=0; S.pubCiteSec=''; S.learnReturn=null; resetCitePdfFind(); pdfDoc=null; pdfSrc=''; pdfTextIndex=null;
+      if(S.askReturn && S.pub){ return leavePdfToAsk(); }
+      if(S.pub){ if(globalThis.VATC_PDFREAD && VATC_PDFREAD.isOpen()) VATC_PDFREAD.close(); resetCitePdfFind(); const y=S.hitsScroll; S.hitsScroll=null; set({pub:null,pubPage:1,pubQ:'',pubGuessNote:'',pubCiteLab:'',pubCiteQuote:'',pubPreferPage:0,pubCiteSec:'',askReturn:null}); restoreHitsScroll(y); return; }
+      S.refQ=''; S.askDoneQ=''; S.pub=null; S.pubPage=1; S.pubQ=''; S.pubGuessNote=''; S.pubCiteLab=''; S.pubCiteQuote=''; S.pubPreferPage=0; S.pubCiteSec=''; S.learnReturn=null; S.askReturn=null; resetCitePdfFind(); pdfDoc=null; pdfSrc=''; pdfTextIndex=null;
       const inp=document.getElementById('reflk'); if(inp) inp.value='';
-      return set({refQ:'',askDoneQ:'',pub:null,pubPage:1,pubQ:'',pubGuessNote:'',pubCiteLab:'',pubCiteQuote:'',pubPreferPage:0,pubCiteSec:'',learnReturn:null});
+      return set({refQ:'',askDoneQ:'',pub:null,pubPage:1,pubQ:'',pubGuessNote:'',pubCiteLab:'',pubCiteQuote:'',pubPreferPage:0,pubCiteSec:'',learnReturn:null,askReturn:null});
     }
     if(a==='qrcite'){ const info=citePubAndSec(el.dataset.cite||''); if(!info.pub) return; openSecHit({pub:info.pub, sec:info.sec||'', page:pageForCite(info.pub, info.sec), title:el.dataset.title||''}); return; }
     if(a==='opensec'){ openSecHit({pub:el.dataset.pub, sec:el.dataset.sec, page:el.dataset.page, sub:el.dataset.sub||'', title:el.dataset.title||''}); return; }
@@ -10744,13 +10798,15 @@ function pdfPaneHTML(){
     if(a==='markul'){ toggleStudyMark('ul'); return; }
     if(a==='citeprev'){ stepLearnCite(-1); return; }
     if(a==='citenext'){ stepLearnCite(1); return; }
+    if(a==='asksecprev'){ stepAskSec(-1); return; }
+    if(a==='asksecnext'){ stepAskSec(1); return; }
     if(a==='aafocus'){ return set({aaFocus:String(el.dataset.aa||''),tab:'learn',learnMode:'acad'}); }
     if(a==='citeaa'){ const cite=el.dataset.cite||''; if(!cite) return; openLearnCite(cite,{title:el.dataset.title||''}); return; }
     if(a==='citesel'){ return; }
     if(a==='stations')return set({screen:'station'});
     if(a==='pick')return set({screen:'app',tab:'home',station:el.dataset.s});
-    if(a==='tab'){const t=el.dataset.t; if(t==='cards'){ if(S.pub&&S.learnReturn) resetCitePdfFind(); set({screen:'app', tab:'learn',learnMode:'cards',trainMode:'cards',fcPick:true,fcSess:null,pub:null,learnReturn:null}); } else if(t==='learn') set({screen:'app', tab:'learn',learnMode:'acad',trainMode:'practice'}); else set({screen:'app', tab:t}); const btn=document.querySelector('#vatc .tab[data-t="'+t+'"]'); if(btn) focusEl(btn); return; }
-    if(a==='learnmode'){const m=el.dataset.m; if(S.pub&&S.learnReturn){ resetCitePdfFind(); return set({learnMode:m,trainMode:(m==='cards'?'cards':'practice'),fcIdx:0,fcFlip:false,pub:null,pubPage:1,pubQ:'',pubGuessNote:'',pubCiteLab:'',pubCiteQuote:'',pubPreferPage:0,pubCiteSec:'',learnReturn:null}); } return set({learnMode:m,trainMode:(m==='cards'?'cards':'practice'),fcIdx:0,fcFlip:false,fcPick:(m==='cards')});}
+    if(a==='tab'){const t=el.dataset.t; if(t==='cards'){ if(S.pub&&(S.learnReturn||S.askReturn)) resetCitePdfFind(); set({screen:'app', tab:'learn',learnMode:'cards',trainMode:'cards',fcPick:true,fcSess:null,pub:null,learnReturn:null,askReturn:null}); } else if(t==='learn') set({screen:'app', tab:'learn',learnMode:'acad',trainMode:'practice'}); else set({screen:'app', tab:t}); const btn=document.querySelector('#vatc .tab[data-t="'+t+'"]'); if(btn) focusEl(btn); return; }
+    if(a==='learnmode'){const m=el.dataset.m; if(S.pub&&S.learnReturn){ resetCitePdfFind(); return set({learnMode:m,trainMode:(m==='cards'?'cards':'practice'),fcIdx:0,fcFlip:false,pub:null,pubPage:1,pubQ:'',pubGuessNote:'',pubCiteLab:'',pubCiteQuote:'',pubPreferPage:0,pubCiteSec:'',learnReturn:null,askReturn:null}); } return set({learnMode:m,trainMode:(m==='cards'?'cards':'practice'),fcIdx:0,fcFlip:false,fcPick:(m==='cards')});}
     if(a==='pos')return set({pos:el.dataset.p,scnIdx:0,scnAns:false,scnSel:null,scnScore:0});
     if(a==='posfocus'){const k=el.dataset.p; return set({pos:k,tab:'learn',rfcTopic:0,posOpen:k,scnIdx:0,scnAns:false,scnSel:null,scnScore:0});}
     if(a==='poscards')return set({pos:el.dataset.p,tab:'learn',learnMode:'cards',trainMode:'cards',fcIdx:0,fcFlip:false,posOpen:el.dataset.p,fcDeck:'pos',fcOrder:null});
@@ -10788,11 +10844,11 @@ function pdfPaneHTML(){
     if(a==='jumptbl'){ jumpTblRef(el.dataset.tbl||el.textContent||''); return; }
     if(a==='fcgrp'){ const g=el.dataset.g||'tower'; setTimeout(()=>{ const o=Object.assign({tower:false,radar:false,local:false},S.fcOpen||{}); document.querySelectorAll('#vatc details.fc-crt summary[data-g]').forEach(s=>{ const dd=s.closest('details'); if(dd) o[s.dataset.g]=dd.open; }); S.fcOpen=o; S.fcGrp=g; },0); return; }
     if(a==='openpub'){const page=Math.max(1,parseInt(el.dataset.page,10)||1);const same=S.pub===el.dataset.id; if(!same){resetCitePdfFind();} return set({tab:'reference',pub:el.dataset.id,pubPage:page,pubQ:same?S.pubQ:'',pubGuessNote:'',pubPreferPage:page,pubCiteSec:same?S.pubCiteSec:''});}
-    if(a==='pdfclose'){ if(globalThis.VATC_PDFREAD && VATC_PDFREAD.isOpen()) VATC_PDFREAD.close(); if(S.learnReturn) return leavePdfToLearn(); resetCitePdfFind(); if(S.hitsScroll!=null){ const y=S.hitsScroll; S.hitsScroll=null; set({pub:null,pubPage:1,pubQ:'',pubGuessNote:'',pubCiteLab:'',pubCiteQuote:'',pubPreferPage:0,pubCiteSec:''}); restoreHitsScroll(y); return; } return set({pub:null,pubPage:1,pubQ:'',pubGuessNote:'',pubCiteLab:'',pubCiteQuote:'',pubPreferPage:0,pubCiteSec:''}); }
+    if(a==='pdfclose'){ if(globalThis.VATC_PDFREAD && VATC_PDFREAD.isOpen()) VATC_PDFREAD.close(); if(S.learnReturn) return leavePdfToLearn(); if(S.askReturn) return leavePdfToAsk(); resetCitePdfFind(); if(S.hitsScroll!=null){ const y=S.hitsScroll; S.hitsScroll=null; set({pub:null,pubPage:1,pubQ:'',pubGuessNote:'',pubCiteLab:'',pubCiteQuote:'',pubPreferPage:0,pubCiteSec:'',askReturn:null}); restoreHitsScroll(y); return; } return set({pub:null,pubPage:1,pubQ:'',pubGuessNote:'',pubCiteLab:'',pubCiteQuote:'',pubPreferPage:0,pubCiteSec:'',askReturn:null}); }
     if(a==='pdfprev'){ S.pubPage=Math.max(1,(S.pubPage||1)-1); pdfDraw(); return; }
     if(a==='pdfnext'){ S.pubPage=(S.pubPage||1)+1; pdfDraw(); return; }
     if(a==='pdfzoomout'||a==='pdfzoomin'){
-      if(S.learnReturn && globalThis.VATC_PDFREAD && VATC_PDFREAD.isOpen()){
+      if(isPubReader() && globalThis.VATC_PDFREAD && VATC_PDFREAD.isOpen()){
         VATC_PDFREAD.nudge(a==='pdfzoomin'?0.25:-0.25);
         return;
       }

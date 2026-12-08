@@ -25,7 +25,7 @@ ok('ACAD packets use shared needle path comment', /Future ACAD cite opens MUST/.
 
 ok('citePubAndSec blocks 00-80T as non-JO', /00-80T[\s\S]{0,120}pub:null/.test(html) || /NAVAIR 00-80T[\s\S]{0,200}pub:null/.test(html));
 ok('openLearnCite refuses missing pubs', /book\.missing[\s\S]{0,200}learnBlockedNote/.test(html) || /learnBlockedNote:rawCite/.test(html));
-ok('Learn cite PDF hides FIND UI', /Learn ACAD cite: clean PDF-only/.test(html) && /learnCite\?''/.test(html) || /hiddenFind/.test(html));
+ok('Learn cite PDF hides FIND UI', /Books-style pub reader|Learn ACAD cite: clean PDF-only/.test(html) && (/pubRead\?''/.test(html) || /learnCite\?''/.test(html) || /hiddenFind/.test(html)));
 ok('ACAD-0522 strip learning cite-first (no fps-dep mock)', /ACAD-0522 · strip learning \(cite-first\)/.test(html) && !/fps fps-dep/.test(html));
 ok('Topic4 strip details open by default', /fps-acad" open>/.test(html) || /fps-acad" open /.test(html));
 
@@ -532,6 +532,10 @@ ok('posProgress function', /function\s+posProgress\s*\(/.test(html));
 ok('rfcTrain FLASHCARDS seg', /function rfcExerciseBody\(\)/.test(html) && /function rfcTrain\(\)/.test(html));
 ok('no Learn TEST EXERCISE toggle', !/TEST EXERCISE/.test(html));
 ok('Learn cite PDF hides shelf', /if\(S\.pub && S\.learnReturn\) return pdfPaneHTML\(\)/.test(html));
+ok('Ask section open sets askReturn reader', /function openSecHit\(/.test(html) && /askReturn:ar/.test(html) && /function isPubReader\(/.test(html));
+ok('Ask reader hides console like Learn', /function askView\(\)[\s\S]{0,160}S\.askReturn\) return pdfPaneHTML\(\)/.test(html));
+ok('Ask reader uses continuous stage', /askRead[\s\S]{0,200}learn-stage/.test(html) || /pubRead[\s\S]{0,120}learn-stage/.test(html));
+ok('Ask section PREV/NEXT tools', /asksecprev/.test(html) && /function stepAskSec\(/.test(html) && /leavePdfToAsk\(/.test(html));
 ok('Reference PUBLICATIONS closed by default', /function pubShelfHTML\(/.test(html) && /<details class="pos-acads"><summary>PUBLICATIONS<\/summary>\$\{nest\}<\/details>/.test(html) && !/pos-acads"\$\{S\.pub\?'':' open'\}/.test(html) && !/<details class="pos-acads" open><summary>PUBLICATIONS/.test(html));
 ok('no standalone SECTIONS · FACMAN dropdown', !/<summary>SECTIONS · FACMAN<\/summary>/.test(html) && !/<summary>SECTIONS · 7110\.65<\/summary>/.test(html));
 ok('pub sections nested under each PUBLICATION', /function pubSectionsFor\(/.test(html) && /pub-nest/.test(html));
