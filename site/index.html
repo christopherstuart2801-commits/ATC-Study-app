@@ -5034,17 +5034,55 @@ function vectorAnswerHTML(query, hits){
     if(pg && (q===pg || q.endsWith(' '+pg))) n+=3;
     return n;
   }
-  function askBooksHTML(query, hits){
+  function askTitleMatchToks(h, query){
+    const b=h.book; if(!b) return [];
+    const bag=((b.title||'')+' '+(b.pa||'')+' '+(b.pg||'')).toLowerCase().replace(/[−–—]/g,'-');
+    const words=bag.split(/[^a-z0-9-]+/).filter(Boolean);
+    const skip={'what':1,'when':1,'where':1,'which':1,'how':1,'does':1,'the':1,'for':1,'and':1,'with':1};
+    const toks=String(query||'').toLowerCase().replace(/[−–—]/g,'-').split(/[^a-z0-9-]+/).filter(t=>t.length>2 && !skip[t]);
+    const hit=[];
+    toks.forEach(t=>{ if(words.some(w=>w===t || (t.length>=6 && w.indexOf(t)===0))) hit.push(t); });
+    return hit;
+  }
+  /* Alias/skill hits (score >= 1000, within 40 of the best) stay in front.
+     A heading that only repeats words already in that band does not jump them.
+     A heading that adds its own word — vertical, crash, identity — still leads. */
+  function askDisplayRank(hits, query){
+    const list=(hits||[]).slice();
     const order=['JO 7110.65','NFG FACMAN','Pilot/Controller Glossary','AIM'];
-    const ranked=(hits||[]).slice().sort((a,b)=>(askTitleScore(b,query)-askTitleScore(a,query)) || ((b.s||0)-(a.s||0)));
+    const topS=list.reduce((m,h)=>Math.max(m, h.s||0), 0);
+    const inBand=h=>topS>=1000 && (h.s||0)>=1000 && (h.s||0)>=topS-40;
+    const band=list.filter(inBand);
+    const bandTok=new Set();
+    band.forEach(h=>askTitleMatchToks(h, query).forEach(t=>bandTok.add(t)));
+    let bandMaxTs=0;
+    band.forEach(h=>{ const t=askTitleScore(h, query); if(t>bandMaxTs) bandMaxTs=t; });
+    const tier=h=>{
+      const ts=askTitleScore(h, query);
+      if(!band.length) return ts>0?1:0;
+      const extra=askTitleMatchToks(h, query).filter(t=>t.length>=5 && !bandTok.has(t));
+      if(!inBand(h) && extra.length && ts>bandMaxTs) return 3;
+      if(inBand(h) && ts>0) return 2;
+      if(!inBand(h) && ts>0) return 1;
+      return 0;
+    };
+    list.sort((a,b)=>{
+      const d=tier(b)-tier(a); if(d) return d;
+      const ts=askTitleScore(b, query)-askTitleScore(a, query); if(ts) return ts;
+      const ds=(b.s||0)-(a.s||0); if(ds) return ds;
+      const ga=order.indexOf(askGroupName(a)), gb=order.indexOf(askGroupName(b));
+      return (ga<0?99:ga)-(gb<0?99:gb);
+    });
+    return list;
+  }
+  function askBooksHTML(query, hits){
+    const ranked=askDisplayRank(hits, query);
     const groups={};
+    const names=[];
     ranked.forEach(h=>{
       const name=askGroupName(h);
-      (groups[name]=groups[name]||[]).push(h);
-    });
-    const names=Object.keys(groups).sort((a,b)=>{
-      const ta=askTitleScore(groups[a][0], query), tb=askTitleScore(groups[b][0], query);
-      return (tb-ta) || ((groups[b][0].s||0)-(groups[a][0].s||0)) || ((order.indexOf(a)<0?99:order.indexOf(a))-(order.indexOf(b)<0?99:order.indexOf(b)));
+      if(!groups[name]){ groups[name]=[]; names.push(name); }
+      groups[name].push(h);
     });
     if(!names.length) return askNoneHTML(query);
     return `<div class="ask-groups">${names.map(name=>{

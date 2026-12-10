@@ -694,7 +694,7 @@ if (sm) {
   let code = sm[1];
   code = code.replace(
     /document\.getElementById\('vatc'\)\.addEventListener\('click'[\s\S]*render\(\);\s*\}\)\(\);/,
-    'globalThis.__VATC={askHits,expandAsk,ASK_ALIASES,SKILLS,BOOK,bookResolve,askResultHTML,siftLookup,rfcLearn,phraseologyOf,homeView,learnView,syllabusFor,rfcExerciseBody,rfcTrain,FC_POS,posDeck,posProgress,SYLLABUS,S,FC_SETS,activeFcDeck,fcBody,fcSetChipRow,QZ_PARTS,QZ_DECKS,QZ_DUPES,QZ_MOVE,QZ_SRC_ORDER,QZ_CAT_OF,qzPartOf,pubShelfHTML,linkifyTblRefs,extractTblRefs,pageForCite,PUB_CH_PAGES,PUBS,askScanPubOrder,diversifyAskHits,pubIdForDoc,queueCrossPubFind};\n})();'
+    'globalThis.__VATC={askHits,expandAsk,ASK_ALIASES,SKILLS,BOOK,bookResolve,askResultHTML,askBooksHTML,siftLookup,rfcLearn,phraseologyOf,homeView,learnView,syllabusFor,rfcExerciseBody,rfcTrain,FC_POS,posDeck,posProgress,SYLLABUS,S,FC_SETS,activeFcDeck,fcBody,fcSetChipRow,QZ_PARTS,QZ_DECKS,QZ_DUPES,QZ_MOVE,QZ_SRC_ORDER,QZ_CAT_OF,qzPartOf,pubShelfHTML,linkifyTblRefs,extractTblRefs,pageForCite,PUB_CH_PAGES,PUBS,askScanPubOrder,diversifyAskHits,pubIdForDoc,queueCrossPubFind};\n})();'
   );
   try {
     eval(code);
@@ -719,6 +719,23 @@ if (sm) {
       ok('askResultHTML citation has FACMAN', /NFG FACMAN/.test(htmlOut || ''));
       const exp = V.expandAsk('how to pass a bay');
       ok('expandAsk prefer keys are 6-3', (exp.prefer || []).every(p => /6-3|TBL 6-4/i.test(p.pg || '')), JSON.stringify(exp.prefer));
+
+      function askLead(q){
+        const prev = V.S.tab;
+        V.S.tab = 'ask';
+        const out = V.askBooksHTML(q, V.askHits(q));
+        V.S.tab = prev;
+        const m = String(out||'').match(/<div class="ask-k"><b>([^<]*)<\/b>([^<]*)</);
+        return m ? (m[1]+' '+m[2]).replace(/\s+/g,' ').trim() : '';
+      }
+      const sepLead = askLead('radar separation minima same course');
+      ok('radar separation minima leads 5-5-4', /^5-5-4\b/.test(sepLead), sepLead);
+      ok('radar separation minima does not lead vertical', !/^4-5-1\b/.test(sepLead), sepLead);
+      ok('vertical separation minima still leads 4-5-1', /^4-5-1\b/.test(askLead('vertical separation minima')), askLead('vertical separation minima'));
+      ok('daily crash phone still leads 5-1-2', /^5-1-2\b/.test(askLead('daily crash phone test')), askLead('daily crash phone test'));
+      ok('aircraft identity still leads 2-3-5', /^2-3-5\b/.test(askLead('aircraft identity on a strip')), askLead('aircraft identity on a strip'));
+      ok('wake turbulence still leads 2-1-19', /^2-1-19\b/.test(askLead('wake turbulence separation behind a heavy')), askLead('wake turbulence separation behind a heavy'));
+      ok('beacon identify still leads 5-3-3', /^5-3-3\b/.test(askLead('how do I identify an aircraft with the beacon')), askLead('how do I identify an aircraft with the beacon'));
 
       const wsExp = V.expandAsk('work speed');
       const wsPref = JSON.stringify(wsExp.prefer || []);
