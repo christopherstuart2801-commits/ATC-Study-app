@@ -62,17 +62,11 @@
     var id = String(topic.id || '');
     var on = Number(step) || 0;
     var body = drawing(id, on);
-    var cite = '';
-    var refs = topic.refs || [];
-    for (var i = 0; i < refs.length; i++) {
-      if (refs[i] && refs[i][0] && refs[i][2] !== 'hdr' && refs[i][2] !== 'blocked') { cite = refs[i][0]; break; }
-    }
     return '<section class="aid" data-acad="' + esc(id) + '">' +
       '<p class="aid-k">' + esc(id) + '</p>' +
       '<h3>' + esc(topic.t || topic.full || '') + '</h3>' +
       '<p class="aid-req">' + esc(topic.req || '') + '</p>' +
       body +
-      (cite && !body ? '<p class="aid-cite">This lesson starts at ' + esc(cite) + '.</p>' : '') +
       '</section>';
   }
 
