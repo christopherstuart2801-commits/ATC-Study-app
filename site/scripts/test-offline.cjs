@@ -34,7 +34,7 @@ const sandbox = { self: {} };
 vm.runInNewContext(fs.readFileSync(path.join(site, 'offline', 'manifest.js'), 'utf8'), sandbox);
 const manifest = sandbox.self.VATC_MANIFEST;
 
-ok('manifest version matches builder', manifest.version === VERSION && manifest.version === '0.8.64-1');
+ok('manifest version matches builder', manifest.version === VERSION && manifest.version === '0.8.65-1');
 ok('committed manifest matches enumeration', JSON.stringify(manifest) === JSON.stringify(built));
 ok('precache is an explicit list', Array.isArray(manifest.precache) && manifest.precache.every(p => typeof p === 'string' && !/[*?]/.test(p)));
 ok('lazy list is explicit pdfs only', manifest.lazy.length === 25 && manifest.lazy.every(p => p.startsWith('docs/') && p.endsWith('.pdf') && !/[*?]/.test(p)));
@@ -48,7 +48,7 @@ manifest.precache.concat(manifest.lazy).forEach(p => {
 });
 
 const web = JSON.parse(fs.readFileSync(path.join(site, 'manifest.webmanifest'), 'utf8'));
-ok('web manifest is installable', web.name === 'VECTOR ATC' && web.display === 'standalone' && web.start_url === './index.html' && web.scope === './');
+ok('web manifest is installable', web.name === 'VECTOR' && web.short_name === 'VECTOR' && web.display === 'standalone' && web.start_url === './index.html' && web.scope === './');
 ok('web manifest does not claim a store or DoD approval', /not an app-store/i.test(web.description) && /not a Department of Defense approval/i.test(web.description));
 ok('icons are png and sized', ['icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'].every(rel => {
   const buf = fs.readFileSync(path.join(site, rel));
@@ -277,7 +277,7 @@ function envFor(fetchImpl, caches) {
 
   ok('page links the manifest and icons', /rel="manifest" href="manifest\.webmanifest"/.test(html) && /apple-touch-icon/.test(html) && /theme-color/.test(html));
   ok('page loads the guide and backup without a server', /src="offline\/head-guide\.js"/.test(html) && /src="offline\/backup\.js"/.test(html) && /src="offline\/client\.js"/.test(html));
-  ok('page version is 0.8.60 and progress stamp is unchanged', /const APP_VER='0\.8\.60'/.test(html) && /PROGRESS_VER='2026-10-21'/.test(html));
+  ok('page version is 0.8.61 and progress stamp is unchanged', /const APP_VER='0\.8\.61'/.test(html) && /PROGRESS_VER='2026-10-21'/.test(html));
   const roster = JSON.parse(fs.readFileSync(path.join(site, 'data/mock-users.json'), 'utf8'));
   const initials = (roster.user || []).find(u => u.username === 'cs');
   ok('initials account stores a hash and not a password', initials && /^[a-f0-9]{64}$/.test(initials.passwordHash) && !Object.prototype.hasOwnProperty.call(initials, 'password'));
@@ -290,7 +290,7 @@ function envFor(fetchImpl, caches) {
   ok('position log opens a record and codes are labeled', /function logScreen\(/.test(html) && /function logDeepHTML\(/.test(html) && /<span>Code<\/span>/.test(html) && /<span>For<\/span>/.test(html) && /<span>Unlocks<\/span>/.test(html) && /function lqUnlocked\(\)\{ return true; \}/.test(html) && !/lq-lock/.test(html) && !/LQs locked/.test(html) && !/This position is ahead/.test(html));
   ok('username match trims and ignores case', /function profileNameKey/.test(html) && /trim\(\)\.toLowerCase\(\)/.test(html) && /profileFindUser\(user\)/.test(html));
   ok('guide and feedback routes are in the page', /data-action="guide"/.test(html) && /data-action="feedback"/.test(html) && /#guide/.test(html) && /#feedback/.test(html));
-  ok('install guidance names Windows and iPhone without a store', /Add to Home Screen/.test(html) && /Install VECTOR ATC/.test(html) && /not an app-store download/.test(html) && /not a Department of Defense approval/.test(html));
+  ok('install guidance names Windows and iPhone without a store', /Add to Home Screen/.test(html) && /Install VECTOR/.test(html) && /not an app-store download/.test(html) && /not a Department of Defense approval/.test(html));
   ok('import asks before replace', /Replace all study progress on this device with this backup/.test(html) && /Cancel leaves current progress unchanged/.test(html) && /VATC_BACKUP\.apply\(/.test(html));
   ok('page does not add supabase or clear storage on update', !/supabase/i.test(html) && !/localStorage\.clear/.test(html));
   ok('storage status separates saved files from the browser estimate',

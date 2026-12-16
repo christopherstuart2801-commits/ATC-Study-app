@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "VECTOR ATC",
-  "short_name": "VECTOR ATC",
+  "name": "VECTOR",
+  "short_name": "VECTOR",
   "description": "On-device study aid for public air traffic control material already in this app. Not an app-store download and not a Department of Defense approval.",
   "start_url": "./index.html",
   "scope": "./",
