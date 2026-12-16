@@ -1,7 +1,7 @@
 /* Welcome note after sign-up. Plain text is the message. HTML is the same
    words with one button. No secrets and no personnel identifier. */
 
-const FROM = { email: 'vector@vectoratc.dev', name: 'VECTOR ATC' };
+const FROM = { email: 'vector@vectoratc.dev', name: 'VECTOR' };
 
 function clean(value, max) {
   return String(value || '').replace(/[\r\n<>]/g, ' ').trim().slice(0, max || 80);
@@ -17,11 +17,11 @@ function welcomeLetter(input) {
   const confirmUrl = /^https:\/\/[a-z0-9.-]+\/\?confirm=[A-Za-z0-9_-]+$/i.test(String(input && input.confirmUrl || ''))
     ? String(input.confirmUrl)
     : '';
-  const subject = confirmUrl ? 'Confirm your VECTOR ATC account' : 'Your VECTOR ATC account';
+  const subject = confirmUrl ? 'Confirm your VECTOR account' : 'Your VECTOR account';
   const text = [
     'Hello ' + first + ',',
     '',
-    'Your VECTOR ATC account for ' + station + ' is ready.',
+    'Your VECTOR account for ' + station + ' is ready.',
     'You sign in as ' + username + '.',
     '',
     confirmUrl ? 'Confirm your email (this link works once, for 24 hours):' : 'Open the app:',
@@ -37,12 +37,12 @@ function welcomeLetter(input) {
     '',
     'Android, in Chrome: tap the menu, then Add to Home screen or Install app.',
     '',
-    'VECTOR ATC'
+    'VECTOR'
   ].join('\n');
   const html = [
     '<div style="font-family:Georgia,Times,serif;color:#1d1d1f;max-width:32rem;margin:0 auto;padding:24px">',
     '<p style="font-size:28px;margin:0 0 12px">Hello ' + first + '</p>',
-    '<p>Your VECTOR ATC account for ' + station + ' is ready.</p>',
+    '<p>Your VECTOR account for ' + station + ' is ready.</p>',
     '<p>You sign in as <b>' + username + '</b>.</p>',
     confirmUrl
       ? '<p><a href="' + confirmUrl + '" style="display:inline-block;background:#1d1d1f;color:#fff;text-decoration:none;padding:12px 18px;border-radius:12px">Confirm your email</a></p><p>The link works once, for 24 hours. Then open the app: <a href="' + appUrl + '">' + appUrl + '</a></p>'
@@ -70,11 +70,11 @@ function resetLetter(input) {
     ? String(input.resetUrl)
     : '';
   if (!resetUrl || !username) return null;
-  const subject = 'Reset your VECTOR ATC password';
+  const subject = 'Reset your VECTOR password';
   const text = [
     'Hello ' + first + ',',
     '',
-    'A password reset was requested for your VECTOR ATC account.',
+    'A password reset was requested for your VECTOR account.',
     'You sign in as ' + username + '.',
     '',
     'Set a new password (this link works once, for 1 hour):',
@@ -82,12 +82,12 @@ function resetLetter(input) {
     '',
     'If you did not ask for this, you can ignore this note.',
     '',
-    'VECTOR ATC'
+    'VECTOR'
   ].join('\n');
   const html = [
     '<div style="font-family:Georgia,Times,serif;color:#1d1d1f;max-width:32rem;margin:0 auto;padding:24px">',
     '<p style="font-size:28px;margin:0 0 12px">Hello ' + first + '</p>',
-    '<p>A password reset was requested for your VECTOR ATC account.</p>',
+    '<p>A password reset was requested for your VECTOR account.</p>',
     '<p>You sign in as <b>' + username + '</b>.</p>',
     '<p><a href="' + resetUrl + '" style="display:inline-block;background:#1d1d1f;color:#fff;text-decoration:none;padding:12px 18px;border-radius:12px">Set a new password</a></p>',
     '<p>This link works once, for 1 hour. If you did not ask for this, you can ignore this note.</p>',

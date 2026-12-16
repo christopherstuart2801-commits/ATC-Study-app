@@ -139,7 +139,7 @@ try {
   await page.click('[data-action="device"]');
   await page.waitForSelector('.modal.device', { timeout: 10000 });
   const deviceText = await page.$eval('.modal.device', el => el.innerText);
-  if (!/Add to Home Screen/.test(deviceText) || !/Install VECTOR ATC/.test(deviceText) || !/not an app-store download/.test(deviceText) || !/not a Department of Defense approval/.test(deviceText)) fail('install guidance missing');
+  if (!/Add to Home Screen/.test(deviceText) || !/Install VECTOR/.test(deviceText) || !/not an app-store download/.test(deviceText) || !/not a Department of Defense approval/.test(deviceText)) fail('install guidance missing');
   else pass('device panel shows Windows and iPhone install guidance');
   if (!/Site files saved: \d+\/\d+ publications/.test(deviceText) || !/Browser storage estimate:/.test(deviceText) || !/may exclude the cache/.test(deviceText)) fail('storage wording missing: ' + deviceText.slice(0, 700));
   else pass('device panel counts saved publications separately from the browser estimate');
@@ -169,7 +169,7 @@ try {
 
   await page.setOfflineMode(true);
   await page.reload({ waitUntil: 'domcontentloaded', timeout: 30000 });
-  await page.waitForFunction(() => document.body.innerText.includes('VECTOR ATC') && document.body.innerText.includes('OFFLINE'), { timeout: 20000 });
+  await page.waitForFunction(() => document.body.innerText.includes('VECTOR') && document.body.innerText.includes('OFFLINE'), { timeout: 20000 });
   const kept = await page.evaluate(() => ({
     trainee: localStorage.getItem('vatc.trainee'),
     stats: localStorage.getItem('vatc.fcStats'),

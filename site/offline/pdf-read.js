@@ -190,7 +190,15 @@
     attach: attach,
     close: close,
     jump: jump,
-    nudge: nudge
+    nudge: nudge,
+    fitWidth: function () { if (live) nudgeTo(live, 1); },
+    fitPage: function () {
+      if (!live) return;
+      var aspect = live.aspects[(live.page || 1) - 1] || 1.294;
+      var pageH = live.viewW * aspect;
+      nudgeTo(live, clamp(live.viewH / Math.max(1, pageH), MIN_SCALE, MAX_SCALE));
+    },
+    page: function () { return live ? live.page : 1; }
   };
 
   var live = null;

@@ -138,7 +138,7 @@ test('welcome note names the person and the home-screen steps', () => {
     username: 'ada.ortiz',
     resetUrl: 'https://vectoratc.dev/?reset=abcDEF_123'
   });
-  assert.equal(reset.subject, 'Reset your VECTOR ATC password');
+  assert.equal(reset.subject, 'Reset your VECTOR password');
   assert.match(reset.text, /You sign in as ada\.ortiz/);
   assert.match(reset.text, /https:\/\/vectoratc\.dev\/\?reset=abcDEF_123/);
   assert.match(reset.text, /1 hour/);

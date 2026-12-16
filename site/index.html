@@ -10,8 +10,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="VECTOR ATC">
-<title>VECTOR ATC — KNFG</title>
+<meta name="apple-mobile-web-app-title" content="VECTOR">
+<meta name="description" content="VECTOR. On-device study for public air traffic control material already in this app.">
+<meta property="og:title" content="VECTOR">
+<meta property="og:description" content="On-device study for public air traffic control material. Not an app-store download.">
+<title>VECTOR — KNFG</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -554,12 +557,12 @@
   position:absolute; right:10px; bottom:10px; z-index:4;
   border:0; border-radius:999px; padding:5px 9px; cursor:pointer;
   background:rgba(28,28,30,.45); color:rgba(245,245,247,.92);
-  font:600 11px/1 Georgia, 'Iowan Old Style', Palatino, serif;
+  font:600 13px/1 var(--fd);
 }
 #vatc .learn-stage .pdfread-zoom{
   position:absolute; left:50%; top:10px; transform:translateX(-50%); z-index:4; pointer-events:none;
   background:rgba(28,28,30,.5); color:#f5f5f7; border-radius:999px; padding:4px 8px;
-  font:600 11px/1 Georgia, 'Iowan Old Style', Palatino, serif;
+  font:600 13px/1 var(--fd);
   opacity:0; transition:opacity .35s ease;
 }
 #vatc .learn-stage .pdfread-zoom.is-on{ opacity:1; }
@@ -925,9 +928,10 @@
     flex:1 0 calc((100% - 18px) / 5); min-width:calc((100% - 18px) / 5);
     justify-content:center; font-size:10px; letter-spacing:.02em; padding:10px 1px;
   }
+  #vatc .tabs:has([data-t="admin"]){ overflow-x:auto; }
   #vatc .tabs:has([data-t="admin"]) .tab{
-    flex:1 1 0; min-width:0; max-width:none; justify-content:center;
-    font-size:10px; letter-spacing:0; padding:8px 0; overflow:hidden;
+    flex:0 0 auto; min-width:max-content; max-width:none; justify-content:center;
+    font-size:10px; letter-spacing:.04em; padding:10px 8px;
   }
   #vatc .trackbar{ padding:8px 12px; gap:5px; }
   #vatc .tk{ min-height:36px; font-size:12px; }
@@ -1050,30 +1054,35 @@
 #vatc .log-empty{ color:var(--muted); font-size:13px; line-height:1.4; border:1px dashed var(--line); border-radius:10px; padding:12px; }
 #vatc .log-err{ color:#ffb4b4; font-size:13px; min-height:0; flex:1 0 100%; }
 #vatc .log-err:empty{ display:none; }
-#vatc:has(.acct){ background:#f5f5f7; color:#1d1d1f; border-color:transparent; box-shadow:none; }
+#vatc:has(.acct){ background:#070d0c; color:#f4f7f5; border-color:transparent; box-shadow:none; }
 #vatc:has(.acct)::after, #vatc:has(.acct) .grid-bg{ display:none; }
-#vatc .acct{ font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background:#f5f5f7; color:#1d1d1f; min-height:100%; }
-#vatc .acct-banner{ display:flex; align-items:center; gap:12px; padding:28px 22px 0; background:transparent; color:#1d1d1f; }
-#vatc .acct-mark{ width:36px; height:36px; display:grid; place-items:center; border-radius:10px; background:#fff; }
+#vatc .acct{ font-family:var(--fm); background:#070d0c; color:#f4f7f5; min-height:100%; padding:28px 20px 36px; }
+#vatc .acct-banner{ display:flex; align-items:center; gap:12px; max-width:28rem; margin:0 auto; padding:8px 4px 0; background:transparent; color:#f4f7f5; }
+#vatc .acct-mark{ width:36px; height:36px; display:grid; place-items:center; border-radius:10px; background:#102019; }
 #vatc .acct-mark svg{ width:22px; height:22px; }
-#vatc .acct-brand b{ display:block; font-family:Georgia, "Iowan Old Style", Palatino, "Times New Roman", serif; font-size:22px; letter-spacing:0; font-weight:600; text-transform:none; }
-#vatc .acct-brand span{ display:block; margin-top:2px; font-size:13px; letter-spacing:0; color:#6e6e73; }
-#vatc .acct-form{ max-width:26rem; margin:18px auto 40px; padding:28px 22px 32px; background:#fff; border-radius:22px; box-shadow:0 10px 30px rgba(0,0,0,.04); }
-#vatc .acct-form h1{ font-family:Georgia, "Iowan Old Style", Palatino, "Times New Roman", serif; font-size:34px; font-weight:600; letter-spacing:0; text-transform:none; color:#1d1d1f; margin:0 0 8px; line-height:1.15; }
-#vatc .acct-lead{ font-size:17px; line-height:1.45; margin:0 0 26px; color:#1d1d1f; }
-#vatc .acct-hint{ display:block; margin:-8px 0 16px; font-size:13px; color:#6e6e73; }
-#vatc .acct-form label{ display:block; margin:0 0 14px; font-size:13px; font-weight:600; color:#6e6e73; }
-#vatc .acct-form input{ display:block; width:100%; box-sizing:border-box; margin-top:6px; min-height:48px; padding:10px 14px; font:17px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-weight:400; color:#1d1d1f; background:#f5f5f7; border:0; border-radius:12px; }
-#vatc .acct-form input[readonly]{ color:#6e6e73; }
-#vatc .acct-face, #vatc .acct-submit{ display:block; width:100%; min-height:52px; border-radius:14px; font:600 17px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; cursor:pointer; }
-#vatc .acct-face{ margin:8px 0 0; color:#1d1d1f; background:#fff; border:1.5px solid #1d1d1f; }
-#vatc .acct-submit{ margin-top:8px; color:#fff; background:#1d1d1f; border:0; }
+#vatc .acct-brand b{ display:block; font-family:var(--sans); font-size:28px; letter-spacing:-.03em; font-weight:700; text-transform:none; }
+#vatc .acct-form{ max-width:28rem; margin:22px auto 0; padding:0 2px 8px; background:transparent; border:0; box-shadow:none; }
+#vatc .acct-form h1{ font-family:var(--sans); font-size:40px; font-weight:700; letter-spacing:-.03em; text-transform:none; color:#f4f7f5; margin:18px 0 8px; line-height:1.1; }
+#vatc .acct-lead{ font-size:17px; line-height:1.45; margin:0 0 22px; color:#d6e7df; }
+#vatc .acct-lead.acct-err{ color:#ffb4b4; }
+#vatc .acct-hint{ display:block; margin:-8px 0 16px; font-size:13px; color:#7d9489; }
+#vatc .acct-fields{ display:flex; flex-direction:column; }
+#vatc .acct-form label{ display:block; margin:0 0 14px; font-size:13px; font-weight:600; color:#9aafa4; }
+#vatc .acct-form input, #vatc .acct-form select{ display:block; width:100%; box-sizing:border-box; margin-top:6px; min-height:52px; padding:12px 14px; font:17px/1.3 var(--fm); font-weight:400; color:#f4f7f5; background:#102019; border:1px solid #1b2f29; border-radius:14px; }
+#vatc .acct-form input[readonly]{ color:#9aafa4; }
+#vatc .acct-pass{ display:flex; align-items:center; gap:8px; margin-top:6px; }
+#vatc .acct-pass input{ margin-top:0; flex:1; min-width:0; }
+#vatc .acct-eye{ flex:none; min-height:52px; min-width:72px; padding:0 12px; border-radius:14px; border:1px solid #1b2f29; background:#163028; color:#d6e7df; font:600 15px/1 var(--fd); cursor:pointer; }
+#vatc .acct-face, #vatc .acct-submit{ display:block; width:100%; min-height:52px; border-radius:14px; font:600 17px/1.2 var(--fd); cursor:pointer; }
+#vatc .acct-face{ margin:10px 0 0; color:#f4f7f5; background:transparent; border:1.5px solid #d6e7df; }
+#vatc .acct-submit{ margin-top:8px; color:#07110e; background:#f4f7f5; border:0; }
 #vatc .acct-submit:disabled{ opacity:.45; }
-#vatc .acct-text{ display:inline-block; margin-top:16px; padding:8px 0; background:none; border:0; color:#1d1d1f; font:16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; text-decoration:underline; cursor:pointer; }
-#vatc .acct input:focus-visible, #vatc .acct button:focus-visible{ outline:2px solid #1d1d1f; outline-offset:2px; }
+#vatc .acct-links{ display:flex; flex-direction:column; align-items:flex-start; gap:4px; margin-top:8px; }
+#vatc .acct-text{ display:inline-flex; align-items:center; min-height:44px; margin:0; padding:8px 0; background:none; border:0; color:#d6e7df; font:16px/1.3 var(--fm); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+#vatc .acct input:focus-visible, #vatc .acct button:focus-visible, #vatc .acct select:focus-visible{ outline:2px solid #f4f7f5; outline-offset:2px; }
 #vatc .acct-sheet{ background:rgba(0,0,0,.28); }
-#vatc .acct-dialog{ max-width:34rem; margin:10vh auto; background:#fff; color:#1d1d1f; padding:32px 28px 28px; border-radius:22px; font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
-#vatc .acct-dialog h2{ font-family:Georgia, "Iowan Old Style", Palatino, serif; font-size:28px; font-weight:600; letter-spacing:0; text-transform:none; margin:0 0 12px; }
+#vatc .acct-dialog{ max-width:34rem; margin:10vh auto; background:#fff; color:#1d1d1f; padding:32px 28px 28px; border-radius:22px; font-family:var(--fm); }
+#vatc .acct-dialog h2{ font-family:var(--sans); font-size:28px; font-weight:700; letter-spacing:-.03em; text-transform:none; margin:0 0 12px; }
 #vatc .acct-dialog p{ font-size:16px; line-height:1.45; margin:0 0 12px; }
 #vatc .acct-dialog .acct-submit{ margin-top:16px; }
 #vatc .log-preview{ border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin:0 0 12px; background:var(--panel); }
@@ -1108,21 +1117,138 @@
   #vatc .lq-table input, #vatc .lq-lines input{ background:#fff; color:#111; border-color:#333; }
   #vatc .lq-foot{ display:block; text-align:center; font-size:11px; letter-spacing:.08em; margin:18px 0 0; color:#111; }
 }
+#vatc{ padding-top:env(safe-area-inset-top, 0px); padding-bottom:env(safe-area-inset-bottom, 0px); }
+#vatc .lesson-now{ display:block; width:100%; text-align:left; margin:0 0 14px; padding:14px 16px 12px; border:1px solid var(--line); border-radius:16px; background:var(--panel); color:var(--text); cursor:pointer; }
+#vatc .lesson-now .lesson-k{ display:block; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+#vatc .lesson-now b{ display:block; margin:4px 0 10px; font-family:var(--sans); font-size:22px; font-weight:700; letter-spacing:-.03em; }
+#vatc .lesson-now .lesson-bar{ display:block; height:4px; border-radius:99px; background:#102019; overflow:hidden; }
+#vatc .lesson-now .lesson-bar i{ display:block; height:100%; background:var(--green); }
+#vatc .lesson-now .lesson-n{ display:block; margin-top:8px; color:var(--muted); font-size:13px; }
+#vatc .aid{ margin:0 0 14px; padding:14px 14px 12px; border:1px solid var(--line); border-radius:16px; background:#0c1614; }
+#vatc .aid-k{ margin:0 0 4px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+#vatc .aid h3{ margin:0 0 6px; font-family:var(--sans); font-size:22px; font-weight:700; letter-spacing:-.03em; text-transform:none; color:var(--text); }
+#vatc .aid-req{ margin:0 0 12px; font-size:14px; line-height:1.4; color:#c5d9cf; }
+#vatc .aid-cite{ margin:8px 0 0; font-size:12px; line-height:1.4; color:var(--muted); }
+#vatc .aid-svg{ width:100%; height:auto; display:block; background:#07110e; border-radius:12px; }
+#vatc .aid-flow{ display:flex; flex-wrap:wrap; gap:8px; align-items:stretch; }
+#vatc .aid-step{ flex:1 1 120px; min-height:72px; text-align:left; padding:10px 12px; border-radius:12px; border:1px solid var(--line); background:#102019; color:var(--text); cursor:pointer; }
+#vatc .aid-step.on{ border-color:var(--green); }
+#vatc .aid-step b{ display:block; font-family:var(--sans); font-size:18px; font-weight:700; letter-spacing:-.03em; }
+#vatc .aid-step span{ display:block; font-size:14px; }
+#vatc .aid-step small{ display:block; margin-top:4px; color:var(--muted); font-size:11px; }
+#vatc .aid-arrow{ align-self:center; color:var(--muted); }
+@media (orientation:landscape) and (min-width:740px){
+  #vatc{ max-width:none; border-radius:0; border:0; box-shadow:none; }
+  #vatc #app{ flex:1; min-height:0; min-width:0; display:grid; grid-template-columns:168px minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); }
+  #vatc .stickhead{ display:contents; }
+  #vatc .top{ grid-column:1 / -1; grid-row:1; }
+  #vatc .tabs{ grid-column:1; grid-row:2; flex-direction:column; align-items:stretch; overflow:auto; border-bottom:0; border-right:1px solid var(--line); padding:8px; position:static; height:auto; max-height:none; }
+  #vatc .tab{ width:100%; justify-content:flex-start; border-radius:10px; min-height:44px; flex:0 0 auto; }
+  #vatc .tabhint{ display:none; }
+  #vatc .scrollmain{ grid-column:2; grid-row:2; min-width:0; min-height:0; }
+  #vatc .pdfstage, #vatc .pdfstage.learn-stage{ max-height:none; min-height:0; flex:1; }
+  #vatc .scrollmain.learn-read{ height:100%; }
+  #vatc .pos6{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+  #vatc .choices, #vatc .fc-mc{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  #vatc .acct{ display:flex; flex-direction:column; justify-content:flex-start; align-items:center; height:100%; min-height:0; overflow:auto; padding:4px 24px 8px; grid-column:1 / -1; grid-row:1 / -1; }
+  #vatc .acct-banner, #vatc .acct-form{ width:min(40rem, 100%); max-width:40rem; }
+  #vatc .acct-banner{ padding-top:0; }
+  #vatc .acct-form{ margin-top:6px; }
+  #vatc .acct-form h1{ font-size:26px; margin:2px 0 4px; }
+  #vatc .acct-lead{ margin-bottom:6px; font-size:15px; }
+  #vatc .acct-form label{ margin-bottom:6px; }
+  #vatc .acct-form input, #vatc .acct-form select, #vatc .acct-eye, #vatc .acct-submit, #vatc .acct-face{ min-height:40px; }
+  #vatc .acct-fields{ display:grid; grid-template-columns:1fr 1fr; gap:0 14px; }
+  #vatc .aid-flow{ flex-wrap:nowrap; }
+}
+/* Direct type and the full-screen publication reader. */
+#vatc{ --bg:#000; --panel:#000; --panel2:#141414; --line:#2c2c2e; --text:#f5f5f7; --muted:#aeaeb2; --accent:#30d158; }
+#vatc .tab, #vatc .btn, #vatc .acct-submit, #vatc .acct-face, #vatc .seg button{ font-weight:600; letter-spacing:-.01em; text-transform:none; }
+#vatc .tab{ border:0; border-radius:10px; background:transparent; min-height:44px; }
+#vatc .tab.on{ background:var(--accent); color:#04150d; border-color:transparent; }
+#vatc .btn{ background:var(--accent); color:#04150d; border:0; min-height:44px; letter-spacing:-.01em; }
+#vatc .pcard, #vatc .pcard.ptile, #vatc .lesson-now, #vatc .aid{ border:0; background:transparent; box-shadow:none; }
+#vatc .pcard.ptile .pcpct, #vatc .pcpct{ position:static; display:block; font-size:28px; font-weight:700; letter-spacing:-.04em; color:var(--text); font-family:var(--fd); }
+#vatc .lesson-k, #vatc .aid-k, #vatc .grp, #vatc .stnbar{ letter-spacing:.02em; text-transform:none; font-weight:600; font-size:13px; }
+#vatc::after, #vatc .grid-bg{ display:none; }
+#vatc .rfc-pg, #vatc .pdfpg, #vatc .citation, #vatc .srcchip, #vatc .fccite, #vatc .fh-cite, #vatc .freqrow .v, #vatc .booktxt{ font-family:var(--fm); }
+#vatc[data-theme="light"]{ --bg:#f5f5f7; --panel:#fff; --panel2:#fff; --line:#d2d2d7; --text:#1d1d1f; --muted:#3a3a3c; --accent:#0b6b3a; color:var(--text); background:var(--bg); }
+#vatc[data-theme="sepia"]{ --bg:#f4ecd8; --panel:#f4ecd8; --panel2:#efe4cc; --line:#d9cbb3; --text:#2b2118; --muted:#5c4a38; --accent:#6b3e16; color:var(--text); background:var(--bg); }
+#vatc[data-theme="contrast"]{ --bg:#000; --panel:#000; --panel2:#000; --line:#fff; --text:#fff; --muted:#fff; --accent:#ffe14a; color:#fff; background:#000; }
+#vatc[data-theme="contrast"] .btn, #vatc[data-theme="contrast"] .tab.on{ color:#000; background:var(--accent); }
+#vatc[data-text="lg"] .body, #vatc[data-text="lg"] .reflow-body, #vatc[data-text="lg"] .aid, #vatc[data-text="lg"] .pn, #vatc[data-text="lg"] .tab, #vatc[data-text="lg"] .acct-lead{ font-size:20px; }
+#vatc[data-text="xl"] .body, #vatc[data-text="xl"] .reflow-body, #vatc[data-text="xl"] .aid, #vatc[data-text="xl"] .pn, #vatc[data-text="xl"] .tab, #vatc[data-text="xl"] .acct-lead, #vatc[data-text="xl"] .acct-form label{ font-size:24px; }
+#vatc[data-text="xl"] h1, #vatc[data-text="xl"] .aid h3, #vatc[data-text="xl"] .lesson-now b, #vatc[data-text="xl"] .acct-form h1{ font-size:34px; }
+#vatc[data-readfont="open"] .reflow-body{ font-family:Verdana, "Trebuchet MS", sans-serif; letter-spacing:.01em; }
+#vatc[data-readfont="mono"] .reflow-body{ font-family:var(--fm); }
+@media (prefers-reduced-motion: reduce){
+  #vatc, #vatc *{ animation:none !important; transition:none !important; }
+}
+#vatc.pub-full .top, #vatc.pub-full .tabs, #vatc.pub-full .tabhint, #vatc.pub-full .status, #vatc.pub-full .citestep, #vatc.pub-full .pdfbar, #vatc.pub-full .secban{ display:none !important; }
+#vatc.pub-full, #vatc.pub-full #app, #vatc.pub-full .wrap, #vatc.pub-full .scrollmain, #vatc.pub-full .body, #vatc.pub-full .pdfbox, #vatc.pub-full .pdfstage{ background:var(--bg); max-width:none; }
+#vatc.pub-full #app{ display:block; }
+#vatc.pub-full .scrollmain{ position:fixed; inset:0; z-index:30; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+#vatc.pub-full .pdfstage{ height:100%; max-height:none; }
+#vatc.pub-full .pdfbox:has(.pubchrome.is-on){ padding-top:calc(64px + env(safe-area-inset-top, 0px)); }
+#vatc .pubchrome{ display:none; position:absolute; inset:0; z-index:40; pointer-events:none; }
+#vatc.pub-full .pubchrome.is-on{ display:block; }
+#vatc .pubbar{ pointer-events:auto; position:absolute; left:max(8px, env(safe-area-inset-left)); right:max(8px, env(safe-area-inset-right)); top:max(6px, env(safe-area-inset-top)); height:48px; display:flex; align-items:center; gap:2px; padding:0 4px; border-radius:16px; background:rgba(28,28,30,.62); color:#fff; -webkit-backdrop-filter:blur(22px); backdrop-filter:blur(22px); }
+#vatc .pubbar button{ width:44px; height:44px; min-width:44px; min-height:44px; padding:0; margin:0; border:0; border-radius:12px; background:transparent; color:#fff; display:grid; place-items:center; font-weight:700; }
+#vatc .pubbar svg{ width:22px; height:22px; display:block; }
+#vatc .pubbar button[aria-pressed="true"]{ background:rgba(255,255,255,.16); }
+#vatc .pubfind, #vatc .pubgo, #vatc .pubdots, #vatc .pubmore{ display:none; }
+#vatc .pubbar.is-search .pubico{ display:none; }
+#vatc .pubbar.is-search .pubfind{ display:flex; flex:1; align-items:center; gap:6px; min-width:0; pointer-events:auto; }
+#vatc .pubfind input, #vatc .pubgo input{ flex:1; min-width:0; height:36px; border:0; border-radius:10px; background:rgba(255,255,255,.14); color:#fff; padding:0 10px; font:16px/1 var(--sans); }
+#vatc .pubhits{ min-width:2.5rem; font-size:13px; font-weight:600; }
+#vatc .pubedge{ pointer-events:auto; position:absolute; top:50%; width:44px; height:44px; border:0; border-radius:22px; background:rgba(28,28,30,.45); color:#fff; display:grid; place-items:center; -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); }
+#vatc .pubedge-l{ left:max(6px, env(safe-area-inset-left)); transform:translateY(-50%); }
+#vatc .pubedge-r{ right:max(6px, env(safe-area-inset-right)); transform:translateY(-50%); }
+#vatc .pubscrub{ pointer-events:auto; position:absolute; left:max(16px, env(safe-area-inset-left)); right:max(16px, env(safe-area-inset-right)); bottom:max(8px, env(safe-area-inset-bottom)); height:28px; display:flex; align-items:center; gap:8px; }
+#vatc .pubscrub input{ flex:1; height:28px; margin:0; accent-color:#fff; }
+#vatc .pubpg{ min-width:3.2rem; text-align:right; font-size:12px; font-weight:600; color:#fff; }
+#vatc .pubmore, #vatc .pubgo, #vatc .pubdots{ pointer-events:auto; position:absolute; top:60px; z-index:41; border-radius:14px; background:rgba(28,28,30,.88); color:#fff; -webkit-backdrop-filter:blur(22px); backdrop-filter:blur(22px); }
+#vatc .pubmore.is-on, #vatc .pubgo.is-on, #vatc .pubdots.is-on{ display:block; }
+#vatc .pubmore{ right:max(8px, env(safe-area-inset-right)); min-width:200px; padding:6px; }
+#vatc .pubmore button, #vatc .pubgo button{ display:block; width:100%; min-height:44px; text-align:left; padding:0 12px; border:0; border-radius:10px; background:transparent; color:#fff; font-weight:600; }
+#vatc .pubgo{ left:50%; transform:translateX(-50%); display:none; padding:8px; }
+#vatc .pubgo.is-on{ display:flex; gap:8px; align-items:center; }
+#vatc .pubdots{ left:50%; transform:translateX(-50%); padding:8px; }
+#vatc .pubdots.is-on{ display:flex; gap:8px; }
+#vatc .pubdots button{ width:44px; height:44px; min-width:44px; border:0; border-radius:22px; }
+@media (prefers-reduced-motion: reduce){
+  #vatc .pubchrome{ transition:none; }
+}
+#vatc .reflow{ display:none; padding:24px; max-width:40rem; margin:0 auto; }
+#vatc .reflow.is-on{ display:block; }
+#vatc .reflow-body{ font-family:var(--fm); font-size:calc(18px * var(--read-size, 1)); line-height:var(--read-leading, 1.45); margin:0; padding:0 var(--read-margin, 0px); }
+#vatc .reflow-body .is-said{ background:var(--accent); color:#04150d; }
+#vatc .pubspread{ display:none; }
+#vatc.pub-full.pub-spread .pubspread{ display:flex; gap:12px; height:100%; align-items:center; justify-content:center; }
+#vatc.pub-full.pub-spread .pdfread-world{ visibility:hidden; }
+#vatc .pubspread canvas{ max-height:100%; width:auto; background:#fff; }
+#vatc .pubdraw{ position:absolute; top:0; bottom:0; left:0; width:min(360px, 86vw); z-index:45; overflow:auto; background:#0c0c0e; color:#fff; padding:16px; }
+#vatc .pubdraw button{ display:block; width:100%; text-align:left; min-height:44px; margin:0 0 4px; background:transparent; color:#fff; border:0; font-weight:600; }
+#vatc .readset{ display:grid; gap:8px; padding:8px 0; }
+@media (prefers-reduced-motion: reduce){
+  #vatc .pubtools{ transition:none; }
+}
 </style>
 
 <div id="vatc"><a class="skip" href="#vatc-main">Skip to content</a><div class="grid-bg"></div><div class="wrap"><div id="app"></div></div></div>
 
 <script src="offline/position-records.js"></script>
-<script src="offline/xlsx-lite.js"></script>
+<script src="offline/xlsx-lite.js" defer></script>
 <script src="offline/student-log.js"></script>
 <script src="offline/local-lq.js"></script>
-<script src="offline/backup.js"></script>
+<script src="offline/backup.js" defer></script>
 <script src="offline/head-guide.js"></script>
 <script src="offline/client.js"></script>
 <script src="data/vector-config.js"></script>
 <script src="offline/data-api.js"></script>
-<script src="offline/station-build.js"></script>
+<script src="offline/station-build.js" defer></script>
 <script src="offline/pdf-read.js"></script>
+<script src="offline/acad-visuals.js"></script>
 <script>
 (function(){
   const root=document.getElementById('app');
@@ -3424,7 +3550,7 @@
     else if(!isUcDeck(k)) return '';
     const g=(FC_UC_GUIDE[pos]||{})[k]; if(!g) return '';
     const gOpen=pm?!!S.fcGuidePkOpen:!S.fcGuideShut; /* picker sets: guide starts collapsed so the card stays above the fold */
-    return `<details class="fc-guide"${gOpen?' open':''}><summary data-action="fcguide"><span class="muted">GUIDE</span> <b>${escTxt(UC_LAB[k]||'')}</b></summary><div class="fcg-b"><p><span>COVERS</span>${escTxt(g.covers)}</p><p><span>FROM</span>${escTxt(g.from)}</p></div></details>`;
+    return '';
   }
   function qzPartOf(k){
     if(!k||k==='pos') return '';
@@ -4925,7 +5051,7 @@ function vectorSnippetFromBook(b, query){
     return {kind:'quote', text:shortQuote(raw, 180)};
   }
 function vectorAnswerHTML(query, hits){
-    const empty=`<div class="vector-ans"><div class="va-who">VECTOR</div><div class="va-body">Not in the loaded pub library with a solid hit. Try a paragraph (e.g. 6-2-12), a PCG term, or a local phrase — I will not invent frequencies, minima, or SIDs.</div><div class="va-note">Ask answers from on-device pubs only — first-line fact, short steps when procedural. No invented freqs, minima, or SIDs.</div></div>`;
+    const empty=`<div class="vector-ans"><div class="va-who">VECTOR</div><div class="va-body">Not in the loaded publications.</div></div>`;
     if(!hits || !hits.length) return empty;
     const h=vectorPickHit(hits);
     if(!h) return empty;
@@ -4948,7 +5074,7 @@ function vectorAnswerHTML(query, hits){
       const needle=escTxt(findNeedleFromBook(b)).replace(/"/g,'&quot;');
       return `<div class="vector-ans"><div class="va-who">VECTOR · ${escTxt(h.band||'HIT')}</div><div class="va-body">${body}</div>
         <div class="va-cite"><button type="button" class="srcchip" data-action="openfindhit" data-pub="${pub}" data-doc="${escTxt(b.doc||'')}" data-needle="${needle}" data-cite="${escTxt(b.cite||'')}">${I.ext} ${escTxt(cite)}</button></div>
-        <div class="va-note">Verify in the pub — </div></div>`;
+        </div>`;
     }
     if(h.e){
       const e=h.e, src=e.src||{};
@@ -4958,7 +5084,7 @@ function vectorAnswerHTML(query, hits){
       const needle=escTxt(shortQuote(e.a||e.q||'', 60)).replace(/"/g,'&quot;');
       return `<div class="vector-ans"><div class="va-who">VECTOR · ${escTxt(h.band||'HIT')}</div><div class="va-body">${escTxt(ans)}</div>
         <div class="va-cite"><button type="button" class="srcchip" data-action="openfindhit" data-pub="${pub}" data-doc="${escTxt(src.doc||'')}" data-needle="${needle}">${I.ext} ${escTxt(cite)}</button></div>
-        <div class="va-note">Verify in the pub — </div></div>`;
+        </div>`;
     }
     return empty;
   }
@@ -5053,12 +5179,12 @@ function vectorAnswerHTML(query, hits){
     }).join('')}</div>`;
   }
   function askNoneHTML(query){
-    return `<div class="ask-empty"><p>No matches for “${escTxt(query)}”.</p><p>Try a paragraph number, like 2-1-6, or fewer words.</p></div>`;
+    return `<div class="ask-empty"><p>No matches for “${escTxt(query)}”.</p></div>`;
   }
   function askIdleHTML(){
     const rows=askRecent().map(q=>`<button type="button" data-action="askrecent" data-q="${escTxt(q)}">${escTxt(q)}</button>`).join('');
     const recent=rows?`<div class="ask-recent-h">Recent<button type="button" data-action="askrecentclear">Clear</button></div><div class="ask-recent">${rows}</div>`:'';
-    return `<div class="ask-empty"><p>Type a couple of words, or the section you know a publication by. Matches show the paragraph number, the title, and a short snippet.</p>${recent}</div>`;
+    return recent?`<div class="ask-empty">${recent}</div>`:'';
   }
   let askDeepTimer=null;
   function scheduleAskDeep(q){
@@ -5080,7 +5206,7 @@ function vectorAnswerHTML(query, hits){
     if(S.tab==='ask') S.askDoneQ=q;
     if(!q){ box.innerHTML=S.tab==='ask'?askIdleHTML():''; return; }
     if(S.pub){
-      box.innerHTML='<div class="note">'+(S.tab==='ask'?'Open in the publication. ← RESULTS returns to this list.':'PDF open — ← BACK returns to hits · CLEAR resets.')+'</div>';
+      box.innerHTML='';
       return;
     }
     /* v0.8.22: paragraph-number lookup first — a pure number query (557, FACMAN 5-5-7, TBL 5-3) shows section headings only */
@@ -5115,7 +5241,7 @@ function vectorAnswerHTML(query, hits){
     }).join('');
     const crossMount='<div id="crosspubhits" class="findhits" aria-live="polite"></div>';
     if(!hits.length){
-      box.innerHTML=sjHTML+pxHTML+(pxHTML?'':(S.tab==='ask' ? askNoneHTML(q) : '<div class="lkempty">No matching passages.</div>'))+crossMount;
+      box.innerHTML=sjHTML+pxHTML+(pxHTML?'':(S.tab==='ask' ? askNoneHTML(q) : ''))+crossMount;
     } else if(S.tab==='ask'){
       box.innerHTML=sjHTML+askBooksHTML(q, hits)+pxHTML+crossMount;
     } else {
@@ -5170,7 +5296,7 @@ function vectorAnswerHTML(query, hits){
         <button type="button" class="btn-back" data-action="findback"${deep?'':' hidden'} title="Back to results">${S.pub?'← RESULTS':'← BACK'}</button>
         <button type="button" class="btn-ghost" data-action="findclear"${deep?'':' hidden'}>CLEAR</button>
       </div>
-      <div class="findbar"><input id="reflk" placeholder="crash phone or 2-1-6" autocomplete="off" spellcheck="false" enterkeyhint="search" value="${q}"><button class="btn" data-action="findgo">ASK</button></div>
+      <div class="findbar"><input id="reflk" placeholder="Search" autocomplete="off" spellcheck="false" enterkeyhint="search" value="${q}"><button class="btn" data-action="findgo">ASK</button></div>
       <div id="refhits">${(S.refQ||'').trim()?'':askIdleHTML()}</div>
     </div>`;
   }
@@ -5183,7 +5309,7 @@ function vectorAnswerHTML(query, hits){
         <button type="button" class="btn-back" data-action="findback"${deep?'':' hidden'} title="Back one level">← BACK</button>
         <button type="button" class="btn-ghost" data-action="findclear"${deep?'':' hidden'}>CLEAR</button>
       </div>
-      <div class="findbar"><input id="reflk" placeholder="Find in publications" autocomplete="off" spellcheck="false" value="${q}"><button class="btn" data-action="findgo">FIND</button></div>
+      <div class="findbar"><input id="reflk" placeholder="Search" autocomplete="off" spellcheck="false" value="${q}"><button class="btn" data-action="findgo">FIND</button></div>
       <div id="refhits">${(S.refQ||'').trim()?'':''}</div>
     </div>`;
   }
@@ -5193,14 +5319,13 @@ function vectorAnswerHTML(query, hits){
     const btn=(cite,title,lab)=>`<button type="button" class="btn-ghost" data-action="rfcref" data-cite="${cite}" data-title="${title}" data-k="4:${cite}">${lab}</button>`;
     // Cite-first strip LEARNING (ACAD-0522) — open real pubs; no App D mock grind
     return `<div class="fps-block">
-      <div class="fps-h">ACAD-0522 · strip learning (cite-first)</div>
-      <div class="fps-sub">1 · Radar abbreviations — start here</div>
-      <div class="fps-cite">${btn('FACMAN 6-1-11','Abbreviations','6-1-11. ABBREVIATIONS')} → ${btn('FACMAN TBL 6-3','Abbreviations','TBL 6-3')} — local radar marks used with JO 7110.65 contractions.</div>
-      <div class="fps-sub">2 · Fill / mark rules</div>
-      <div class="fps-cite">${btn('FACMAN 6-1-10','Flight Progress Strips','6-1-10. FLIGHT PROGRESS STRIPS')} · ${btn('FACMAN 5-1-10','Strip Marking Procedures','5-1-10. STRIP MARKING PROCEDURES')} · JO ${btn('7110.65 2-3-1','General (strips)','2-3-1. GENERAL')} / ${btn('7110.65 2-3-4','Terminal Data Entries','2-3-4. TERMINAL DATA ENTRIES')} / ${btn('7110.65 2-3-10','Control Symbology','2-3-10. CONTROL SYMBOLOGY')}</div>
-      <div class="fps-sub">3 · Pub examples (open the figure pages)</div>
-      <div class="fps-cite">${btn('FACMAN FIG D-4','Radar Departure Strips','FIG D-4')} · ${btn('FACMAN FIG D-5','Radar Arrival Strips','FIG D-5')} · ${btn('FACMAN FIG D-6','Other Radar Strips','FIG D-6')} — learn marks from the PDF. BACK returns here.</div>
-      <div class="fps-note">Order: 6-1-11 / TBL 6-3 → fill rules → FIG D-4/D-5/D-6. Open the pubs — no App D mock grind.</div>
+      <div class="fps-h">ACAD-0522 · strip learning</div>
+      <div class="fps-sub">Radar abbreviations</div>
+      <div class="fps-cite">${btn('FACMAN 6-1-11','Abbreviations','6-1-11. ABBREVIATIONS')} ${btn('FACMAN TBL 6-3','Abbreviations','TBL 6-3')}</div>
+      <div class="fps-sub">Fill / mark rules</div>
+      <div class="fps-cite">${btn('FACMAN 6-1-10','Flight Progress Strips','6-1-10. FLIGHT PROGRESS STRIPS')} ${btn('FACMAN 5-1-10','Strip Marking Procedures','5-1-10. STRIP MARKING PROCEDURES')} ${btn('7110.65 2-3-1','General (strips)','2-3-1. GENERAL')} ${btn('7110.65 2-3-4','Terminal Data Entries','2-3-4. TERMINAL DATA ENTRIES')} ${btn('7110.65 2-3-10','Control Symbology','2-3-10. CONTROL SYMBOLOGY')}</div>
+      <div class="fps-sub">Pub examples</div>
+      <div class="fps-cite">${btn('FACMAN FIG D-4','Radar Departure Strips','FIG D-4')} ${btn('FACMAN FIG D-5','Radar Arrival Strips','FIG D-5')} ${btn('FACMAN FIG D-6','Other Radar Strips','FIG D-6')}</div>
     </div>`;
   }
   function acadChipRow(){
@@ -5212,8 +5337,7 @@ function vectorAnswerHTML(query, hits){
   }
   function rfcLearn(){
     const pack=syllabusFor(S.pos); const RFC=pack.list;
-    const sharedBanner=isTowerPaperPos(S.pos)?'<div class="explain">Clearance Delivery / Flight Data · Tower packet Topics 1–4. LQs are a verified starter bank; missing pubs remain blocked.</div>':'';
-    const demoBanner=sharedBanner+(pack.demo?`<div class="pill warn" style="margin:0 0 8px">SAMPLE · ${PN[S.pos]||S.pos} — Final ACADs until this position’s paper lands</div>`:'');
+    const demoBanner=pack.demo?`<div class="pill warn" style="margin:0 0 8px">SAMPLE</div>`:'';
     const T=RFC.find(t=>t.n===S.rfcTopic);
     if(!T){
       const cards=RFC.map(t=>{
@@ -5226,9 +5350,7 @@ function vectorAnswerHTML(query, hits){
         return `<div class="rfc-topic rfc-topic-slim"><button type="button" class="rfc-check ${ton?'on':''}" data-action="acadcheck" data-k="${tk}" title="Mark topic done">${ton?'✓':''}</button><div data-action="acad" data-n="${t.n}" class="rfc-topic-body"><span class="rfc-n">${t.n}</span>${codes}<span class="rfc-tt">${t.t}</span><span class="muted rfc-prog" data-topic="${t.n}">${refDone}/${refTot}</span></div></div>`;
       }).join('');
       const posLab=(PN[S.pos]||'POSITION').toUpperCase();
-      const head=pack.demo
-        ?`<div class="qmeta"><span class="pill warn">ACAD · ${posLab} (SAMPLE)</span><span class="muted" style="font-size:10px">Topics → checklist → PDF cite</span></div>`
-        :`<div class="muted" style="font-size:10px;margin:0 0 8px">Topics → checklist → PDF cite</div>`;
+      const head=pack.demo?`<div class="qmeta"><span class="pill warn">ACAD · ${posLab} (SAMPLE)</span></div>`:'';
       return `${demoBanner}${qzAttachHTML(S.pos)}${head}
         ${cards}`;
     }
@@ -5270,20 +5392,21 @@ function vectorAnswerHTML(query, hits){
     return `${demoBanner}<div class="lesson"><div class="lh"><div class="lt"><span class="rfc-n">${T.n}</span> <span class="rfc-acad">${T.id}</span><span class="muted rfc-prog" data-topic="${T.n}">${T.towerPaper?`${done}/${trackedRefs.length}${citeRefs.length>trackedRefs.length?` · ${citeRefs.length-trackedRefs.length} blocked`:""}`:`${done}/${citeRefs.length}`}</span>${mkDoneHTML(tk)}${profileTestBox(T)}</div><button class="mc" data-action="rfclist">Topics</button></div>
         <div class="rfc-tt rfc-tt-slim">${T.full}</div>
         <div class="muted" style="font-size:10px;margin:0 0 8px;line-height:1.35">${T.req}</div>
+        ${acadStageHTML(T)}
         <div class="learn-sticky">${aaChips}${refDd}</div>
         ${S.learnBlockedNote?`<div class="pill warn" style="margin:0 0 8px">${escTxt(S.learnBlockedNote)}</div>`:''}
         <div class="rfc-grid rfc-grid-dense">${(showRefs.some(isHdr)||aaFocus)?`<div class="rfc-grid-span">${col(showRefs)}</div>`:`<div>${col(citeRefs.slice(0,mid))}</div><div>${col(citeRefs.slice(mid))}</div>`}</div>
         ${!T.towerPaper&&T.n===4?`<details class="pos-acads fps-acad" open><summary>Strip learning · ACAD-0522 · open 6-1-11 / TBL 6-3 first</summary>${facmanStripBlock()}</details>`:''}
-        ${T.localLq?localLqHTML(T):(T.towerPaper&&!T.test.length?'<div class="explain">No sourced LQs yet. Source publication needed; rubric headings are not answers.</div>':`<div class="navrow"><span></span><button class="btn" data-action="rfctest" data-n="${T.n}">TEST ${T.n} ${I.arrow}</button></div>`)}
+        ${T.localLq?localLqHTML(T):(T.test&&T.test.length?`<div class="navrow"><span></span><button class="btn" data-action="rfctest" data-n="${T.n}">Quiz me</button></div>`:'')}
       </div>`;
   }
 
   function rfcExerciseBody(){
     const pack=syllabusFor(S.pos); const RFC=pack.list;
     const n=S.rfcTopic||1; const T=RFC.find(t=>t.n===n)||RFC[0];
-    if(T.towerPaper&&!T.test.length) return '<div class="explain">No sourced LQs yet. PUB NEEDED: NAVAIR weather. The supplied visibility rubric is not answer text.</div>';
+    if(T.towerPaper&&!T.test.length) return '';
     const qs=T.test||[];
-    if(T.localLq||!qs.length) return '<div class="explain">No answer key on this lesson. The prompts are on the lesson card.</div>';
+    if(T.localLq||!qs.length) return '';
     const i=Math.min(S.rfcQi, qs.length-1), item=qs[i];
     const pct=Math.round(i/qs.length*100);
     const after=S.rfcReveal?`<div class="explain reveal"><div class="grn" style="margin-bottom:8px">${item.a}</div>
@@ -5295,7 +5418,7 @@ function vectorAnswerHTML(query, hits){
       <div class="progressbar"><i style="width:${pct}%"></i></div>
       <div class="ex-done">${mkDoneHTML('topic:'+S.pos+':'+T.n)}</div>
       <div class="qstem reveal">${item.q}</div>
-      <textarea class="fillbox" id="rfcans" placeholder="Short answer — then reveal" ${S.rfcReveal?'disabled':''}></textarea>
+      <textarea class="fillbox" id="rfcans" placeholder="Answer" ${S.rfcReveal?'disabled':''}></textarea>
       ${after}
       <div class="navrow"><button class="btn sec" data-action="learnmode" data-m="acad">CHECKLIST</button>${nav}</div>`;
   }
@@ -5502,42 +5625,41 @@ function vectorAnswerHTML(query, hits){
   /* File counts come from the service worker. navigator.storage.estimate() is separate origin metadata and may stay 0 even when those files are saved. */
   function siteFilesLine(d, refs){
     const total=refs.total||0, cached=refs.cached||0, failed=refs.failed||[];
-    if(!d.shellReady) return 'App shell is not saved yet. Publication save waits until the shell is saved.';
-    if(refs.running || (total>0 && cached<total && !failed.length)) return 'Saving site files… '+cached+'/'+(total||'…')+' publications.';
-    if(!total) return 'App shell is saved. The publication list is not in yet.';
+    if(!d.shellReady) return 'App shell is not saved yet.';
+    if(refs.running || (total>0 && cached<total && !failed.length)) return 'Saving site files… '+cached+'/'+(total||'…');
+    if(!total) return 'App shell is saved.';
     const head='Site files saved: '+cached+'/'+total+' publications.';
     if(failed.length) return head+' '+failed.length+' could not be saved.';
     return head;
   }
   function storageEstimateLine(d){
     const s=d.storage;
-    if(!s||!s.reported) return 'Browser storage estimate: not reported. This is origin metadata, not the publication count.';
+    if(!s||!s.reported) return 'Browser storage estimate: not reported.';
     const usage=s.usage==null?'not reported':fmtBytes(s.usage);
     const quota=s.quota==null?'':' of '+fmtBytes(s.quota);
-    if(s.usage===0) return 'Browser storage estimate: '+usage+quota+'. Reported 0 from origin metadata. The estimate may exclude the cache and does not mean the files above are missing.';
-    return 'Browser storage estimate: '+usage+quota+' (estimate may exclude the cache).';
+    return 'Browser storage estimate: '+usage+quota;
   }
   function deviceStatusHTML(){
     const d=deviceSnap(), refs=d.refs||{total:0,cached:0,failed:[],running:false};
     const fails=(refs.failed||[]).slice(0,6).map(f=>escTxt(String(f.url||f).split('/').pop())+(f.error?' — '+escTxt(f.error):'')).join('<br>');
-    return `<dl class="health"><dt>VERSION</dt><dd>v${escTxt(d.version||APP_VER)} · progress stamp ${escTxt(PROGRESS_VER)}</dd><dt>CONNECTION</dt><dd>${d.online?'Online':'Offline'}</dd><dt>ACCOUNT</dt><dd>None on this version</dd><dt>APP SHELL</dt><dd>${d.shellReady?'Saved on this device, including the Head Guide':'Not saved yet. Open this site once while online.'}</dd><dt>SERVICE WORKER</dt><dd>${escTxt(d.sw||'unknown')}${d.swError?' — '+escTxt(d.swError):''}</dd><dt>SITE FILES</dt><dd>${escTxt(siteFilesLine(d, refs))}${fails?'<div class="note">'+fails+'</div>':''}</dd><dt>BROWSER STORAGE ESTIMATE</dt><dd>${escTxt(storageEstimateLine(d))}</dd><dt>INSTALL</dt><dd>${d.installed?'Installed on this device.':d.canInstall?'This browser can install.':'Use the browser steps below.'}</dd></dl>`;
+    return `<dl class="health"><dt>VERSION</dt><dd>v${escTxt(d.version||APP_VER)} · progress stamp ${escTxt(PROGRESS_VER)}</dd><dt>CONNECTION</dt><dd>${d.online?'Online':'Offline'}</dd><dt>ACCOUNT</dt><dd>None on this version</dd><dt>APP SHELL</dt><dd>${d.shellReady?'Saved on this device.':'Not saved yet.'}</dd><dt>SERVICE WORKER</dt><dd>${escTxt(d.sw||'unknown')}${d.swError?' — '+escTxt(d.swError):''}</dd><dt>SITE FILES</dt><dd>${escTxt(siteFilesLine(d, refs))}${fails?'<div class="note">'+fails+'</div>':''}</dd><dt>BROWSER STORAGE ESTIMATE</dt><dd>${escTxt(storageEstimateLine(d))}</dd><dt>INSTALL</dt><dd>${d.installed?'Installed on this device.':d.canInstall?'This browser can install.':'Not installed.'}</dd></dl>`;
   }
   function installHelpHTML(){
     const d=deviceSnap();
     const btn=d.canInstall?'<button type="button" class="btn" data-action="installapp">INSTALL</button>':'';
-    return btn+`<div class="note"><p><b>iPhone Safari.</b> Tap Share, then Add to Home Screen. There is no App Store download.</p><p><b>Android Chrome.</b> Tap the menu, then Add to Home screen or Install app.</p><p><b>Desktop.</b> Bookmark this page, or use the install icon in the address bar. In Chrome or Edge, choose Install VECTOR ATC.</p><p>Installing adds an icon on this device. It is not an app-store download, and it is not a Department of Defense approval.</p></div>`;
+    return btn+'<p class="note">Not an app-store download, and not a Department of Defense approval.</p>';
   }
   function devicePanelHTML(){
     const t=loadTrainee()||{name:'', initials:''};
-    return `<div class="overlay"><div class="modal device" role="dialog" aria-modal="true" aria-labelledby="devicetitle" tabindex="-1"><h3 id="devicetitle">THIS DEVICE</h3><p class="note">Study files on this browser. A backup stays on this device. Nothing is uploaded.</p><div id="vatc-devstatus">${deviceStatusHTML()}</div><div class="row"><button type="button" class="btn sec" data-action="retryrefs">RETRY SAVE</button><button type="button" class="btn sec" data-action="guide">ONBOARDING</button></div><h4>PROFILE</h4><label for="trname">TRAINEE NAME</label><input id="trname" maxlength="120" autocomplete="name" value="${escTxt(t.name)}"><label for="trinit">INITIALS</label><input id="trinit" maxlength="3" autocapitalize="characters" value="${escTxt(t.initials)}"><div class="row"><button type="button" class="btn" data-action="saveprofile">SAVE PROFILE</button></div><h4>INSTALL</h4>${installHelpHTML()}<h4>BACKUP</h4><p class="note">Device backup, not cloud sync. Nothing is uploaded. Position records entered on this device are included.</p><div class="row"><button type="button" class="btn" data-action="exportbackup">EXPORT BACKUP</button><label class="btn sec">IMPORT BACKUP<input type="file" accept="application/json,.json" data-action="importbackup" hidden></label></div><div class="row"><button type="button" class="btn sec" data-action="deviceclose">CLOSE</button></div></div></div>`;
+    return `<div class="overlay"><div class="modal device" role="dialog" aria-modal="true" aria-labelledby="devicetitle" tabindex="-1"><h3 id="devicetitle">THIS DEVICE</h3><p class="note">Nothing is uploaded.</p><div id="vatc-devstatus">${deviceStatusHTML()}</div><div class="row"><button type="button" class="btn sec" data-action="retryrefs">RETRY SAVE</button><button type="button" class="btn sec" data-action="guide">ONBOARDING</button></div><h4>PROFILE</h4><label for="trname">TRAINEE NAME</label><input id="trname" maxlength="120" autocomplete="name" value="${escTxt(t.name)}"><label for="trinit">INITIALS</label><input id="trinit" maxlength="3" autocapitalize="characters" value="${escTxt(t.initials)}"><div class="row"><button type="button" class="btn" data-action="saveprofile">SAVE PROFILE</button></div><h4>INSTALL</h4>${installHelpHTML()}<h4>BACKUP</h4><p class="note">Nothing is uploaded.</p><div class="row"><button type="button" class="btn" data-action="exportbackup">EXPORT BACKUP</button><label class="btn sec">IMPORT BACKUP<input type="file" accept="application/json,.json" data-action="importbackup" hidden></label></div><div class="row"><button type="button" class="btn sec" data-action="deviceclose">CLOSE</button></div></div></div>`;
   }
   function guideScreen(){
     const G=globalThis.VATC_HEAD_GUIDE||{lead:'', sections:[]};
-    const body=(G.sections||[]).map(s=>`<section class="hg-sec" id="hg-${escTxt(s.id)}"><div class="hg-h"><h2>${escTxt(s.title)}</h2><span class="pill ${s.badge==='NOW'?'ok':'warn'}">${escTxt(s.badge)}</span></div><div class="hg-b">${s.html||''}</div></section>`).join('');
-    return `<div class="stickhead">${topbar()}</div><div class="scrollmain" id="vatc-main" tabindex="-1"><div class="body hg" data-guide="vector-head"><h2 class="sec">ATCFO ONBOARDING</h2><p class="hg-lead">${escTxt(G.lead||'')}</p>${body}<section class="hg-sec" id="hg-health"><div class="hg-h"><h2>Version and app health</h2><span class="pill ok">NOW</span></div><div id="vatc-health">${deviceStatusHTML()}</div><div class="row"><button type="button" class="btn sec" data-action="copyhealth">COPY HEALTH</button></div></section><div class="row"><button type="button" class="btn sec" data-action="guidehome">STUDY</button><button type="button" class="btn sec" data-action="device">DEVICE</button><button type="button" class="btn" data-action="feedback">REPORT FEEDBACK</button></div></div></div>`;
+    const body=(G.sections||[]).map(s=>`<section class="hg-sec" id="hg-${escTxt(s.id)}"><div class="hg-h"><h2>${escTxt(s.title)}</h2><span class="pill ${s.badge==='NOW'?'ok':'warn'}">${escTxt(s.badge)}</span></div></section>`).join('');
+    return `<div class="stickhead">${topbar()}</div><div class="scrollmain" id="vatc-main" tabindex="-1"><div class="body hg" data-guide="vector-head"><h2 class="sec">ATCFO ONBOARDING</h2>${body}<section class="hg-sec" id="hg-health"><div class="hg-h"><h2>Version and app health</h2><span class="pill ok">NOW</span></div><div id="vatc-health">${deviceStatusHTML()}</div><div class="row"><button type="button" class="btn sec" data-action="copyhealth">COPY HEALTH</button></div></section><div class="row"><button type="button" class="btn sec" data-action="guidehome">STUDY</button><button type="button" class="btn sec" data-action="device">DEVICE</button><button type="button" class="btn" data-action="feedback">REPORT FEEDBACK</button></div></div></div>`;
   }
   function feedbackScreen(){
-    return `<div class="stickhead">${topbar()}</div><div class="scrollmain" id="vatc-main" tabindex="-1"><div class="body fbbox" data-route="feedback"><h2 class="sec">REPORT FEEDBACK</h2><p class="hg-lead">Nothing on this page is sent. VECTOR ATC does not transmit feedback, email, or a report by itself. The route is #feedback.</p><label for="fbreport">NOTE</label><textarea id="fbreport" placeholder="What happened"></textarea><div class="row"><button type="button" class="btn" data-action="copyfeedback">COPY REPORT</button><button type="button" class="btn sec" data-action="guide">ONBOARDING</button></div><p class="note">Paste the copy into your own message if you want to share it.</p></div></div>`;
+    return `<div class="stickhead">${topbar()}</div><div class="scrollmain" id="vatc-main" tabindex="-1"><div class="body fbbox" data-route="feedback"><h2 class="sec">REPORT FEEDBACK</h2><label for="fbreport">NOTE</label><textarea id="fbreport" placeholder="Note"></textarea><div class="row"><button type="button" class="btn" data-action="copyfeedback">COPY REPORT</button><button type="button" class="btn sec" data-action="guide">ONBOARDING</button></div></div></div>`;
   }
   function shellWrap(html){ return html+(S.deviceOpen?devicePanelHTML():'')+(S.homeSheet?homeSheetHTML():''); }
   async function copyText(text){
@@ -5582,7 +5704,7 @@ function vectorAnswerHTML(query, hits){
     if(!photoRes.ok){ alert('Study progress was imported. Crew photos were not all restored.\n'+(photoRes.errors||[]).join('\n')+'\n\nReviewed training text was kept. This is not an official notice source.'); }
     location.reload();
   }
-  function topbar(){ return `<div class="top"><button type="button" class="navback" data-action="navback" aria-label="Back" title="Back"${(NAV.ready&&NAV.n>0)?'':' disabled'}>←</button><div class="brand"><div class="logo">${I.radar}</div><div><h1>VECTOR ATC</h1><div class="sub">MARINE AIR TRAFFIC CONTROL</div></div></div>
+  function topbar(){ return `<div class="top"><button type="button" class="navback" data-action="navback" aria-label="Back" title="Back"${(NAV.ready&&NAV.n>0)?'':' disabled'}>←</button><div class="brand"><div class="logo">${I.radar}</div><div><h1>VECTOR</h1></div></div>
     <div class="stnchip">${S.tab==='home'?'':S.screen!=='app'?'':`<div style="text-align:right"><div>${S.station} · ${PN[S.pos]}</div><div style="font-size:9px;letter-spacing:.18em;color:var(--amber);text-transform:uppercase">${S.station==='KNKX'?'MCAS Miramar':'MCAS Camp Pendleton · Munn Field'}</div></div>`}
     <button type="button" class="btn-ghost" data-action="profile" aria-label="Profile">PROFILE</button><button type="button" class="btn-ghost" data-action="stations" aria-label="Choose station">STATIONS</button></div></div>`; }
   function statusbar(){ const d=deviceSnap(); const tag=(S.screen==='profile'&&profileOn())?'DEMO DATA':'NO CONTROLLED DATA LOADED'; return `<div class="status"><span><span class="dot${d.online?'':' off'}" id="netdot"></span> <span id="netlab">${d.online?'ONLINE':'OFFLINE'}</span> · ${tag}</span><span><button type="button" class="btn-ghost" data-action="device" aria-label="This device">DEVICE</button> v${APP_VER}</span></div>`; }
@@ -5632,8 +5754,7 @@ function vectorAnswerHTML(query, hits){
   function tabs(){ const t=(k,ic,l)=>{let tab=activeTabKey(); const on=tab===k; return `<button type="button" role="tab" id="tab-${k}" aria-selected="${on?'true':'false'}" aria-controls="vatc-main" class="tab ${on?'on':''}" data-action="tab" data-t="${k}">${ic} ${l}</button>`;};
     const admin=profileIsAdmin()?t('admin',I.users,'Admin'):'';
     return `<div class="tabs" role="tablist" aria-orientation="horizontal" aria-label="Study">${t('home',I.home,'Home')}${t('ask',I.ask,'Ask')}${t('learn',I.book,'Learn')}${t('cards',I.book,'Flashcards')}${t('reference',I.file,'Reference')}${admin}</div>${tabHint()}`; }
-  const TAB_HINT={ask:'Search every pub and get a cited answer.',learn:'Your LQS ACADs with references and tests.',cards:'Study sets by position and ACAD.',reference:'7110.65, FACMAN, FLIP plates and more.',admin:'Each access code, who it is for, and what it unlocks.',crew:'Each access code, who it is for, and what it unlocks.'};
-  function tabHint(){ let tab=S.tab==='train'?'learn':S.tab; if(tab==='learn'&&S.learnMode==='cards') tab='cards'; const h=TAB_HINT[tab]; return h?`<div class="tabhint">${h}</div>`:''; }
+  function tabHint(){ return ''; }
   function trackbar(){ let out='<span class="grplbl">TWR</span>';
     const chip=p=>`<span class="tk ${S.pos===p.k?'on':''}" role="button" tabindex="0" data-action="pos" data-p="${p.k}">${p.sn}</span>`;
     out+=POS.filter(p=>p.g==='TOWER').map(chip).join('');
@@ -7042,16 +7163,16 @@ function vectorAnswerHTML(query, hits){
       const flag=hit?'<span class="pill ok">Logged</span>':'<span class="pill warn">Not logged this month</span>';
       const val=hit?profileHrs(hit.hours):'';
       return `<div class="crw-block"><p class="code-line"><span>${escTxt(posStatusLabel(posFormStatus(p.status)).text)}</span><b>${escTxt(label)}</b></p><p class="prec-stat">${flag}</p><div class="log-form"><label>Monthly hours<input id="cur-h-${escTxt(p.code)}" type="text" inputmode="decimal" maxlength="8" value="${escTxt(val)}" autocomplete="off"></label><button type="button" class="btn" data-action="curlog" data-pos="${escTxt(p.code)}">Log ${escTxt(currencyMonthName(month))}</button></div></div>`;
-    }).join('')||'<p class="log-lead">No position is in training or qualified yet.</p>';
+    }).join('');
     const past={};
     (who.currency||[]).forEach(r=>{ if(r.month===month) return; (past[r.month]=past[r.month]||[]).push(r); });
     const pastKeys=Object.keys(past).sort((a,b)=>a<b?1:-1);
     const history=pastKeys.length?pastKeys.map(m=>{
       const lines=past[m].map(r=>`<p class="log-posline"><b>${escTxt(logPosName(r.position))}</b><span>${escTxt(profileHrs(r.hours))} h</span></p>`).join('');
       return `<div class="crw-block"><h3>${escTxt(currencyMonthName(m))}</h3>${lines}</div>`;
-    }).join(''):'<p class="log-lead">No earlier months on this record.</p>';
+    }).join(''):'';
     const msg=S.curMsg?`<p class="log-err" role="alert">${escTxt(S.curMsg)}</p>`:'';
-    return `<h2 class="sec">This month</h2><p class="log-lead">${escTxt(currencyMonthName(month))}. Enter the hours, then tap Log to mark that position current for this month.</p>${msg}${rows}<h2 class="sec">Past months</h2>${history}`;
+    return `<h2 class="sec">This month · ${escTxt(currencyMonthName(month))}</h2>${msg}${rows}<h2 class="sec">Past months</h2>${history}`;
   }
   const TRAIN_ORDER=['cd','gnd','lcl','rfd','fin','arr'];
   function lqUnlocked(){ return true; }
@@ -7170,7 +7291,7 @@ function vectorAnswerHTML(query, hits){
       return `<div class="log-row"><div class="log-meta">${escTxt(kind)}</div><div>${escTxt(who)}</div>${picks}</div>`;
     }).join('');
     const errs=(p.errors||[]).map(e=>`<p class="log-err">${escTxt(e)}</p>`).join('');
-    return `<div class="log-preview"><h2 class="sec">Workbook preview</h2><p class="log-lead">Nothing changes until you apply. This file stays on this device. It is not a live cloud sync.</p>${errs}${rows||'<p class="log-empty">No row changes.</p>'}<div class="log-tools"><button type="button" class="btn" data-action="logapply">Apply on this device</button><button type="button" class="btn sec" data-action="logcancel">Cancel</button></div></div>`;
+    return `<div class="log-preview"><h2 class="sec">Workbook preview</h2>${errs}${rows}<div class="log-tools"><button type="button" class="btn" data-action="logapply">Apply on this device</button><button type="button" class="btn sec" data-action="logcancel">Cancel</button></div></div>`;
   }
   function logExportRows(){ return logSheetRows(); }
   async function logOnXlsx(el){
@@ -7214,9 +7335,9 @@ function vectorAnswerHTML(query, hits){
     const list=rows.length?rows.map(r=>{
       const note=r.note||r.activity||'';
       return `<div class="log-row"><div class="log-meta">${escTxt(r.date)} · ${escTxt(logPosName(r.position))} · ${escTxt(String(r.hours))} h</div>${note?`<div>${escTxt(note)}</div>`:''}<button type="button" class="btn sec" data-action="logdel" data-id="${escTxt(r.id)}">Remove</button></div>`;
-    }).join(''):'<div class="log-empty">No entries yet.</div>';
+    }).join(''):'';
     return `<h2 class="sec">Position log</h2>
-      <p class="log-lead">${profileOn()?escTxt(profileUser().name)+' · saved on this device. Not an official form.':'On this device. Not an official form. A workbook file can move these rows to a spreadsheet and back. That is not a live cloud sync.'}</p>
+      <p class="log-lead">${profileOn()?escTxt(profileUser().name)+' · ':''}Not an official form.</p>
       ${S.logMsg?`<p class="log-lead">${escTxt(S.logMsg)}</p>`:''}
       ${logPreviewHTML()}
       ${logFormHTML(today, picked)}
@@ -7242,7 +7363,7 @@ function vectorAnswerHTML(query, hits){
   }
   function logScreen(){
     const who=profileUser();
-    const body=who?logDeepHTML(who):(`<p class="log-lead">Sign in to see positions, lessons, ACADs, LQ progress, and the hours log for one person.</p><div class="log-tools"><button type="button" class="btn" data-action="profile">Sign in</button></div>`+logBody());
+    const body=who?logDeepHTML(who):(`<div class="log-tools"><button type="button" class="btn" data-action="profile">Sign in</button></div>`+logBody());
     return `<div class="stickhead">${topbar()}${who?tabs():''}</div><div class="scrollmain" id="vatc-main" tabindex="-1"><div class="body">${body}</div>${statusbar()}</div>`;
   }
   function logReadForm(){
@@ -7312,17 +7433,17 @@ function vectorAnswerHTML(query, hits){
       if(p.status==='qualified'){ pill='<span class="pill ok">Qualified</span>'; when=profileDay(p.qualifiedDate,true); tone=' style="color:var(--green)"'; }
       else if(p.status==='in training'){ pill='<span class="pill train">In training</span>'; when=p.trainingStartDate?'since '+profileDay(p.trainingStartDate,false):''; tone=' style="color:var(--amber)"'; }
       return `<div class="pos-row"><div class="code"${tone}>${escTxt(code)}</div><div class="name">${escTxt(label)}</div>${pill}${when?`<div class="when">${escTxt(when)}</div>`:''}</div>`;
-    }).join('')||'<p class="log-lead">No positions on this record.</p>';
+    }).join('');
     return `<h2 class="sec">Positions</h2><div class="pos-list">${posRows}</div>`;
   }
   function profileHoursRows(who){
-    return (who.hoursLog||[]).map(h=>`<div class="hours-row"><div class="left"><b>${escTxt(profileDay(h.date,false))} · ${escTxt(logPosName(h.position))}</b>${h.note?`<span>${escTxt(h.note)}</span>`:''}</div><div class="hrs">${escTxt(profileHrs(h.hours))}</div></div>`).join('')||'<p class="log-lead">No hours yet.</p>';
+    return (who.hoursLog||[]).map(h=>`<div class="hours-row"><div class="left"><b>${escTxt(profileDay(h.date,false))} · ${escTxt(logPosName(h.position))}</b>${h.note?`<span>${escTxt(h.note)}</span>`:''}</div><div class="hrs">${escTxt(profileHrs(h.hours))}</div></div>`).join('');
   }
   function profileLessonsHTML(who){
     const done=who.lessonsDone||[];
     const tests=who.testsPassed||[];
-    const lessonRows=done.length?done.map(id=>`<div class="pos-row"><div class="name">${escTxt(id)}</div><span class="pill ok">Done</span></div>`).join(''):'<p class="log-lead">No lessons or ACADs recorded yet.</p>';
-    const testRows=tests.length?tests.map(id=>`<div class="pos-row"><div class="name">${escTxt(id)}</div><span class="pill ok">Passed</span></div>`).join(''):'<p class="log-lead">No tests recorded yet.</p>';
+    const lessonRows=done.length?done.map(id=>`<div class="pos-row"><div class="name">${escTxt(id)}</div><span class="pill ok">Done</span></div>`).join(''):'';
+    const testRows=tests.length?tests.map(id=>`<div class="pos-row"><div class="name">${escTxt(id)}</div><span class="pill ok">Passed</span></div>`).join(''):'';
     return `<h2 class="sec">Lessons and ACADs</h2><div class="pos-list">${lessonRows}</div><h2 class="sec">Tests</h2><div class="pos-list">${testRows}</div>`;
   }
   function lqSheetNote(T){
@@ -7340,7 +7461,7 @@ function vectorAnswerHTML(query, hits){
   function profileLqHTML(who){
     const blocks=POS.map(p=>{
       const list=(syllabusFor(p.k).list)||[];
-      if(!list.length) return `<div class="crw-block"><h3>${escTxt(p.n)}</h3><p class="log-lead">No LQs loaded for this position yet.</p></div>`;
+      if(!list.length) return '';
       const rows=list.map(t=>{
         const ids=lessonIds(t, who.facility);
         const done=!!ids.length && ids.every(id=>(who.lessonsDone||[]).indexOf(id)>=0);
@@ -7358,7 +7479,7 @@ function vectorAnswerHTML(query, hits){
     const api=globalThis.VATC_LOG;
     const today=api?api.localToday():'';
     return `<h2 class="sec">Position log</h2>
-      <p class="log-lead">${escTxt(who.name)} · positions, lessons, ACADs, LQ progress, and hours on this device.</p>
+      <p class="log-lead">${escTxt(who.name)}</p>
       ${S.logMsg?`<p class="log-lead">${escTxt(S.logMsg)}</p>`:''}
       ${logPreviewHTML()}
       ${profileCardHTML(who)}
@@ -7381,13 +7502,9 @@ function vectorAnswerHTML(query, hits){
   function profileRemote(){ return accountMode()==='station'; }
   function accountFace(){ return accountMode()==='station' && typeof PublicKeyCredential!=='undefined'; }
   function accountLead(){
-    const mode=accountMode();
     if(S.profileErr) return S.profileErr;
-    if(mode==='checking') return 'Checking the station server.';
-    if(mode==='down') return 'The station server did not answer. Demo sign-in on this device still works. Admin demo username: demo.harris. Student demo username: cs.';
-    if(mode==='demo') return 'Demo sign-in on this device. Admin demo username: demo.harris. Student demo username: cs.';
-    if(S.profileMode==='join') return 'One short form. Then this station is yours.';
-    return 'To sign in, enter your information below.';
+    if(accountMode()==='down') return 'The station server did not answer.';
+    return '';
   }
   function suggestUsername(first, last){
     const part=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -7435,14 +7552,17 @@ function vectorAnswerHTML(query, hits){
     }).join('');
     return `<label>Station<select id="prof-station">${opts}</select></label>`;
   }
+  function passField(id, label, complete, value){
+    const v=value?` value="${escTxt(value)}"`:'';
+    return `<label>${label}<span class="acct-pass"><input id="${id}" name="${id==='prof-pass2'?'password-confirm':'password'}" type="password" autocomplete="${complete}" maxlength="72"${v}><button type="button" class="acct-eye" data-action="showpass" aria-pressed="false" aria-label="Show password">Show</button></span></label>`;
+  }
   function joinFormHTML(lead){
     const draft=S.joinDraft||{};
     const ready=S.joinStations&&S.joinStations.state==='ready';
-    return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="join" onsubmit="return false"><h1>Welcome</h1>${lead}<label>First name<input id="prof-first" autocomplete="given-name" maxlength="40" value="${escTxt(draft.first||'')}"></label><label>Last name<input id="prof-last" autocomplete="family-name" maxlength="40" value="${escTxt(draft.last||'')}"></label><label>Personal email<input id="prof-email" type="email" autocomplete="email" maxlength="120" value="${escTxt(draft.email||'')}"></label>${stationField()}<label>Password<input id="prof-pass" type="password" autocomplete="new-password" maxlength="72" value="${escTxt(draft.pass||'')}"></label><button type="submit" class="acct-submit" data-action="profsubmit"${ready?'':' disabled'}>Create account</button><button type="button" class="acct-text" data-action="profsign">Already have an account? Sign in</button></form></div>`;
+    return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="join" onsubmit="return false"><h1>Create account</h1>${lead}<div class="acct-fields"><label>First name<input id="prof-first" name="given-name" autocomplete="given-name" maxlength="40" value="${escTxt(draft.first||'')}"></label><label>Last name<input id="prof-last" name="family-name" autocomplete="family-name" maxlength="40" value="${escTxt(draft.last||'')}"></label><label>Personal email<input id="prof-email" name="email" type="email" autocomplete="email" maxlength="120" value="${escTxt(draft.email||'')}"></label>${stationField()}${passField('prof-pass','Password','new-password',draft.pass||'')}</div><button type="submit" class="acct-submit" data-action="profsubmit"${ready?'':' disabled'}>Create account</button><div class="acct-links"><button type="button" class="acct-text" data-action="profsign">Already have an account? Sign in</button></div></form></div>`;
   }
   function confirmWaitHTML(lead){
-    const msg=lead||'<p class="acct-lead">Check your email to confirm your account.</p>';
-    return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="confirm" onsubmit="return false"><h1>Check your email</h1>${msg}<button type="button" class="acct-submit" data-action="profresend">Resend</button><button type="button" class="acct-text" data-action="proflogout">Sign out</button></form></div>`;
+    return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="confirm" onsubmit="return false"><h1>Check your email</h1>${lead||''}<button type="button" class="acct-submit" data-action="profresend">Resend</button><button type="button" class="acct-text" data-action="proflogout">Sign out</button></form></div>`;
   }
   function accountBanner(){
     return `<header class="acct-banner"><div class="acct-mark">${I.radar}</div><div class="acct-brand"><b>VECTOR</b></div></header>`;
@@ -7451,27 +7571,28 @@ function vectorAnswerHTML(query, hits){
     const mode=accountMode();
     const join=mode==='station' && S.profileMode==='join';
     const alert=S.profileErr||mode==='down'?' role="alert"':'';
-    const lead=`<p id="prof-err" class="acct-lead"${alert}>${escTxt(accountLead())}</p>`;
+    const text=accountLead();
+    const lead=text?`<p id="prof-err" class="acct-lead${S.profileErr?' acct-err':''}"${alert}>${escTxt(text)}</p>`:'';
     if(mode==='checking') return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="sign" onsubmit="return false"><h1>Sign in</h1>${lead}</form></div>`;
-    if(S.profileMode==='confirm' || S.pendingConfirm) return confirmWaitHTML('<p class="acct-lead">Check your email to confirm your account.</p>');
-    if(S.profileMode==='confirmed') return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="sign" onsubmit="return false"><h1>Email confirmed</h1><p class="acct-lead">Your account is confirmed. Sign in to study.</p><button type="button" class="acct-submit" data-action="profsign">Sign in</button></form></div>`;
-    if(S.profileMode==='forgot') return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="forgot" onsubmit="return false"><h1>Forgot password?</h1>${lead}<label>Personal email<input id="prof-email" type="email" autocomplete="email" maxlength="120"></label><button type="submit" class="acct-submit" data-action="profresetask">Send reset link</button><button type="button" class="acct-text" data-action="profsign">Back to sign in</button></form></div>`;
-    if(S.profileMode==='reset') return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="reset" onsubmit="return false"><h1>Set a new password</h1>${lead}<label>New password<input id="prof-pass" type="password" autocomplete="new-password" maxlength="72"></label><label>New password again<input id="prof-pass2" type="password" autocomplete="new-password" maxlength="72"></label><button type="submit" class="acct-submit" data-action="profreset">Set a new password</button></form></div>`;
+    if(S.profileMode==='confirm' || S.pendingConfirm) return confirmWaitHTML(S.profileErr?`<p id="prof-err" class="acct-lead acct-err" role="alert">${escTxt(S.profileErr)}</p>`:'');
+    if(S.profileMode==='confirmed') return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="sign" onsubmit="return false"><h1>Email confirmed</h1><button type="button" class="acct-submit" data-action="profsign">Sign in</button></form></div>`;
+    if(S.profileMode==='forgot') return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="forgot" onsubmit="return false"><h1>Forgot password</h1>${lead}<div class="acct-fields"><label>Personal email<input id="prof-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120"></label></div><button type="submit" class="acct-submit" data-action="profresetask">Send reset link</button><div class="acct-links"><button type="button" class="acct-text" data-action="profsign">Back to sign in</button></div></form></div>`;
+    if(S.profileMode==='reset') return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="reset" onsubmit="return false"><h1>Set a new password</h1>${lead}<div class="acct-fields">${passField('prof-pass','New password','new-password')}${passField('prof-pass2','New password again','new-password')}</div><button type="submit" class="acct-submit" data-action="profreset">Set a new password</button></form></div>`;
     if(join) return joinFormHTML(lead);
     const face=accountFace()?`<button type="button" class="acct-face" data-action="profpasskey">Sign in with Face ID</button>`:'';
     const newer=mode==='station'?`<button type="button" class="acct-text" data-action="profjoin">New here? Create an account</button>`:'';
     const forgot=mode==='station'?`<button type="button" class="acct-text" data-action="profforgot">Forgot password?</button>`:'';
-    return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="sign" onsubmit="return false"><h1>Sign in</h1>${lead}<label>Username<input id="prof-user" autocomplete="username" maxlength="80" placeholder="first.last"></label><label>Password<input id="prof-pass" type="password" autocomplete="current-password" maxlength="72"></label>${forgot}${face}<button type="submit" class="acct-submit" data-action="proflogin">Submit</button>${newer}</form></div>`;
+    return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="sign" onsubmit="return false"><h1>Sign in</h1>${lead}<div class="acct-fields"><label>Username<input id="prof-user" name="username" autocomplete="username" maxlength="80" placeholder="first.last"></label>${passField('prof-pass','Password','current-password')}</div><button type="submit" class="acct-submit" data-action="proflogin">Sign in</button>${face}<div class="acct-links">${forgot}${newer}</div></form></div>`;
   }
   function accountOfferHTML(){
     const alert=S.profileErr?' role="alert"':'';
-    const lead=S.profileErr?escTxt(S.profileErr):'Next time you can sign in with Face ID or a fingerprint. Your password still works.';
+    const lead=S.profileErr?`<p id="prof-err" class="acct-lead acct-err"${alert}>${escTxt(S.profileErr)}</p>`:'';
     const who=S.signedInAs?`<p class="acct-lead">You sign in as <b>${escTxt(S.signedInAs)}</b>.</p>`:'';
-    return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="face" onsubmit="return false"><h1>Turn on Face ID / fingerprint</h1>${who}<p id="prof-err" class="acct-lead"${alert}>${lead}</p><p class="acct-hint">On iPhone, the Home Screen icon keeps its own sign-in. Open it once and tap Sign in with Face ID.</p><button type="submit" class="acct-submit" data-action="profface">Turn on Face ID / fingerprint</button><button type="button" class="acct-text" data-action="profskipface">Not now</button></form></div>`;
+    return `<div class="acct">${accountBanner()}<form class="acct-form" data-account="face" onsubmit="return false"><h1>Turn on Face ID / fingerprint</h1>${who}${lead}<button type="submit" class="acct-submit" data-action="profface">Turn on Face ID / fingerprint</button><button type="button" class="acct-text" data-action="profskipface">Not now</button></form></div>`;
   }
   function homeSheetHTML(){
     const who=S.signedInAs?`<p>You sign in as <b>${escTxt(S.signedInAs)}</b>.</p>`:'';
-    return `<div class="overlay acct-sheet"><div class="acct-dialog" role="dialog" aria-modal="true" aria-labelledby="homesheet-title"><h2 id="homesheet-title">Put VECTOR on your Home Screen</h2>${who}<p>Keep VECTOR ATC on this device. You stay signed in when you come back.</p><p><b>iPhone Safari.</b> Tap Share, then Add to Home Screen. That icon keeps its own sign-in, separate from Safari. Open it and tap Sign in with Face ID once.</p><p><b>Android Chrome.</b> Tap the menu, then Add to Home screen or Install app.</p><p><b>Desktop.</b> Bookmark this page, or use the install icon in the address bar. In Chrome or Edge, choose Install VECTOR ATC.</p><p>This is not an app-store download, and it is not a Department of Defense approval.</p><button type="button" class="acct-submit" data-action="homesheetok">Got it</button></div></div>`;
+    return `<div class="overlay acct-sheet"><div class="acct-dialog" role="dialog" aria-modal="true" aria-labelledby="homesheet-title"><h2 id="homesheet-title">Put VECTOR on your Home Screen</h2>${who}<p>Not an app-store download, and not a Department of Defense approval.</p><button type="button" class="acct-submit" data-action="homesheetok">Got it</button></div></div>`;
   }
   function wantHomeSheet(){ try{ return localStorage.getItem('vatc.homeSheet.v1')!=='1'; }catch(e){ return false; } }
   function finishSignIn(){
@@ -7497,9 +7618,9 @@ function vectorAnswerHTML(query, hits){
     const who=profileUser();
     if(S.profileMode==='confirming'){
       ensureConfirm();
-      return `<div class="acct">${accountBanner()}<form class="acct-form" onsubmit="return false"><h1>Confirming</h1><p class="acct-lead">${escTxt(S.profileErr||'Checking the confirmation link.')}</p></form></div>`;
+      return `<div class="acct">${accountBanner()}<form class="acct-form" onsubmit="return false"><h1>Confirming</h1>${S.profileErr?`<p class="acct-lead acct-err" role="alert">${escTxt(S.profileErr)}</p>`:''}</form></div>`;
     }
-    if(S.pendingConfirm || (who && who.pending)) return confirmWaitHTML(`<p id="prof-err" class="acct-lead"${S.profileErr?' role="alert"':''}>${escTxt(S.profileErr||'Check your email to confirm your account.')}</p>`);
+    if(S.pendingConfirm || (who && who.pending)) return confirmWaitHTML(S.profileErr?`<p id="prof-err" class="acct-lead acct-err" role="alert">${escTxt(S.profileErr)}</p>`:'');
     if(S.passkeyOffer && who && !who.pending) return accountOfferHTML();
     if(!who) return accountHTML();
     const hours=profileStats(who).hours;
@@ -7511,10 +7632,27 @@ function vectorAnswerHTML(query, hits){
         <h2 class="sec">Hours log <span class="grn" style="letter-spacing:.08em">${escTxt(profileHrs(hours))} h</span></h2>${profileHoursRows(who)}
         ${err}
         <div class="log-tools">${face}<button type="button" class="btn sec" data-action="openlog">Position log</button><button type="button" class="btn sec" data-action="proflogout">Log out</button></div>
-        <p class="log-lead">${profileRemote()?'Signed in to this station. Drafts stay hidden until a station admin approves them.':'Saved on this device until you log out.'}</p>`;
+        `;
     return `<div class="stickhead">${topbar()}${tabs()}</div><div class="scrollmain" id="vatc-main" tabindex="-1"><div class="body">${body}</div>${statusbar()}</div>`;
   }
 
+  function acadStageHTML(T){
+    const api=globalThis.VATC_VISUAL;
+    if(!api||!api.html||!T) return '';
+    return api.html(T, S.visStep||0);
+  }
+  function acadPathHTML(){
+    const list=(syllabusFor(S.pos).list)||[];
+    if(!list.length) return '';
+    const marked=t=>{
+      const tk='topic:'+S.pos+':'+t.n;
+      return profileOn()?topicLessonsOn(t):!!S.rfcChk[tk];
+    };
+    const done=list.filter(marked).length;
+    const next=list.find(t=>!marked(t))||list[list.length-1];
+    const pct=Math.round(100*done/list.length);
+    return `<button type="button" class="lesson-now" data-action="acad" data-p="${escTxt(S.pos)}" data-n="${next.n}" aria-label="Start lesson ${escTxt(next.t)}"><span class="lesson-k">Continue</span><b>${escTxt(next.id)} · ${escTxt(next.t)}</b><span class="lesson-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${list.length}" aria-valuenow="${done}" aria-label="${done} of ${list.length} lessons"><i style="width:${pct}%"></i></span><span class="lesson-n">${done} of ${list.length}</span></button>`;
+  }
   function homeView(){
     /* v0.8.40 home-quiet: tiles keep the percent and ACAD pending. A plus opens the record form. */
     const tile=p=>{
@@ -7527,7 +7665,7 @@ function vectorAnswerHTML(query, hits){
     const first6=POS.slice(0,6), rest=POS.slice(6);
     const quiz=`<div class="grp">KNFG Quizlets</div>
       ${homeQuizHTML()}`;
-    return `<div class="stnbar">MCAS Camp Pendleton (KNFG)</div>
+    return `${acadPathHTML()}<div class="stnbar">MCAS Camp Pendleton (KNFG)</div>
       <div class="log-open"><button type="button" class="btn sec" data-action="openlog">Position log</button></div>
       <div class="pos6" id="posgrid">${first6.map(tile).join('')}</div>
       ${rest.length?`<div class="pos6">${rest.map(tile).join('')}</div>`:''}
@@ -7643,7 +7781,7 @@ function vectorAnswerHTML(query, hits){
     if(mode==='test') return seg+tstBody();
     if(!hasAcad){
       return seg+`<div class="qmeta"><span class="pill warn">ACADs · ${(PN[S.pos]||S.pos).toUpperCase()}</span></div>`+
-        `<div class="explain">No ACAD packet for this position yet.</div>`+qzAttachHTML(S.pos);
+        qzAttachHTML(S.pos);
     }
     if(S.trainMode==='rfc') return seg+rfcExerciseBody();
     return seg+rfcLearn();
@@ -7661,16 +7799,16 @@ function vectorAnswerHTML(query, hits){
   function practiceBody(){ const q=Q[S.pIdx],pct=Math.round(S.pIdx/Q.length*100);
     const choices=q.c.map((c,i)=>{let cls='ch',dis='';if(S.pAns){dis='disabled';if(i===q.a)cls='ch correct';else if(i===S.pSel)cls='ch wrong';}else if(S.pSel===i)cls='ch sel';return `<button class="${cls}" ${dis} data-action="pchoose" data-i="${i}"><span class="key">${String.fromCharCode(65+i)}</span>${c}</button>`;}).join('');
     const after=S.pAns?`<div class="explain reveal">${q.e}<div><button class="srcchip" data-action="src" data-i="${S.pIdx}">${I.ext} ${q.src.doc} · p.${q.src.pg} ¶ ${q.src.pa}</button></div></div>`:'';
-    const nav=S.pAns?`<button class="btn" data-action="${S.pIdx<Q.length-1?'pnext':'prestart'}">${S.pIdx<Q.length-1?'NEXT':'RESTART'} ${I.arrow}</button>`:`<span class="muted" style="font-size:11px">Select an answer to see the source link</span>`;
-    return `<div class="progressbar"><i style="width:${pct}%"></i></div><div class="qmeta"><span class="pill warn">SAMPLE · pending validation</span><span class="muted" style="font-size:11px">Item ${S.pIdx+1}/${Q.length} · ${q.tag}</span></div><div class="qstem reveal">${q.q}</div><div class="choices">${choices}</div>${after}<div class="navrow"><span></span>${nav}</div>`; }
+    const nav=S.pAns?`<button class="btn" data-action="${S.pIdx<Q.length-1?'pnext':'prestart'}">${S.pIdx<Q.length-1?'NEXT':'RESTART'} ${I.arrow}</button>`:'';
+    return `<div class="progressbar"><i style="width:${pct}%"></i></div><div class="qmeta"><span class="muted" style="font-size:11px">Item ${S.pIdx+1}/${Q.length} · ${q.tag}</span></div><div class="qstem reveal">${q.q}</div><div class="choices">${choices}</div>${after}<div class="navrow"><span></span>${nav}</div>`; }
   function computeQuiz(ans){ const QZ=Q.slice(0,5);let score=0;const tags={};QZ.forEach((q,i)=>{tags[q.tag]=tags[q.tag]||{c:0,t:0};tags[q.tag].t++;if(ans[i]===q.a){score++;tags[q.tag].c++;}});return {QZ,score,pct:Math.round(score/QZ.length*100),tags,missed:QZ.map((q,i)=>({q,i})).filter(o=>ans[o.i]!==o.q.a)}; }
   function quizBody(){ const QZ=Q.slice(0,5);
     if(S.qDone){ const {score,pct,tags,missed}=computeQuiz(S.qAns);
       const tr=Object.keys(tags).map(k=>{const t=tags[k],p=Math.round(t.c/t.t*100);return `<div class="tagrow"><span class="muted">${k}</span><div class="bar"><i style="width:${p}%;background:${p>=80?'#39f0a0':p>=50?'#ffb24d':'#ff6363'}"></i></div><span style="text-align:right">${t.c}/${t.t}</span></div>`;}).join('');
-      const mr=missed.length?missed.map(o=>`<div class="lesson"><div style="font-size:12px;margin-bottom:6px">${o.q.q}</div><div class="grn" style="font-size:12px">✓ ${o.q.c[o.q.a]}</div><button class="srcchip" data-action="src" data-i="${o.i}" style="margin-top:8px">${I.ext} ${o.q.src.doc} · p.${o.q.src.pg}</button></div>`).join(''):`<div class="explain">Clean sweep — all correct. Maintain.</div>`;
+      const mr=missed.length?missed.map(o=>`<div class="lesson"><div style="font-size:12px;margin-bottom:6px">${o.q.q}</div><div class="grn" style="font-size:12px">✓ ${o.q.c[o.q.a]}</div><button class="srcchip" data-action="src" data-i="${o.i}" style="margin-top:8px">${I.ext} ${o.q.src.doc} · p.${o.q.src.pg}</button></div>`).join(''):'';
       return `<div class="reveal" style="text-align:center"><div class="score">${score}/${QZ.length}</div><div class="muted" style="font-size:11px;letter-spacing:.2em">${pct}% · QUIZ COMPLETE · BEST ${S.quizBest}%</div></div><h2 class="sec" style="margin-top:18px">${I.target} WEAK-AREA BREAKDOWN</h2>${tr}<h2 class="sec" style="margin-top:18px">${I.file} REVIEW</h2>${mr}<div class="navrow"><span></span><button class="btn" data-action="qreset">RETAKE ${I.arrow}</button></div>`; }
     const q=QZ[S.qIdx],pct=Math.round(S.qIdx/QZ.length*100); const choices=q.c.map((c,i)=>`<button class="ch ${S.qSel===i?'sel':''}" data-action="qchoose" data-i="${i}"><span class="key">${String.fromCharCode(65+i)}</span>${c}</button>`).join('');
-    return `<div class="progressbar"><i style="width:${pct}%"></i></div><div class="qmeta"><span class="pill">GRADED — feedback at end</span><span class="muted" style="font-size:11px">Q ${S.qIdx+1}/${QZ.length}</span></div><div class="qstem reveal">${q.q}</div><div class="choices">${choices}</div><div class="navrow"><span></span><button class="btn ${S.qSel===null?'sec':''}" ${S.qSel===null?'disabled style="opacity:.4;cursor:not-allowed"':''} data-action="qnext">${S.qIdx===QZ.length-1?'FINISH':'NEXT'} ${I.arrow}</button></div>`; }
+    return `<div class="progressbar"><i style="width:${pct}%"></i></div><div class="qmeta"><span class="muted" style="font-size:11px">Q ${S.qIdx+1}/${QZ.length}</span></div><div class="qstem reveal">${q.q}</div><div class="choices">${choices}</div><div class="navrow"><span></span><button class="btn ${S.qSel===null?'sec':''}" ${S.qSel===null?'disabled style="opacity:.4;cursor:not-allowed"':''} data-action="qnext">${S.qIdx===QZ.length-1?'FINISH':'NEXT'} ${I.arrow}</button></div>`; }
   /* FCQ:BEGIN — Quizlet-style queue logic (pure; node-tested by scripts/test-fc-queue.cjs).
      Status per card id: NEW · STILL_LEARNING · KNOWN, plus times_correct / times_missed / last_seen.
      CARDS (sort): flip → Know / Still learning → round summary → next round = STILL_LEARNING only (shuffled) → until all KNOWN.
@@ -7954,13 +8092,13 @@ function vectorAnswerHTML(query, hits){
         <div class="qz-nav">${st.missed.length?`<button type="button" class="btn" data-action="qzmiss">REVIEW MISSED</button>`:''}<button type="button" class="btn sec" data-action="qznew">NEW SAMPLE</button></div>${sizeRow}`;
     }
     const id=st.queue[st.i], card=byId[id];
-    if(!card) return `${aid}<div class="explain">This set has no items.</div>`;
+    if(!card) return aid;
     if(ss.chId!==id){
       ss.choices=(card.c&&card.c.length>=2)?FCQ.shuffle(card.c.slice(), null):FCQ.mcChoices(id, deckCards, null);
       if(card.c&&ss.choices.indexOf(card.a)<0) ss.choices=card.c.slice();
       ss.chId=id; ss.pick=-1;
     }
-    if(!ss.choices||ss.choices.length<2) return `${aid}<div class="explain">Not enough different answers in this set for multiple choice. Use Cards.</div>`;
+    if(!ss.choices||ss.choices.length<2) return aid;
     return `${aid}${sizeRow}<div class="fc-prog">QUIZ · ${escTxt(lab)} · ${st.review?'MISSED · ':''}${st.i+1} / ${st.queue.length}</div>
       <div class="fc-panel left qz-panel"><div class="tag2">${escTxt(card.tag||'')}</div><div class="qbig">${escTxt(card.q||'')}</div>
       <div class="choices">${ss.choices.map((c,i)=>`<button type="button" class="ch" data-action="qzpick" data-i="${i}"><span class="key">${String.fromCharCode(65+i)}</span>${escTxt(c)}</button>`).join('')}</div></div>`;
@@ -8199,15 +8337,14 @@ function vectorAnswerHTML(query, hits){
   function tstSrcBtn(it){ const cite=fcCiteStr(it.src); const lab=`${it.src.doc} · ${it.src.pg||''}${it.src.pa?' · '+it.src.pa:''}`; return cite?`<button type="button" class="tst-src" data-action="tstcite" data-needle="${escTxt(isTowerPaperPos(S.pos)?(it.src.hl||''):'')}" data-cite="${escTxt(cite)}" data-title="${escTxt(String(it.src.pa||''))}">${escTxt(lab)}</button>`:`<span class="tst-src">${escTxt(lab)}</span>`; }
   function tstHomeHTML(){
     const list=syllabusFor(S.pos).list||[];
-    if(!list.length) return `<div class="explain">No ACAD packet for this position yet.</div>`;
+    if(!list.length) return '';
     const sc=tstLoad();
     const meta=k=>{ const o=sc[k]; return o?`best <b>${o.best}%</b> · ${o.date.slice(5)}`:'not taken'; };
     const rows=list.map(T=>{ const L=tstLqs(T).length, P=tstCards(S.pos,T).length;
-      const lq=L?`<button type="button" class="tst-go" data-action="tstpick" data-n="${T.n}" data-k="lqs">LQS · ${L}<small>${meta(S.pos+':'+T.n+':lqs')}</small></button>`:(T.localLq?`<span class="tst-none">Prompts are on the lesson card. No answer key.</span>`:`<span class="tst-none">No sourced LQs yet</span>`);
+      const lq=L?`<button type="button" class="tst-go" data-action="tstpick" data-n="${T.n}" data-k="lqs">LQS · ${L}<small>${meta(S.pos+':'+T.n+':lqs')}</small></button>`:'';
       const pr=P?`<button type="button" class="tst-go sec" data-action="tstpick" data-n="${T.n}" data-k="prac">Practice · ${Math.min(20,P)}<small>${meta(S.pos+':'+T.n+':prac')}</small></button>`:'';
       return `<div class="tst-row"><div class="tst-h"><b class="tst-code">${escTxt(T.id)}</b><span class="tst-title">${escTxt(T.t||'')}</span></div><div class="tst-btns">${profileTestBox(T)}${lq}${pr}</div></div>`; }).join('');
-    const intro=isTowerPaperPos(S.pos)?'Clearance Delivery / Flight Data · Tower packet. LQS = verified written-answer starter bank, not questions printed on the syllabus. Practice = source-cited cards from that ACAD.':(list.every(t=>t.localLq)?'Local Control lesson cards. Exercises are study prompts. This list has no answer key.':"LQS = his packet's test questions in paper order · Practice = 20 source-cited cards from that ACAD.");
-    return `<div class="tst-intro">${intro}</div><div class="tst-list">${rows}</div>`;
+    return `<div class="tst-list">${rows}</div>`;
   }
   function tstBody(){
     const t=S.tst; if(!t || t.pos!==S.pos || !tstTopic(t.pos,t.n)) return tstHomeHTML();
@@ -8219,7 +8356,7 @@ function vectorAnswerHTML(query, hits){
       const miss=t.res.filter(r=>!r.ok).map(r=>{ const it=bank[r.k]; return `<div class="tst-miss"><div class="tst-mq">${it.q}</div><div class="tst-ma">${it.a}</div>${r.u?`<div class="tst-yu">You: ${escTxt(r.u)}</div>`:''}${tstSrcBtn(it)}</div>`; }).join('');
       const typos=t.res.filter(r=>r.ok&&r.typo).length;
       return head+`<div class="tst-score"><div class="score">${ok}/${tot}</div><div class="muted">${pct}%${best!=null?' · best '+best+'%':''}${typos?' · '+typos+' accepted with typos':''}</div></div>`+
-        (miss?`<div class="tst-mh">MISSED</div>${miss}`:`<div class="explain">All correct.</div>`)+
+        (miss?`<div class="tst-mh">MISSED</div>${miss}`:'')+
         `<div class="tst-nav">${miss?`<button type="button" class="btn" data-action="tstmissed">RETAKE MISSED</button>`:''}<button type="button" class="btn sec" data-action="tstpick" data-n="${t.n}" data-k="${t.kind}">RETAKE ALL</button></div>`;
     }
     const k=t.order[t.i], it=bank[k]; if(!it) return tstHomeHTML();
@@ -8258,12 +8395,12 @@ function vectorAnswerHTML(query, hits){
     const bar=qzFiltBar(all);
     const narrowed=(S.qzFilt||'all')!=='all' && ((S.qzFilt==='pos'&&S.qzPos)||(S.qzFilt==='acad'&&S.qzAcad)||(S.qzFilt==='topic'&&S.qzTopic));
     if(narrowed){
-      return `<div class="fc-picker hq">${bar}${sets.length?`<div class="pk-list">${sets.map(pkRowHTML).join('')}</div>`:'<div class="muted">No set matches.</div>'}</div>`;
+      return `<div class="fc-picker hq">${bar}${sets.length?`<div class="pk-list">${sets.map(pkRowHTML).join('')}</div>`:''}</div>`;
     }
     const parts=HQ_PARTS.map(([id,lab,sub,keys])=>{ const ss=all.filter(s=>keys.some(k=>s.k===k||s.k.indexOf(k+':')===0)); if(!ss.length) return '';
-      return `<details class="pk-dd hq-dd" data-dd="home:${id}"${PKO['home:'+id]?' open':''} ontoggle="globalThis.vatcPkToggle&&globalThis.vatcPkToggle(this)"><summary data-g="${id}"><span>${lab} <small class="hq-sub">${sub}</small></span><span class="pk-n">${ss.length}</span></summary><div class="pk-list">${ss.map(pkRowHTML).join('')}</div></details>`; }).join('');
+      return `<details class="pk-dd hq-dd" data-dd="home:${id}"${PKO['home:'+id]?' open':''} ontoggle="globalThis.vatcPkToggle&&globalThis.vatcPkToggle(this)"><summary data-g="${id}"><span>${lab}</span><span class="pk-n">${ss.length}</span></summary><div class="pk-list">${ss.map(pkRowHTML).join('')}</div></details>`; }).join('');
     const study=all.filter(s=>/^qz:/.test(s.k));
-    const studyBlock=study.length?`<details class="pk-dd hq-dd" data-dd="home:study" open><summary data-g="study"><span>POSITION STUDY <small class="hq-sub">Duties · abnormalities · radar final</small></span><span class="pk-n">${study.length}</span></summary><div class="pk-list">${study.map(pkRowHTML).join('')}</div></details>`:'';
+    const studyBlock=study.length?`<details class="pk-dd hq-dd" data-dd="home:study" open><summary data-g="study"><span>POSITION STUDY</span><span class="pk-n">${study.length}</span></summary><div class="pk-list">${study.map(pkRowHTML).join('')}</div></details>`:'';
     return `<div class="fc-picker hq">${bar}${parts}${studyBlock}</div>`;
   }
   function pkRowHTML(s){ const ids=s.cards.map(c=>c.id); const c=FCQ.counts(ids,S.fcStats); const pct=ids.length?Math.round(c.KNOWN/ids.length*100):0;
@@ -8315,12 +8452,12 @@ function vectorAnswerHTML(query, hits){
     const ss=mySets();
     const rows=ss.map(s=>{ const ids=s.cards.map(c=>'my-'+s.id+'-'+c.id); const c=FCQ.counts(ids,S.fcStats); const pct=ids.length?Math.round(c.KNOWN/ids.length*100):0;
       return `<div class="my-row"><button type="button" class="pk-set" data-action="fcdeck" data-d="my:${escTxt(s.id)}" data-s="${escTxt(('my '+s.name).toLowerCase())}"><span class="pk-t"><b>${escTxt(s.name)}</b><span class="pk-n">${ids.length}</span></span><span class="pk-bar"><i style="width:${pct}%"></i></span></button><button type="button" class="my-ed" data-action="myedit" data-id="${escTxt(s.id)}" aria-label="Edit set">EDIT</button></div>`; }).join('');
-    return `<div class="my-sets"><div class="my-hd"><span>MY SETS</span><span class="my-btns"><button type="button" class="my-b" data-action="mynew">+ New set</button><label class="my-b">Import JSON<input type="file" accept="application/json,.json" data-action="myimpjson" hidden></label></span></div>${rows||'<div class="muted my-empty">Make your own cards — type them or draft them from a photo or PDF.</div>'}</div>`;
+    return `<div class="my-sets"><div class="my-hd"><span>MY SETS</span><span class="my-btns"><button type="button" class="my-b" data-action="mynew">+ New set</button><label class="my-b">Import JSON<input type="file" accept="application/json,.json" data-action="myimpjson" hidden></label></span></div>${rows}</div>`;
   }
   function myEditorHTML(){
     const E=S.myEd; if(!E) return '';
     const card=(c,i)=>`<div class="my-card"><textarea class="my-q" data-i="${i}" placeholder="Front">${escTxt(c.q)}</textarea><textarea class="my-a" data-i="${i}" placeholder="Back">${escTxt(c.a)}</textarea><button type="button" class="my-del" data-action="mydelcard" data-i="${i}" aria-label="Delete card">✕</button></div>`;
-    const draft=E.draft?`<div class="my-draft"><div class="my-warn">Drafted from your photo — check before studying.</div>${E.draft.length?E.draft.map((c,i)=>`<div class="my-card dr"><textarea class="my-dq" data-i="${i}">${escTxt(c.q)}</textarea><textarea class="my-da" data-i="${i}">${escTxt(c.a)}</textarea><button type="button" class="my-del" data-action="mydeldraft" data-i="${i}" aria-label="Drop draft">✕</button></div>`).join(''):'<div class="muted">No cards could be drafted — add them by hand.</div>'}<div class="fc-row2"><button type="button" class="btn" data-action="mykeepdraft">ADD ${E.draft.length} TO SET</button><button type="button" class="btn sec" data-action="mydropdraft">DISCARD</button></div><details class="my-raw"><summary>Text read from file</summary><pre>${escTxt(E.raw||'')}</pre></details></div>`:'';
+    const draft=E.draft?`<div class="my-draft">${E.draft.length?E.draft.map((c,i)=>`<div class="my-card dr"><textarea class="my-dq" data-i="${i}">${escTxt(c.q)}</textarea><textarea class="my-da" data-i="${i}">${escTxt(c.a)}</textarea><button type="button" class="my-del" data-action="mydeldraft" data-i="${i}" aria-label="Drop draft">✕</button></div>`).join(''):''}<div class="fc-row2"><button type="button" class="btn" data-action="mykeepdraft">ADD ${E.draft.length} TO SET</button><button type="button" class="btn sec" data-action="mydropdraft">DISCARD</button></div><details class="my-raw"><summary>Text read from file</summary><pre>${escTxt(E.raw||'')}</pre></details></div>`:'';
     return `<div id="fcwrap" class="my-ed-wrap"><div class="fc-sets pk-back"><button type="button" class="btn-back" data-action="mycancel">← ALL SETS</button> <b>${E.id?'Edit set':'New set'}</b></div>
       <input id="myname" class="pk-q" placeholder="Set name" value="${escTxt(E.name)}">
       <div class="my-imp"><label class="my-b">📷 Take photo<input type="file" accept="image/*" capture="environment" data-action="myimport" hidden></label><label class="my-b">Image / PDF<input type="file" accept="image/*,application/pdf,.pdf" data-action="myimport" hidden></label></div>
@@ -8328,7 +8465,7 @@ function vectorAnswerHTML(query, hits){
       ${draft}<div class="my-list">${E.cards.map(card).join('')}</div>
       <button type="button" class="btn sec" data-action="myaddcard">+ Add card</button>
       <div class="fc-row2"><button type="button" class="btn" data-action="mysave">SAVE SET</button>${E.id?'<button type="button" class="btn sec" data-action="myexport">EXPORT JSON</button><button type="button" class="btn sec" data-action="mydelset">DELETE SET</button>':''}</div>
-      <div class="muted" style="font-size:10px;margin-top:6px">Saved on this device only. Export JSON to share.</div></div>`;
+      </div>`;
   }
   function mySync(){ const E=S.myEd; if(!E) return; const n=document.getElementById('myname'); if(n) E.name=n.value;
     document.querySelectorAll('#vatc .my-q').forEach(t=>{ E.cards[+t.dataset.i].q=t.value; }); document.querySelectorAll('#vatc .my-a').forEach(t=>{ E.cards[+t.dataset.i].a=t.value; });
@@ -8353,7 +8490,7 @@ function vectorAnswerHTML(query, hits){
   }
   async function myFile(a, el){
     const f=el.files&&el.files[0]; if(!f) return;
-    if(a==='myimpjson'){ try{ const j=JSON.parse(await f.text()); const cards=(j.cards||[]).filter(c=>c&&c.q&&c.a).map(c=>({id:myNewId(),q:String(c.q).slice(0,500),a:String(c.a).slice(0,2000)})); if(!cards.length) throw 0; const all=mySets(); all.unshift({id:myNewId(),name:String(j.name||f.name.replace(/\.json$/i,'')).slice(0,80),cards,t:Date.now()}); mySave(all); set({fcPick:true}); }catch(e){ alert('Not a VECTOR ATC set file.'); } return; }
+    if(a==='myimpjson'){ try{ const j=JSON.parse(await f.text()); const cards=(j.cards||[]).filter(c=>c&&c.q&&c.a).map(c=>({id:myNewId(),q:String(c.q).slice(0,500),a:String(c.a).slice(0,2000)})); if(!cards.length) throw 0; const all=mySets(); all.unshift({id:myNewId(),name:String(j.name||f.name.replace(/\.json$/i,'')).slice(0,80),cards,t:Date.now()}); mySave(all); set({fcPick:true}); }catch(e){ alert('Not a VECTOR set file.'); } return; }
     const E=S.myEd; if(!E) return; mySync();
     const prog=t=>{ E.busy=t; const p=document.querySelector('#vatc .my-prog'); if(p){ p.hidden=false; p.textContent=t; } };
     prog('Reading file…');
@@ -8469,7 +8606,7 @@ function vectorAnswerHTML(query, hits){
     return {ok:!!rec, reason:rec?'':'Could not build the record.', rec:rec};
   }
   function crewMergeBackup(existing, data){
-    if(!data||data.vectorAtcCrewBackup!==1||!Array.isArray(data.records)){ const err=new Error('Not a VECTOR ATC crew backup.'); err.code='bad-backup'; throw err; }
+    if(!data||data.vectorAtcCrewBackup!==1||!Array.isArray(data.records)){ const err=new Error('Not a VECTOR crew backup.'); err.code='bad-backup'; throw err; }
     const out=(existing||[]).map(crewSanitizeRecord).filter(Boolean);
     data.records.forEach(raw=>{
       const rec=crewSanitizeRecord(raw);
@@ -8933,22 +9070,22 @@ function vectorAnswerHTML(query, hits){
     const rows=crewCurrentRows();
     const nLook=rows.filter(crewNeedsLook).length;
     return `<div class="crw" data-crw="board"><h2 class="sec">Training office</h2>${crewMsgHTML()}${crewAidHTML()}
-      <section class="crw-block"><h3>Access codes</h3><p class="crw-soon"><span class="pill warn">Coming soon</span> This version does not issue a code or change who can open the app.</p><p class="crw-fine"><button type="button" class="crw-quiet" data-action="crwoffice" data-open="1">Planned roles</button></p></section>
-      <section class="crw-block"><h3>Publications</h3><p class="crw-fine">Editions loaded in this copy. This does not download a newer official edition.</p>${pubCurrencyHTML()}<button type="button" class="btn sec" data-action="tab" data-t="reference">Open Reference</button></section>
+      <section class="crw-block"><h3>Access codes</h3><p class="crw-soon"><span class="pill warn">Coming soon</span></p><p class="crw-fine"><button type="button" class="crw-quiet" data-action="crwoffice" data-open="1">Planned roles</button></p></section>
+      <section class="crw-block"><h3>Publications</h3>${pubCurrencyHTML()}<button type="button" class="btn sec" data-action="tab" data-t="reference">Open Reference</button></section>
       <details class="crw-records"><summary>Crew records</summary>
       <div class="crw-seg"><button type="button" class="${id==='1'?'on':''}" data-action="crwcrew" data-c="1">Crew 1</button><button type="button" class="${id==='2'?'on':''}" data-action="crwcrew" data-c="2">Crew 2</button></div>
       <p class="crw-k">Add a training record for Crew ${id}</p>
       <div class="crw-form">
         <label>Shift<select id="crw-shift" class="crw-in">${crewShiftOpts('')}</select></label>
         <label>Shift date<input id="crw-date" class="crw-in" type="date"></label>
-        <label class="span">Source note<input id="crw-src" class="crw-in" maxlength="500" placeholder="Board or sheet. Not a live feed." autocomplete="off"></label>
+        <label class="span">Source note<input id="crw-src" class="crw-in" maxlength="500" autocomplete="off"></label>
       </div>
       <label class="crw-cam">Take photo<input type="file" accept="image/*" capture="environment" data-action="crwfile" hidden></label>
       <label class="crw-cam alt">Import image<input type="file" accept="image/*" data-action="crwfile" hidden></label>
       <button type="button" class="btn sec crw-wide" data-action="crwnophoto">Review without a photo</button>
       <p class="crw-fine">Photos stay on this device and are not uploaded.</p>
       <div class="crw-listhead"><span>Crew ${id} on this browser</span><span>${rows.length} saved · ${nLook} need a look</span></div>
-      ${rows.length?rows.map(crewItemHTML).join(''):'<div class="crw-empty">No saved notice for this crew yet.</div>'}
+      ${rows.length?rows.map(crewItemHTML).join(''):''}
       ${crewToolsHTML(rows)}${crewAskHTML()}${crewDemoHTML(id)}
       </details>
     </div>`;
@@ -8963,14 +9100,14 @@ function vectorAnswerHTML(query, hits){
     const rows=crewCurrentRows();
     const ca=list.filter(r=>r.crew==='1'), cb=list.filter(r=>r.crew==='2');
     return `<div class="crw" data-crw="office"><h2 class="sec">Training office</h2>${crewMsgHTML()}${crewAidHTML()}
-      <p class="crw-fine">Local history on this browser. <button type="button" class="crw-quiet" data-action="crwboard">Back</button></p>
+      <p class="crw-fine"><button type="button" class="crw-quiet" data-action="crwboard">Back</button></p>
       <div class="crw-office-rows">
         <button type="button" data-action="crwcrew" data-c="1"><b>Crew 1</b><span>${ca.length} saved · ${ca.filter(crewNeedsLook).length} need a look</span></button>
         <button type="button" data-action="crwcrew" data-c="2"><b>Crew 2</b><span>${cb.length} saved · ${cb.filter(crewNeedsLook).length} need a look</span></button>
       </div>
       ${crewFiltHTML()}
       <div class="crw-listhead"><span>Local history</span><span>${rows.length}</span></div>
-      ${rows.length?rows.map(crewItemHTML).join(''):'<div class="crw-empty">No notices in this filter.</div>'}
+      ${rows.length?rows.map(crewItemHTML).join(''):''}
       ${crewToolsHTML(rows)}
       <label class="crw-tool">Restore backup<input type="file" accept="application/json,.json" data-action="crwrestore" hidden></label>
       ${crewDemoHTML(crewCanon(S.crewFilt)?S.crewFilt:'all')}
@@ -9290,7 +9427,7 @@ function vectorAnswerHTML(query, hits){
     const grp=dd('quick','General · Quick lookup',list(quick),quick.length)+dd('bypos','By position',posAll,sets.filter(s=>s.grp==='onpos').length)+dd('acad','ACADs',acadBlocks,sets.filter(s=>s.grp==='acad').length);
     const bar=qzFiltBar(allSets);
     const flat=narrowed?(sets.length?list(sets):'<div class="pk-none muted">No set matches.</div>'):grp;
-    return `<div id="fcwrap" class="fc-picker">${bar}<input id="pkq" class="pk-q" placeholder="Find a set — ACAD, position, topic…" autocomplete="off" spellcheck="false" oninput="vatcPkFilter(this.value)">${myPickerHTML()}${flat}<div class="pk-none muted" hidden>No set matches.</div></div>`;
+    return `<div id="fcwrap" class="fc-picker">${bar}<input id="pkq" class="pk-q" placeholder="Search" autocomplete="off" spellcheck="false" oninput="vatcPkFilter(this.value)">${myPickerHTML()}${flat}<div class="pk-none muted" hidden></div></div>`;
   }
   const PKO_KEY='vatc.pkOpen.v1';
   function pkOpenLoad(){ try{ const o=JSON.parse(localStorage.getItem(PKO_KEY)||'null'); return o||{quick:true}; }catch(e){ return {quick:true}; } }
@@ -9329,7 +9466,7 @@ function vectorAnswerHTML(query, hits){
     const head=`<div class="fc-head"><div class="fc-counts">${fcCountsHTML(cnt)}</div>${seg}</div>`;
     const sq=sqBarHTML()+fcGuideHTML();
     if(!deckCards.length){
-      return `<div id="fcwrap">${sets}${sq}<div class="qmeta"><span class="pill warn">FLASHCARDS · ${lab}</span></div><div class="explain">${isSqDeck(S.fcDeck)?'No cards for this combination — TBL C-3 lists no modex or aircraft type.':'No sourced cards for this '+(named?'deck':'position')+' yet.'}</div></div>`;
+      return `<div id="fcwrap">${sets}${sq}<div class="qmeta"><span class="pill warn">FLASHCARDS · ${lab}</span></div></div>`;
     }
     const orderedIds=fcUniq(ordered).map(c=>c.id);
     const start=orderedIds.length?((S.fcIdx%orderedIds.length)+orderedIds.length)%orderedIds.length:0;
@@ -9341,11 +9478,11 @@ function vectorAnswerHTML(query, hits){
     const curId=st?(mode==='practice'?FCQ.learnCurrent(st):FCQ.sortCurrent(st)):null;
     const rows=listCards.map((c,ix)=>{
       const click=mode==='cards'?` data-action="fcjump" data-id="${escTxt(c.id)}"`:'';
-      return `<div class="fc-row${c.id===curId?' on':''}${mode==='cards'?' tap':''}"${click}><span class="fc-i">${ix+1}</span><div class="fc-td"><div class="fc-term">${escTxt(c.q||'')}</div><div class="fc-def">${mode==='practice'?'<span class="muted">answer hidden in Practice</span>':escTxt(c.a||'')}</div></div>${fcMark(FCQ.status(S.fcStats,c.id))}</div>`;
+      return `<div class="fc-row${c.id===curId?' on':''}${mode==='cards'?' tap':''}"${click}><span class="fc-i">${ix+1}</span><div class="fc-td"><div class="fc-term">${escTxt(c.q||'')}</div><div class="fc-def">${mode==='practice'?'':escTxt(c.a||'')}</div></div>${fcMark(FCQ.status(S.fcStats,c.id))}</div>`;
     }).join('');
-    const list=`<div class="fc-listhd"><span>ALL CARDS IN THIS SET · ${listCards.length}</span><span class="muted">✓ known · ◐ learning · ○ new</span></div><div class="fc-list">${rows}</div>`;
+    const list=`<div class="fc-listhd"><span>ALL CARDS IN THIS SET · ${listCards.length}</span></div><div class="fc-list">${rows}</div>`;
     const note=S.fcNote?`<div class="pill warn fc-note">${escTxt(S.fcNote)}</div>`:'';
-    const gap=pkS&&pkS.gap?`<details class="qz-gap"><summary>What this set leaves out</summary><p>${escTxt(pkS.gap)}</p></details>`:'';
+    const gap='';
     const listShown=mode==='quiz'?'':list;
     return `<div id="fcwrap">${sets}${head}${sq}${gap}${note}${main}${tools}${listShown}</div>`;
   }
@@ -9608,6 +9745,269 @@ function vectorAnswerHTML(query, hits){
       learnReturn:keepLearn||null });
   }
 
+  function pubCiteNow(){
+    return String((S.learnReturn&&S.learnReturn.cite)||S.pubCiteLab||S.pubCiteSec||'');
+  }
+  function readStore(){
+    const who=(typeof profileSession==='function'&&profileSession())||'local';
+    let all={};
+    try{ all=JSON.parse(localStorage.getItem('vatc.pubmarks.v1')||'{}')||{}; }catch(e){ all={}; }
+    if(!all[who]) all[who]={marks:{}, recent:[]};
+    return {who, all, bag:all[who]};
+  }
+  function readSave(bag, all, who){
+    all[who]=bag;
+    try{ localStorage.setItem('vatc.pubmarks.v1', JSON.stringify(all)); }catch(e){}
+  }
+  function sectionProgress(){
+    const lr=S.learnReturn;
+    if(!lr) return {at:1, tot:1};
+    const pack=acadTopicRefs(lr.pos, lr.rfcTopic);
+    if(!pack) return {at:1, tot:1};
+    let i=pack.refs.findIndex(r=>String(r[0])===String(lr.cite||''));
+    if(i<0) i=0;
+    return {at:i+1, tot:pack.refs.length, pack, i};
+  }
+  function reflowText(){
+    const b=bookResolve(pubCiteNow());
+    return (b&&b.text)||'';
+  }
+  function pubIcon(name){
+    const p={
+      back:'<path d="M15 5 8 12l7 7"/>',
+      list:'<path d="M5 7h14M5 12h14M5 17h10"/>',
+      search:'<circle cx="11" cy="11" r="6"/><path d="m20 20-3.5-3.5"/>',
+      pen:'<path d="M4 20h4l10-10-4-4L4 16z"/><path d="m13 7 4 4"/>',
+      mark:'<path d="M7 4h10a1 1 0 0 1 1 1v16l-6-3-6 3V5a1 1 0 0 1 1-1z"/>',
+      more:'<circle cx="6" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18" cy="12" r="1.3" fill="currentColor"/>',
+      left:'<path d="M14 6 8 12l6 6"/>',
+      right:'<path d="m10 6 6 6-6 6"/>',
+      up:'<path d="m6 14 6-6 6 6"/>',
+      down:'<path d="m6 10 6 6 6-6"/>'
+    };
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">${p[name]||''}</svg>`;
+  }
+  function pubToolsHTML(){
+    const cite=pubCiteNow();
+    const store=readStore();
+    const mark=store.bag.marks[cite]||{};
+    const colors=['#ffe14a','#7af0a8','#8ec5ff','#ffb4d0'];
+    const dots=colors.map(c=>`<button type="button" data-action="pubcolor" data-color="${c}" aria-label="Highlight color" title="Highlight" aria-pressed="${mark.color===c?'true':'false'}" style="background:${c}"></button>`).join('');
+    const ico=pubIcon;
+    return `<div class="pubchrome" id="pubtools">
+      <button type="button" class="pubedge pubedge-l" data-action="citeprev" aria-label="Previous reference in this lesson" title="Previous">${ico('left')}</button>
+      <button type="button" class="pubedge pubedge-r" data-action="citenext" aria-label="Next reference in this lesson" title="Next">${ico('right')}</button>
+      <div class="pubbar" role="toolbar" aria-label="Publication tools">
+        <button type="button" class="pubico" data-action="pdfclose" aria-label="Back" title="Back">${ico('back')}</button>
+        <button type="button" class="pubico" data-action="pubtoc" aria-label="Contents" title="Contents" aria-expanded="false">${ico('list')}</button>
+        <button type="button" class="pubico" data-action="pubsearchopen" aria-label="Search" title="Search" aria-expanded="false">${ico('search')}</button>
+        <form class="pubfind" onsubmit="return false">
+          <input id="pubq" aria-label="Search in this publication" autocomplete="off" placeholder="Search">
+          <span id="pdfhits" class="pubhits" aria-live="polite"></span>
+          <button type="button" data-action="pubprevhit" aria-label="Previous search hit" title="Previous hit">${ico('up')}</button>
+          <button type="button" data-action="pubnexthit" aria-label="Next search hit" title="Next hit">${ico('down')}</button>
+        </form>
+        <button type="button" class="pubico" data-action="pubsettings" aria-label="Appearance" title="Appearance">Aa</button>
+        <button type="button" class="pubico" data-action="pubcolors" aria-label="Highlight" title="Highlight" aria-expanded="false">${ico('pen')}</button>
+        <button type="button" class="pubico" data-action="pubbookmark" aria-label="Bookmark" title="Bookmark" aria-pressed="${mark.bookmark?'true':'false'}">${ico('mark')}</button>
+        <button type="button" class="pubico" data-action="pubmore" aria-label="More" title="More" aria-expanded="false">${ico('more')}</button>
+      </div>
+      <div class="pubdots" id="pubdots" hidden>${dots}</div>
+      <form class="pubgo" id="pubgo" onsubmit="return false" hidden>
+        <input id="pubjump" aria-label="Go to a paragraph or page" placeholder="5-5-4">
+        <button type="button" data-action="pubjump">Go</button>
+      </form>
+      <div class="pubmore" id="pubmore" role="menu" aria-label="More tools" hidden>
+        <button type="button" data-action="pubgotoopen">Go to paragraph or page</button>
+        <button type="button" data-action="pubnote">Note</button>
+        <button type="button" data-action="pubcopy">Copy cite</button>
+        <button type="button" data-action="pubfit">Fit width</button>
+        <button type="button" data-action="pubpage">Fit page</button>
+        <button type="button" data-action="pubspread">Two pages</button>
+        <button type="button" data-action="pubspeak">Read aloud</button>
+        <button type="button" data-action="pubpause">Pause reading</button>
+        <button type="button" data-action="pubtext">Text view</button>
+        <button type="button" data-action="pubback">Back</button>
+      </div>
+      <div class="pubscrub"><input id="pubscrub" type="range" min="1" max="99" value="${S.pubPage||1}" aria-label="Page scrubber"><span class="pubpg" id="pubpg">${S.pubPage||1}</span></div>
+    </div>
+    <div class="pubdraw" id="pubdraw" hidden></div>
+    <article class="reflow" id="reflow" hidden><p class="reflow-body" id="reflowbody"></p></article>
+    <div class="pubspread" id="pubspread" aria-hidden="true"><canvas id="spread-a"></canvas><canvas id="spread-b"></canvas></div>`;
+  }
+  function rememberSpot(){
+    const store=readStore();
+    const cite=pubCiteNow();
+    store.bag.recent=(store.bag.recent||[]).filter(r=>r&&r.cite!==cite).slice(0,12);
+    store.bag.recent.unshift({cite:cite, page:S.pubPage||1, pub:S.pub||''});
+    readSave(store.bag, store.all, store.who);
+  }
+  function jumpPub(raw){
+    const q=String(raw||'').trim();
+    if(!q) return;
+    if(/^\d+$/.test(q)){
+      S.pubPage=+q;
+      if(globalThis.VATC_PDFREAD&&VATC_PDFREAD.jump) VATC_PDFREAD.jump(S.pubPage);
+      else pdfDraw();
+      return;
+    }
+    const info=citePubAndSec(q.indexOf('7110')===0||q.indexOf('FACMAN')===0||q.indexOf('AIM')===0?q:('7110.65 '+q));
+    if(info&&info.pub){
+      if(S.learnReturn) openLearnCite(info.book&&info.book.cite||q, {title:(info.book&&info.book.title)||''});
+      else { S.pub=info.pub; S.pubPage=pageForCite(info.pub, info.sec)||1; pdfDraw(); }
+    }
+  }
+  function openPubToc(){
+    const box=document.getElementById('pubdraw');
+    if(!box) return;
+    const prog=sectionProgress();
+    const rows=(prog.pack?prog.pack.refs:[]).map(r=>`<button type="button" data-action="rfcref" data-cite="${escTxt(r[0])}" data-title="${escTxt(r[1]||'')}">${escTxt(r[0])} ${escTxt(r[1]||'')}</button>`).join('')||'<p>No outline for this lesson.</p>';
+    box.hidden=false;
+    box.innerHTML='<h2>Contents</h2>'+rows+'<button type="button" data-action="pubtocclose">Close</button>';
+  }
+  function markBag(){
+    const store=readStore();
+    const cite=pubCiteNow();
+    store.bag.marks[cite]=store.bag.marks[cite]||{};
+    return {store, cite, mark:store.bag.marks[cite]};
+  }
+  function paintMark(color){
+    const bag=markBag();
+    bag.mark.color=bag.mark.color===color?'':color;
+    readSave(bag.store.bag, bag.store.all, bag.store.who);
+    const btn=document.querySelector('[data-action="pubcolor"][data-color="'+color+'"]');
+    if(btn) btn.setAttribute('aria-pressed', bag.mark.color? 'true':'false');
+  }
+  function toggleBookmark(){
+    const bag=markBag();
+    bag.mark.bookmark=!bag.mark.bookmark;
+    readSave(bag.store.bag, bag.store.all, bag.store.who);
+  }
+  function editNote(){
+    const bag=markBag();
+    let note='';
+    try{ note=window.prompt('Note on this paragraph', bag.mark.note||'')||''; }catch(e){ note=''; }
+    bag.mark.note=note;
+    readSave(bag.store.bag, bag.store.all, bag.store.who);
+  }
+  function copyCite(){
+    const b=bookResolve(pubCiteNow());
+    const text=b?bookCite(b):pubCiteNow();
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(function(){});
+  }
+  function jumpBack(){
+    const store=readStore();
+    const prev=(store.bag.recent||[])[1];
+    if(!prev) return;
+    jumpPub(prev.cite||String(prev.page||''));
+  }
+  function showReflow(on){
+    const box=document.getElementById('reflow');
+    const body=document.getElementById('reflowbody');
+    if(!box||!body) return;
+    if(on){
+      const text=reflowText();
+      body.textContent=text||'This section has no reflowed text in the app yet. The PDF is still on the page.';
+      box.hidden=false;
+      box.classList.add('is-on');
+    } else {
+      box.hidden=true;
+      box.classList.remove('is-on');
+    }
+  }
+  let pubTalk=null;
+  function speakSection(){
+    const text=reflowText();
+    showReflow(true);
+    if(!text||!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const parts=text.split(/(?<=[.!?])\s+/).filter(Boolean);
+    const body=document.getElementById('reflowbody');
+    let i=0;
+    const say=()=>{
+      if(i>=parts.length) return;
+      if(body) body.innerHTML=parts.map((p,n)=>'<span'+(n===i?' class="is-said"':'')+'>'+escTxt(p)+'</span>').join(' ');
+      const u=new SpeechSynthesisUtterance(parts[i]);
+      u.rate=S.pubRate||1;
+      u.onend=()=>{ i++; say(); };
+      pubTalk=u;
+      window.speechSynthesis.speak(u);
+    };
+    say();
+  }
+  function openReadSettings(){
+    const box=document.getElementById('pubdraw');
+    if(!box) return;
+    box.hidden=false;
+    box.innerHTML=`<h2>Text settings</h2><div class="readset">
+      <label>Size <input id="readsize" type="range" min="80" max="180" value="100" aria-label="Text size"></label>
+      <label>Line spacing <input id="readlead" type="range" min="120" max="200" value="145" aria-label="Line spacing"></label>
+      <label>Margins <input id="readmargin" type="range" min="0" max="48" value="0" aria-label="Margins"></label>
+      <button type="button" data-action="readfont" data-font="sans">System</button>
+      <button type="button" data-action="readfont" data-font="open">Easier reading</button>
+      <button type="button" data-action="readtheme" data-theme="dark">Dark</button>
+      <button type="button" data-action="readtheme" data-theme="light">Light</button>
+      <button type="button" data-action="readtheme" data-theme="sepia">Sepia</button>
+      <button type="button" data-action="readtheme" data-theme="contrast">High contrast</button>
+      <button type="button" data-action="pubtocclose">Close</button>
+    </div>`;
+  }
+  function applyReadTheme(theme){
+    const root=document.getElementById('vatc');
+    if(!root) return;
+    if(!theme||theme==='dark') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', theme);
+    try{ localStorage.setItem('vatc.readtheme', theme||'dark'); }catch(e){}
+  }
+  function closePubPops(){
+    ['pubdots','pubgo','pubmore'].forEach(id=>{ const el=document.getElementById(id); if(el) el.classList.remove('is-on'); });
+    const bar=document.querySelector('.pubbar');
+    if(bar) bar.classList.remove('is-search');
+  }
+  function togglePubTools(){
+    const bar=document.getElementById('pubtools');
+    if(!bar) return;
+    bar.classList.toggle('is-on');
+    if(bar._hide) clearTimeout(bar._hide);
+    if(!bar.classList.contains('is-on')){ closePubPops(); return; }
+    bar._hide=setTimeout(()=>{
+      if(document.querySelector('.pubmore.is-on, .pubgo.is-on, .pubdots.is-on, .pubbar.is-search')) return;
+      bar.classList.remove('is-on');
+    }, 6000);
+  }
+  function toggleSpread(){
+    const root=document.getElementById('vatc');
+    if(!root) return;
+    const on=!root.classList.contains('pub-spread');
+    root.classList.toggle('pub-spread', on);
+    if(on) paintSpread();
+  }
+  async function paintSpread(){
+    if(!pdfDoc) return;
+    const a=document.getElementById('spread-a');
+    const b=document.getElementById('spread-b');
+    if(!a||!b) return;
+    const draw=async (canvas, n)=>{
+      if(n<1||n>pdfDoc.numPages){ canvas.width=0; return; }
+      const page=await pdfDoc.getPage(n);
+      const vp=page.getViewport({scale:1});
+      const h=Math.max(200, (document.querySelector('.pdfstage')||{}).clientHeight||400);
+      const scale=h/vp.height;
+      const view=page.getViewport({scale:scale});
+      canvas.width=Math.floor(view.width);
+      canvas.height=Math.floor(view.height);
+      await page.render({canvasContext:canvas.getContext('2d'), viewport:view}).promise;
+    };
+    await draw(a, S.pubPage||1);
+    await draw(b, (S.pubPage||1)+1);
+  }
+  function syncPubChrome(){
+    const root=document.getElementById('vatc');
+    if(!root) return;
+    let land=false;
+    try{ land=window.matchMedia('(orientation: landscape) and (min-width: 700px)').matches; }catch(e){}
+    root.classList.toggle('pub-full', !!(S.pub && isPubReader() && land));
+  }
 function pdfPaneHTML(){
     if(!S.pub) return '';
     const p=pubById(S.pub)||PUBS[0];
@@ -9663,7 +10063,7 @@ function pdfPaneHTML(){
     const findBits=pubRead?'':`<input id="pdffind" placeholder="Find in this pub (Enter / Shift+Enter)" autocomplete="off" spellcheck="false"><button class="btn-ghost" data-action="pdffindgo">FIND</button><span class="muted" id="pdfhits"></span>`;
     const tblBits=pubRead?'':tblBarHTML();
     // Hidden find input so cite auto-Find + bindPdf still have a target on Learn/Ask opens
-    const hiddenFind=pubRead?`<input id="pdffind" type="hidden" value="${escTxt(S.pubQ||'')}"><span class="muted" id="pdfhits" style="display:none"></span>`:'';
+    const hiddenFind=pubRead?`<input id="pdffind" type="hidden" value="${escTxt(S.pubQ||'')}"><span class="muted" id="pdfhits-legacy" style="display:none"></span>`:'';
     const secBan=(!askRead && S.pubSecBan && S.pubCiteLab===S.pubSecBan)?`<div class="secban"><span class="sj-k">SECTION</span> ${escTxt(S.pubSecBan)} <span class="muted">· p.${escTxt(String(S.pubPreferPage||S.pubPage||''))}</span></div>`:'';
     const bar=`<div class="pdfbar">
         <button type="button" class="btn-back" data-action="findback" title="${backTitle}">← BACK</button>
@@ -9681,7 +10081,7 @@ function pdfPaneHTML(){
       ? `<div class="pdfstage learn-stage"><div class="pdfsheet" id="pdfsheet"><canvas id="pdfcanvas"></canvas><div id="pdftext" class="pdftext"></div></div></div>`
       : `<div class="pdfstage"><div class="pdfsheet" id="pdfsheet"><canvas id="pdfcanvas"></canvas><div id="pdftext" class="pdftext"></div></div></div>`;
     /* Books chrome: fixed top section tools + page under header + bottom page tools. */
-    if(pubRead) return `<div class="pdfbox learn-cite">${guess}${secBan}${citeStep}${stage}${bar}${note}</div>`;
+    if(pubRead) return `<div class="pdfbox learn-cite">${guess}${secBan}${citeStep}${stage}${pubToolsHTML()}${bar}${note}</div>`;
     return `<div class="pdfbox">${guess}${secBan}${citeStep}${tblBits}${bar}${note}${stage}</div>`;
   }
   /* Full Reference shelf order for Ask PDF scan — every PUBS id, primary editions first. */
@@ -9891,6 +10291,10 @@ function pdfPaneHTML(){
     S.pubPage=pg;
     const lab=document.getElementById('pdfpglbl');
     if(lab) lab.textContent=pg+' / '+pdfDoc.numPages;
+    const scrub=document.getElementById('pubscrub');
+    const num=document.getElementById('pubpg');
+    if(scrub){ scrub.max=String(pdfDoc.numPages); scrub.value=String(pg); }
+    if(num) num.textContent=pg+' / '+pdfDoc.numPages;
   }
   async function pdfDraw(){
     if(!pdfDoc) return;
@@ -10213,7 +10617,7 @@ function pdfPaneHTML(){
     const secs=QR_SECS.map(([k,lab])=>{ const rows=qrRows(k); if(!rows.length) return '';
       const tr=rows.map(r=>`<tr data-s="${escTxt((lab+' '+r.q+' '+r.a).toLowerCase())}"><td class="qr-k">${escTxt(r.q)}</td><td class="qr-v">${escTxt(r.a)}</td><td class="qr-s">${qrSrcBtn(r.src)}</td></tr>`).join('');
       return `<details class="qr-sec" data-k="${k}"><summary>${escTxt(lab)} <span class="pk-n">${rows.length}</span></summary><table class="qr-t"><tbody>${tr}</tbody></table></details>`; }).join('');
-    return `<input type="search" class="pk-q" id="qrq" placeholder="Look up — button, freq, ident, fix, suffix /G…" autocomplete="off" oninput="globalThis.vatcQrFilter&&globalThis.vatcQrFilter(this.value)"><div class="qr-list">${secs}</div>`;
+    return `<input type="search" class="pk-q" id="qrq" placeholder="Search" autocomplete="off" oninput="globalThis.vatcQrFilter&&globalThis.vatcQrFilter(this.value)"><div class="qr-list">${secs}</div>`;
   }
   globalThis.vatcQrFilter=function(v){ const n=String(v||'').toLowerCase().trim().split(/\s+/).filter(Boolean);
     document.querySelectorAll('#vatc .qr-sec').forEach(d=>{ let vis=0; d.querySelectorAll('tr').forEach(tr=>{ const ok=!n.length||n.every(t=>tr.dataset.s.indexOf(t)>=0); tr.hidden=!ok; if(ok) vis++; }); d.hidden=!vis; d.open=!!n.length&&vis>0; }); };
@@ -10221,12 +10625,12 @@ function pdfPaneHTML(){
     const hide=(S.refQ||'').trim()?' hidden':'';
     return lk+pubShelfHTML()+pdfPaneHTML()+`<details class="pos-acads" id="refdump"${hide}><summary>FIELD QUICK REF</summary><div class="refdump-inner">${quickRefHTML()}</div></details>`; }
 
-  function stationScreen(){ const lock=(c,n)=>`<div class="stn lock"><div class="code">${c}</div><div class="nm">${n}</div><div class="lockrow">${I.lock} Content in validation — coming soon</div></div>`;
+  function stationScreen(){ const lock=(c,n)=>`<div class="stn lock"><div class="code">${c}</div><div class="nm">${n}</div></div>`;
     return `<div class="body reveal" id="vatc-main" tabindex="-1"><h2 class="sec">${I.target} SELECT STATION</h2><div class="navrow" style="margin:-4px 0 12px"><button type="button" class="btn sec" data-action="guide">ONBOARDING</button></div><div class="stationgrid">
-      <div class="stn open" data-action="pick" data-s="KNFG"><span class="pill ok" style="position:absolute;top:14px;right:14px">UNLOCKED</span><div class="code">KNFG</div><div class="nm">MCAS Camp Pendleton · Munn Field</div><div class="lockrow" style="color:var(--green)">${I.chk} 6 positions · live</div></div>
-      <div class="stn open" data-action="pick" data-s="KNKX"><span class="pill" style="position:absolute;top:14px;right:14px">SHELL</span><div class="code">KNKX</div><div class="nm">MCAS Miramar</div><div class="lockrow">${I.lock} Content coming soon</div></div>${lock('KNYL','MCAS Yuma')}${lock('KNKT','MCAS Cherry Point')}${lock('KNCA','MCAS New River')}${lock('KNBC','MCAS Beaufort')}</div></div>`; }
+      <div class="stn open" data-action="pick" data-s="KNFG"><span class="pill ok" style="position:absolute;top:14px;right:14px">UNLOCKED</span><div class="code">KNFG</div><div class="nm">MCAS Camp Pendleton · Munn Field</div></div>
+      <div class="stn open" data-action="pick" data-s="KNKX"><span class="pill" style="position:absolute;top:14px;right:14px">SHELL</span><div class="code">KNKX</div><div class="nm">MCAS Miramar</div></div>${lock('KNYL','MCAS Yuma')}${lock('KNKT','MCAS Cherry Point')}${lock('KNCA','MCAS New River')}${lock('KNBC','MCAS Beaufort')}</div></div>`; }
 
-  function modal(){ const q=Q[S.source]; return `<div class="overlay" data-action="srcclose"><div class="modal" onclick="event.stopPropagation()"><h3>${I.ext} JUMP TO SOURCE</h3><div class="docframe"><div class="pg">${q.src.doc.toUpperCase()} — PAGE ${q.src.pg} · ¶ ${q.src.pa}</div><div class="hl">${q.src.hl}</div></div><div class="note">In the live app this opens your locally-imported document to this page and highlights the passage. Controlled publications are never bundled — you import your own authorized copy on-device.</div><div class="navrow" style="margin-top:14px"><span></span><button class="btn" data-action="srcclose">CLOSE</button></div></div></div>`; }
+  function modal(){ const q=Q[S.source]; return `<div class="overlay" data-action="srcclose"><div class="modal" onclick="event.stopPropagation()"><h3>${I.ext} JUMP TO SOURCE</h3><div class="docframe"><div class="pg">${q.src.doc.toUpperCase()} — PAGE ${q.src.pg} · ¶ ${q.src.pa}</div><div class="hl">${q.src.hl}</div></div><div class="note">Controlled publications are never bundled.</div><div class="navrow" style="margin-top:14px"><span></span><button class="btn" data-action="srcclose">CLOSE</button></div></div></div>`; }
 
   /* v0.8.33: MCAS Miramar (KNKX) empty shell — same layout/tabs, no station content. */
   function shellView(){ const T={home:'Home',ask:'Ask',learn:'Learn — ACADS / TEST',train:'Learn — ACADS / TEST',cards:'Flashcards',reference:'Reference',crew:'Crew notices'};
@@ -10264,7 +10668,7 @@ function pdfPaneHTML(){
     if(S.screen==='station'||S.screen==='guide'||S.screen==='feedback'||S.screen==='log'||S.screen==='profile'){
       const special=S.screen==='station'?stationScreen():S.screen==='guide'?guideScreen():S.screen==='log'?logScreen():S.screen==='profile'?profileScreen():feedbackScreen();
       root.innerHTML=shellWrap(special);
-      lastViewKey=''; keepDeviceFocus(); paint(); return;
+      lastViewKey=''; keepDeviceFocus(); syncPubChrome(); paint(); return;
     }
     const vk=viewKey(), smOld=document.querySelector('#vatc .scrollmain'), yOld=(smOld&&smOld.scrollTop)||0;
     root.innerHTML=shellWrap(appScreen());
@@ -10275,7 +10679,7 @@ function pdfPaneHTML(){
     if(S.tab==='ask'||S.tab==='reference'){ bindLookup(); bindPdf(); if(S.tab==='reference'&&!S.pub){ document.querySelectorAll('#vatc .scrollmain details.pos-acads').forEach(d=>{ d.open=false; }); } if((S.tab==='ask'||S.lkFocus) && !(S.pub&&S.askReturn)){ S.lkFocus=false; setTimeout(()=>focusLookup(),20); } if(S.tab==='reference'&&(S.refQ||'').trim()) drawLookup(S.refQ); }
     if(S.tab==='learn'&&S.pub&&S.learnReturn){ bindPdf(); }
     bindFcGroups(); if(document.getElementById('fcwr')) fcAfterPaint(); if(S.tab==='crew'){ try{ crewHydrateThumbs(); }catch(e){} }
-    keepDeviceFocus(); paint();
+    keepDeviceFocus(); syncPubChrome(); paint();
   }
 
   // ===== events =====
@@ -10381,13 +10785,76 @@ function pdfPaneHTML(){
     pack.o.v=1; lqSave(pack.o);
     if(kind==='earned'){ const sheet=el.closest('.lq-sheet'); const pct=sheet&&sheet.querySelector('[data-lq-pct]'); if(pct) pct.textContent=lqPercent(sheet); }
   });
-  document.getElementById('vatc').addEventListener('click',e=>{ const el=e.target.closest('[data-action]'); if(!el)return; const a=el.dataset.action;
+  document.getElementById('vatc').addEventListener('click',e=>{ const el=e.target.closest('[data-action]'); if(!el){ if(e.target.closest && e.target.closest('.pdfstage') && document.getElementById('vatc').classList.contains('pub-full')) togglePubTools(); return; } const a=el.dataset.action;
     if(a.indexOf('crw')===0){ crewAction(a, el, e); return; }
     if(a.indexOf('bld')===0){ if(globalThis.VATC_BUILD) VATC_BUILD.action(a, el); return; }
     if(a==='openlog'){ set({screen:'log', logPos:el.dataset.p||'all', logMsg:''}); return; }
     if(a==='logback'){ set({screen:'app', tab:'home', logMsg:''}); return; }
     if(a==='logpos'){ set({logPos:el.dataset.p||'all', logMsg:''}); return; }
     if(a==='profile'){ set({screen:'profile', profileErr:''}); return; }
+    if(a==='pubsearchopen'){
+      const bar=document.querySelector('.pubbar');
+      if(!bar) return;
+      bar.classList.toggle('is-search');
+      const q=document.getElementById('pubq');
+      if(bar.classList.contains('is-search') && q) q.focus();
+      return;
+    }
+    if(a==='pubmore'){
+      const menu=document.getElementById('pubmore');
+      if(!menu) return;
+      const open=!menu.classList.contains('is-on');
+      closePubPops();
+      menu.classList.toggle('is-on', open);
+      const btn=document.querySelector('[data-action="pubmore"]');
+      if(btn) btn.setAttribute('aria-expanded', open?'true':'false');
+      return;
+    }
+    if(a==='pubcolors'){
+      const dots=document.getElementById('pubdots');
+      if(!dots) return;
+      const open=!dots.classList.contains('is-on');
+      closePubPops();
+      dots.classList.toggle('is-on', open);
+      return;
+    }
+    if(a==='pubgotoopen'){
+      const go=document.getElementById('pubgo');
+      closePubPops();
+      if(go){ go.classList.add('is-on'); const inp=document.getElementById('pubjump'); if(inp) inp.focus(); }
+      return;
+    }
+    if(a==='pubsearch'){ const q=(document.getElementById('pubq')||{}).value||''; rememberSpot(); return pdfFind(q, true); }
+    if(a==='pubnexthit') return pdfFindNext(true);
+    if(a==='pubprevhit') return pdfFindNext(false);
+    if(a==='pubjump'){ rememberSpot(); return jumpPub((document.getElementById('pubjump')||{}).value||''); }
+    if(a==='pubtoc') return openPubToc();
+    if(a==='pubcolor') return paintMark(el.dataset.color||'');
+    if(a==='pubbookmark') return toggleBookmark();
+    if(a==='pubnote') return editNote();
+    if(a==='pubcopy') return copyCite();
+    if(a==='pubfit'){ if(globalThis.VATC_PDFREAD&&VATC_PDFREAD.fitWidth) VATC_PDFREAD.fitWidth(); return; }
+    if(a==='pubpage'){ if(globalThis.VATC_PDFREAD&&VATC_PDFREAD.fitPage) VATC_PDFREAD.fitPage(); return; }
+    if(a==='pubspread') return toggleSpread();
+    if(a==='pubback') return jumpBack();
+    if(a==='pubtext') return showReflow(true);
+    if(a==='pubspeak') return speakSection();
+    if(a==='pubpause'){ if(window.speechSynthesis){ if(window.speechSynthesis.paused) window.speechSynthesis.resume(); else window.speechSynthesis.pause(); } return; }
+    if(a==='pubsettings') return openReadSettings();
+    if(a==='pubtocclose'){ const box=document.getElementById('pubdraw'); if(box) box.hidden=true; return; }
+    if(a==='readfont'){ const rootEl=document.getElementById('vatc'); if(rootEl) rootEl.setAttribute('data-readfont', el.dataset.font||'sans'); return; }
+    if(a==='readtheme') return applyReadTheme(el.dataset.theme||'dark');
+    if(a==='showpass'){
+      const inp=el.parentElement&&el.parentElement.querySelector('input');
+      if(!inp) return;
+      const show=inp.type==='password';
+      inp.type=show?'text':'password';
+      el.textContent=show?'Hide':'Show';
+      el.setAttribute('aria-pressed', show?'true':'false');
+      el.setAttribute('aria-label', show?'Hide password':'Show password');
+      return;
+    }
+    if(a==='visstep'){ S.visStep=+el.dataset.step||0; render(); return; }
     if(a==='proflogin'){
       const user=(document.getElementById('prof-user')||{}).value||'';
       const pass=(document.getElementById('prof-pass')||{}).value||'';
@@ -10758,7 +11225,7 @@ function pdfPaneHTML(){
     }
     if(a==='copyhealth'||a==='copyfeedback'){
       const note=a==='copyfeedback'?((document.getElementById('fbreport')||{}).value||''):'';
-      const text=a==='copyfeedback'&&globalThis.VATC_DEVICE?VATC_DEVICE.feedbackText(note):('VECTOR ATC health\n'+((document.getElementById('vatc-health')||document.getElementById('vatc-devstatus')||{}).innerText||''));
+      const text=a==='copyfeedback'&&globalThis.VATC_DEVICE?VATC_DEVICE.feedbackText(note):('VECTOR health\n'+((document.getElementById('vatc-health')||document.getElementById('vatc-devstatus')||{}).innerText||''));
       copyText(text).then(ok=>{ alert(ok?'Copied on this device. Nothing was sent.':'Copy failed. Nothing was sent.'); });
       return;
     }
@@ -10878,8 +11345,17 @@ function pdfPaneHTML(){
   document.addEventListener('keydown',e=>{
     const tag=(e.target&&e.target.tagName||'').toLowerCase();
     const typing=tag==='input'||tag==='textarea'||tag==='select';
+    if(e.target && e.target.id==='pubq' && e.key==='Enter'){ e.preventDefault(); rememberSpot(); pdfFind(e.target.value, true); return; }
+    if(e.target && e.target.id==='pubjump' && e.key==='Enter'){ e.preventDefault(); rememberSpot(); jumpPub(e.target.value); return; }
     if(!typing && (e.key==='Enter'||e.key===' ') && e.target && e.target.getAttribute && e.target.getAttribute('role')==='button' && tag!=='button'){
       e.preventDefault(); e.target.click(); return;
+    }
+    if(!typing && S.pub && isPubReader()){
+      if(e.key==='/' ){ e.preventDefault(); const chrome=document.getElementById('pubtools'); if(chrome && !chrome.classList.contains('is-on')) togglePubTools(); const bar=document.querySelector('.pubbar'); if(bar) bar.classList.add('is-search'); const q=document.getElementById('pubq'); if(q) q.focus(); return; }
+      if(e.key==='j'||e.key==='ArrowRight'){ S.pubPage=(S.pubPage||1)+1; if(globalThis.VATC_PDFREAD&&VATC_PDFREAD.jump) VATC_PDFREAD.jump(S.pubPage); return; }
+      if(e.key==='k'||e.key==='ArrowLeft'){ S.pubPage=Math.max(1,(S.pubPage||1)-1); if(globalThis.VATC_PDFREAD&&VATC_PDFREAD.jump) VATC_PDFREAD.jump(S.pubPage); return; }
+      if(e.key==='t'){ showReflow(true); return; }
+      if(e.key==='Escape'){ const box=document.getElementById('pubdraw'); if(box && !box.hidden){ box.hidden=true; return; } togglePubTools(); return; }
     }
     if(S.deviceOpen && e.key==='Tab'){
       const items=deviceFocusables();
@@ -11003,6 +11479,29 @@ function pdfPaneHTML(){
   qzLoad();
   if(globalThis.VATC_DATA&&VATC_DATA.enabled&&VATC_DATA.enabled()&&VATC_DATA.restore) VATC_DATA.restore().then(function(){ render(); });
   document.addEventListener('vatc-build', function(){ render(); });
+  document.getElementById('vatc').addEventListener('input', function(ev){
+    const id=ev.target&&ev.target.id;
+    const rootEl=document.getElementById('vatc');
+    if(!id||!rootEl) return;
+    if(id==='readsize'){
+      const v=+ev.target.value||100;
+      rootEl.style.setProperty('--read-size', (v/100).toFixed(2));
+      rootEl.setAttribute('data-text', v>=150?'xl':(v>=120?'lg':''));
+    }
+    if(id==='readlead') rootEl.style.setProperty('--read-leading', ((+ev.target.value||145)/100).toFixed(2));
+    if(id==='readmargin') rootEl.style.setProperty('--read-margin', (+ev.target.value||0)+'px');
+    if(id==='pubscrub'){
+      S.pubPage=+ev.target.value||1;
+      if(globalThis.VATC_PDFREAD&&VATC_PDFREAD.jump) VATC_PDFREAD.jump(S.pubPage);
+    }
+  });
+  try{ applyReadTheme(localStorage.getItem('vatc.readtheme')||'dark'); }catch(err){}
+  try{
+    const mq=window.matchMedia('(orientation: landscape)');
+    const onLand=()=>syncPubChrome();
+    if(mq.addEventListener) mq.addEventListener('change', onLand);
+    else if(mq.addListener) mq.addListener(onLand);
+  }catch(err){}
   render();
   navInit();
   render();

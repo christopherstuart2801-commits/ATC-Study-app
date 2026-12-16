@@ -196,7 +196,7 @@
     var opened = await env.caches.open(env.shellCache);
     var hit = await settleRedirect(await opened.match(url));
     if (hit) return hit;
-    return textResponse(503, 'Offline, and this device does not have the VECTOR ATC shell yet. Open the site once while online.');
+    return textResponse(503, 'Offline, and this device does not have the VECTOR shell yet. Open the site once while online.');
   }
 
   async function fromCache(env, cacheName, href, rangeHeader) {

@@ -39,7 +39,7 @@
     snap = snap || {};
     var refs = snap.refs || {};
     var lines = [
-      'VECTOR ATC feedback',
+      'VECTOR feedback',
       'Copied on this device. The app did not send it.',
       '',
       'Version: ' + (snap.version || GUIDE.version),

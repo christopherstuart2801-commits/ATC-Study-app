@@ -246,7 +246,7 @@
 
   function aboutRows() {
     return [
-      ['VECTOR ATC position log'],
+      ['VECTOR position log'],
       ['File exchange only. Not a live Microsoft 365 or OneDrive sync.'],
       ['Not an official training form. Column names are generic.'],
       ['updated_at is the last edit time. A newer time wins unless an admin chooses otherwise.'],

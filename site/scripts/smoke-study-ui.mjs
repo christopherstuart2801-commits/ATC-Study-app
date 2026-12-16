@@ -134,8 +134,8 @@ try {
   await desk.page.click('.tab[data-t="home"]');
 
   await desk.page.click('.tab[data-t="learn"]');
-  await desk.page.waitForFunction(() => document.querySelector('.tabhint') && document.querySelector('.tabhint').textContent === 'Your LQS ACADs with references and tests.');
-  ok('Learn explainer unchanged', true);
+  await desk.page.waitForSelector('.seg, .rfc-topic');
+  ok('Learn opens without a tab explainer', await desk.page.evaluate(() => !document.querySelector('.tabhint')));
   await desk.page.screenshot({ path: path.join(artifacts, 'study-learn-desktop.png') });
 
   ok('signed-out Learn is still the study tabs', await desk.page.evaluate(() => !document.querySelector('.tab[data-t="admin"]')));
@@ -222,9 +222,9 @@ try {
   ok('mobile ArrowLeft from Home wraps to Reference', await phone.page.evaluate(() => document.activeElement && document.activeElement.getAttribute('data-t') === 'reference'));
 
   await phone.page.click('.tab[data-t="cards"]');
-  ok('Flashcards explainer unchanged', (await phone.page.$eval('.tabhint', el => el.textContent)) === 'Study sets by position and ACAD.');
+  ok('Flashcards opens without a tab explainer', await phone.page.evaluate(() => !!document.querySelector('#fcwrap, .fc-picker') && !document.querySelector('.tabhint')));
   await phone.page.click('.tab[data-t="reference"]');
-  ok('Reference explainer unchanged', (await phone.page.$eval('.tabhint', el => el.textContent)) === '7110.65, FACMAN, FLIP plates and more.');
+  ok('Reference opens without a tab explainer', await phone.page.evaluate(() => !!document.querySelector('.findbar, #refdump') && !document.querySelector('.tabhint')));
   await phone.page.screenshot({ path: path.join(artifacts, 'study-reference-mobile.png') });
 
   await phone.page.click('.tab[data-t="home"]');

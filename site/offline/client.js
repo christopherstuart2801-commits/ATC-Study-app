@@ -123,7 +123,7 @@
     if (root.document.getElementById('vatc-update')) return;
     var bar = root.document.createElement('div');
     bar.id = 'vatc-update';
-    bar.innerHTML = '<p>A new version of VECTOR ATC is saved and ready. Reload to use it. Progress on this device stays. Nothing is erased.</p><p><button type="button" id="vatc-update-go">UPDATE</button><button type="button" id="vatc-update-later">LATER</button></p>';
+    bar.innerHTML = '<p>A new version of VECTOR is saved and ready. Reload to use it. Progress on this device stays. Nothing is erased.</p><p><button type="button" id="vatc-update-go">UPDATE</button><button type="button" id="vatc-update-later">LATER</button></p>';
     root.document.body.appendChild(bar);
     bar.querySelector('#vatc-update-go').onclick = function () { acceptUpdate(); };
     bar.querySelector('#vatc-update-later').onclick = function () { bar.remove(); };

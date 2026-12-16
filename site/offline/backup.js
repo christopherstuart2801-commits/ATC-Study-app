@@ -225,7 +225,7 @@
     for (var i = 0; i < top.length; i++) {
       if (bannedKey(top[i])) errors.push('unsafe backup field');
     }
-    if (data.format !== FORMAT) errors.push('not a VECTOR ATC backup');
+    if (data.format !== FORMAT) errors.push('not a VECTOR backup');
     if (data.formatVersion !== FORMAT_VERSION) errors.push('unsupported backup version');
     if (data.appVersion != null && typeof data.appVersion !== 'string') errors.push('appVersion is invalid');
     if (data.exportedAt != null && typeof data.exportedAt !== 'string') errors.push('exportedAt is invalid');
