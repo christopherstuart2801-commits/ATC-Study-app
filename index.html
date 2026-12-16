@@ -21,16 +21,17 @@
 </head>
 <body style="margin:0;background:#07110e;">
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
 #vatc, #vatc *{ box-sizing:border-box; margin:0; padding:0; }
 #vatc{
   --bg:#070d0c; --panel:#0c1614; --panel2:#102019; --line:#1b2f29;
   --green:#39f0a0; --green2:#1f9c66; --green-dim:#0f3c2a;
   --amber:#ffb24d; --red:#ff6363; --sky:#5fd0ff; --text:#d6e7df; --muted:#7d9489;
-  /* Sharp system sans. No webfont. Mono is only for cites, pages, and other data. */
-  --sans:-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --fd:var(--sans);
-  --fm:ui-monospace, "SF Mono", Menlo, monospace;
-  --font-head:var(--sans); --font-body:var(--sans); --font-mono:var(--fm);
+  /* v0.8.36 type: Oswald for tabs, chips, and headings. JetBrains Mono for body text. */
+  --fd:'Oswald','Arial Narrow',sans-serif;
+  --fm:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --sans:var(--fd);
+  --font-head:var(--fd); --font-body:var(--fm); --font-mono:var(--fm);
   --fs-xs:10px; --fs-sm:11px; --fs-base:13px; --fs-md:14px; --fs-lg:16px; --fs-xl:20px; --fs-score:44px;
   --fw-reg:400; --fw-med:500; --fw-bold:700; --ls-caps:.12em; --ls-tight:.02em; --lh-body:1.45;
   font-family:var(--font-body); color:var(--text); max-width:980px; margin:0 auto; background:var(--bg);
@@ -49,7 +50,7 @@
 #vatc .brand{ display:flex; align-items:center; gap:11px; min-width:0; }
 #vatc .logo{ width:34px; height:34px; border:1.5px solid var(--green2); border-radius:8px; display:grid; place-items:center; background:radial-gradient(circle at 50% 120%, rgba(57,240,160,.25), transparent 60%); flex:none; }
 #vatc .logo svg{ width:20px; height:20px; }
-#vatc .brand h1{ font-family:var(--sans); font-size:22px; letter-spacing:-.03em; font-weight:700; }
+#vatc .brand h1{ font-family:var(--fd); font-size:18px; letter-spacing:.16em; font-weight:700; }
 #vatc .brand .sub{ font-size:9px; letter-spacing:.22em; color:var(--green2); text-transform:uppercase; }
 #vatc .stnchip{ display:flex; align-items:center; gap:8px; font-size:12px; min-width:0; margin-left:auto; }
 #vatc .stnchip > div{ max-width:min(280px, 34vw); min-width:0; }
@@ -556,12 +557,12 @@
   position:absolute; right:10px; bottom:10px; z-index:4;
   border:0; border-radius:999px; padding:5px 9px; cursor:pointer;
   background:rgba(28,28,30,.45); color:rgba(245,245,247,.92);
-  font:600 13px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font:600 13px/1 var(--fd);
 }
 #vatc .learn-stage .pdfread-zoom{
   position:absolute; left:50%; top:10px; transform:translateX(-50%); z-index:4; pointer-events:none;
   background:rgba(28,28,30,.5); color:#f5f5f7; border-radius:999px; padding:4px 8px;
-  font:600 13px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font:600 13px/1 var(--fd);
   opacity:0; transition:opacity .35s ease;
 }
 #vatc .learn-stage .pdfread-zoom.is-on{ opacity:1; }
@@ -1055,7 +1056,7 @@
 #vatc .log-err:empty{ display:none; }
 #vatc:has(.acct){ background:#070d0c; color:#f4f7f5; border-color:transparent; box-shadow:none; }
 #vatc:has(.acct)::after, #vatc:has(.acct) .grid-bg{ display:none; }
-#vatc .acct{ font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background:#070d0c; color:#f4f7f5; min-height:100%; padding:28px 20px 36px; }
+#vatc .acct{ font-family:var(--fm); background:#070d0c; color:#f4f7f5; min-height:100%; padding:28px 20px 36px; }
 #vatc .acct-banner{ display:flex; align-items:center; gap:12px; max-width:28rem; margin:0 auto; padding:8px 4px 0; background:transparent; color:#f4f7f5; }
 #vatc .acct-mark{ width:36px; height:36px; display:grid; place-items:center; border-radius:10px; background:#102019; }
 #vatc .acct-mark svg{ width:22px; height:22px; }
@@ -1067,20 +1068,20 @@
 #vatc .acct-hint{ display:block; margin:-8px 0 16px; font-size:13px; color:#7d9489; }
 #vatc .acct-fields{ display:flex; flex-direction:column; }
 #vatc .acct-form label{ display:block; margin:0 0 14px; font-size:13px; font-weight:600; color:#9aafa4; }
-#vatc .acct-form input, #vatc .acct-form select{ display:block; width:100%; box-sizing:border-box; margin-top:6px; min-height:52px; padding:12px 14px; font:17px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-weight:400; color:#f4f7f5; background:#102019; border:1px solid #1b2f29; border-radius:14px; }
+#vatc .acct-form input, #vatc .acct-form select{ display:block; width:100%; box-sizing:border-box; margin-top:6px; min-height:52px; padding:12px 14px; font:17px/1.3 var(--fm); font-weight:400; color:#f4f7f5; background:#102019; border:1px solid #1b2f29; border-radius:14px; }
 #vatc .acct-form input[readonly]{ color:#9aafa4; }
 #vatc .acct-pass{ display:flex; align-items:center; gap:8px; margin-top:6px; }
 #vatc .acct-pass input{ margin-top:0; flex:1; min-width:0; }
-#vatc .acct-eye{ flex:none; min-height:52px; min-width:72px; padding:0 12px; border-radius:14px; border:1px solid #1b2f29; background:#163028; color:#d6e7df; font:600 15px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; cursor:pointer; }
-#vatc .acct-face, #vatc .acct-submit{ display:block; width:100%; min-height:52px; border-radius:14px; font:600 17px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; cursor:pointer; }
+#vatc .acct-eye{ flex:none; min-height:52px; min-width:72px; padding:0 12px; border-radius:14px; border:1px solid #1b2f29; background:#163028; color:#d6e7df; font:600 15px/1 var(--fd); cursor:pointer; }
+#vatc .acct-face, #vatc .acct-submit{ display:block; width:100%; min-height:52px; border-radius:14px; font:600 17px/1.2 var(--fd); cursor:pointer; }
 #vatc .acct-face{ margin:10px 0 0; color:#f4f7f5; background:transparent; border:1.5px solid #d6e7df; }
 #vatc .acct-submit{ margin-top:8px; color:#07110e; background:#f4f7f5; border:0; }
 #vatc .acct-submit:disabled{ opacity:.45; }
 #vatc .acct-links{ display:flex; flex-direction:column; align-items:flex-start; gap:4px; margin-top:8px; }
-#vatc .acct-text{ display:inline-flex; align-items:center; min-height:44px; margin:0; padding:8px 0; background:none; border:0; color:#d6e7df; font:16px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+#vatc .acct-text{ display:inline-flex; align-items:center; min-height:44px; margin:0; padding:8px 0; background:none; border:0; color:#d6e7df; font:16px/1.3 var(--fm); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
 #vatc .acct input:focus-visible, #vatc .acct button:focus-visible, #vatc .acct select:focus-visible{ outline:2px solid #f4f7f5; outline-offset:2px; }
 #vatc .acct-sheet{ background:rgba(0,0,0,.28); }
-#vatc .acct-dialog{ max-width:34rem; margin:10vh auto; background:#fff; color:#1d1d1f; padding:32px 28px 28px; border-radius:22px; font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+#vatc .acct-dialog{ max-width:34rem; margin:10vh auto; background:#fff; color:#1d1d1f; padding:32px 28px 28px; border-radius:22px; font-family:var(--fm); }
 #vatc .acct-dialog h2{ font-family:var(--sans); font-size:28px; font-weight:700; letter-spacing:-.03em; text-transform:none; margin:0 0 12px; }
 #vatc .acct-dialog p{ font-size:16px; line-height:1.45; margin:0 0 12px; }
 #vatc .acct-dialog .acct-submit{ margin-top:16px; }
@@ -1162,14 +1163,12 @@
 }
 /* Direct type and the full-screen publication reader. */
 #vatc{ --bg:#000; --panel:#000; --panel2:#141414; --line:#2c2c2e; --text:#f5f5f7; --muted:#aeaeb2; --accent:#30d158; }
-#vatc, #vatc button, #vatc input, #vatc select, #vatc textarea, #vatc h1, #vatc h2, #vatc h3, #vatc .tab, #vatc .btn, #vatc .btn-ghost, #vatc .chip, #vatc .pn, #vatc .ch, #vatc .acct-form h1, #vatc .acct-brand b, #vatc .aid h3, #vatc .lesson-now b{ font-family:var(--sans); }
-#vatc h1, #vatc h2, #vatc h3, #vatc .brand h1, #vatc .aid h3, #vatc .lesson-now b, #vatc .acct-form h1{ font-weight:700; letter-spacing:-.03em; }
 #vatc .tab, #vatc .btn, #vatc .acct-submit, #vatc .acct-face, #vatc .seg button{ font-weight:600; letter-spacing:-.01em; text-transform:none; }
 #vatc .tab{ border:0; border-radius:10px; background:transparent; min-height:44px; }
 #vatc .tab.on{ background:var(--accent); color:#04150d; border-color:transparent; }
 #vatc .btn{ background:var(--accent); color:#04150d; border:0; min-height:44px; letter-spacing:-.01em; }
 #vatc .pcard, #vatc .pcard.ptile, #vatc .lesson-now, #vatc .aid{ border:0; background:transparent; box-shadow:none; }
-#vatc .pcard.ptile .pcpct, #vatc .pcpct{ position:static; display:block; font-size:28px; font-weight:700; letter-spacing:-.04em; color:var(--text); font-family:var(--sans); }
+#vatc .pcard.ptile .pcpct, #vatc .pcpct{ position:static; display:block; font-size:28px; font-weight:700; letter-spacing:-.04em; color:var(--text); font-family:var(--fd); }
 #vatc .lesson-k, #vatc .aid-k, #vatc .grp, #vatc .stnbar{ letter-spacing:.02em; text-transform:none; font-weight:600; font-size:13px; }
 #vatc::after, #vatc .grid-bg{ display:none; }
 #vatc .rfc-pg, #vatc .pdfpg, #vatc .citation, #vatc .srcchip, #vatc .fccite, #vatc .fh-cite, #vatc .freqrow .v, #vatc .booktxt{ font-family:var(--fm); }
@@ -1190,6 +1189,7 @@
 #vatc.pub-full #app{ display:block; }
 #vatc.pub-full .scrollmain{ position:fixed; inset:0; z-index:30; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 #vatc.pub-full .pdfstage{ height:100%; max-height:none; }
+#vatc.pub-full .pdfbox:has(.pubchrome.is-on){ padding-top:calc(64px + env(safe-area-inset-top, 0px)); }
 #vatc .pubchrome{ display:none; position:absolute; inset:0; z-index:40; pointer-events:none; }
 #vatc.pub-full .pubchrome.is-on{ display:block; }
 #vatc .pubbar{ pointer-events:auto; position:absolute; left:max(8px, env(safe-area-inset-left)); right:max(8px, env(safe-area-inset-right)); top:max(6px, env(safe-area-inset-top)); height:48px; display:flex; align-items:center; gap:2px; padding:0 4px; border-radius:16px; background:rgba(28,28,30,.62); color:#fff; -webkit-backdrop-filter:blur(22px); backdrop-filter:blur(22px); }
@@ -1221,7 +1221,7 @@
 }
 #vatc .reflow{ display:none; padding:24px; max-width:40rem; margin:0 auto; }
 #vatc .reflow.is-on{ display:block; }
-#vatc .reflow-body{ font-size:calc(18px * var(--read-size, 1)); line-height:var(--read-leading, 1.45); margin:0; padding:0 var(--read-margin, 0px); }
+#vatc .reflow-body{ font-family:var(--fm); font-size:calc(18px * var(--read-size, 1)); line-height:var(--read-leading, 1.45); margin:0; padding:0 var(--read-margin, 0px); }
 #vatc .reflow-body .is-said{ background:var(--accent); color:#04150d; }
 #vatc .pubspread{ display:none; }
 #vatc.pub-full.pub-spread .pubspread{ display:flex; gap:12px; height:100%; align-items:center; justify-content:center; }
