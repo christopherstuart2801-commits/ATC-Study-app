@@ -47,7 +47,7 @@ await page.waitForSelector('.tab[data-t="home"]');
 const home = await page.locator('h1').first().innerText();
 ok('home wordmark is VECTOR', home.trim() === 'VECTOR', home);
 const homeText = await page.locator('#vatc').innerText();
-ok('home shows the next lesson and a position', /next lesson/i.test(homeText) && await page.locator('.pcpct').count() > 0, homeText.slice(0, 180).replace(/\n/g, ' | '));
+ok('home shows continue and a position', /continue/i.test(homeText) && await page.locator('.pcpct').count() > 0, homeText.slice(0, 180).replace(/\n/g, ' | '));
 await page.setViewportSize({ width: 844, height: 390 });
 const side = await page.locator('.tabs').evaluate((el) => getComputedStyle(el).flexDirection);
 ok('landscape uses a side nav', side === 'column', side);

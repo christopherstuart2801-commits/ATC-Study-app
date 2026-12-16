@@ -26,11 +26,11 @@
   --bg:#070d0c; --panel:#0c1614; --panel2:#102019; --line:#1b2f29;
   --green:#39f0a0; --green2:#1f9c66; --green-dim:#0f3c2a;
   --amber:#ffb24d; --red:#ff6363; --sky:#5fd0ff; --text:#d6e7df; --muted:#7d9489;
-  /* System type. No web-font download on the first paint. */
-  --fd:'Iowan Old Style',Palatino,Georgia,serif;
-  --fm:ui-monospace,'SF Mono',Menlo,monospace;
-  --sans:var(--fd);
-  --font-head:var(--fd); --font-body:var(--fm); --font-mono:var(--fm);
+  /* Sharp system sans. No webfont. Mono is only for cites, pages, and other data. */
+  --sans:-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fd:var(--sans);
+  --fm:ui-monospace, "SF Mono", Menlo, monospace;
+  --font-head:var(--sans); --font-body:var(--sans); --font-mono:var(--fm);
   --fs-xs:10px; --fs-sm:11px; --fs-base:13px; --fs-md:14px; --fs-lg:16px; --fs-xl:20px; --fs-score:44px;
   --fw-reg:400; --fw-med:500; --fw-bold:700; --ls-caps:.12em; --ls-tight:.02em; --lh-body:1.45;
   font-family:var(--font-body); color:var(--text); max-width:980px; margin:0 auto; background:var(--bg);
@@ -49,7 +49,7 @@
 #vatc .brand{ display:flex; align-items:center; gap:11px; min-width:0; }
 #vatc .logo{ width:34px; height:34px; border:1.5px solid var(--green2); border-radius:8px; display:grid; place-items:center; background:radial-gradient(circle at 50% 120%, rgba(57,240,160,.25), transparent 60%); flex:none; }
 #vatc .logo svg{ width:20px; height:20px; }
-#vatc .brand h1{ font-family:var(--fd); font-size:18px; letter-spacing:.16em; font-weight:700; }
+#vatc .brand h1{ font-family:var(--sans); font-size:22px; letter-spacing:-.03em; font-weight:700; }
 #vatc .brand .sub{ font-size:9px; letter-spacing:.22em; color:var(--green2); text-transform:uppercase; }
 #vatc .stnchip{ display:flex; align-items:center; gap:8px; font-size:12px; min-width:0; margin-left:auto; }
 #vatc .stnchip > div{ max-width:min(280px, 34vw); min-width:0; }
@@ -556,12 +556,12 @@
   position:absolute; right:10px; bottom:10px; z-index:4;
   border:0; border-radius:999px; padding:5px 9px; cursor:pointer;
   background:rgba(28,28,30,.45); color:rgba(245,245,247,.92);
-  font:600 11px/1 Georgia, 'Iowan Old Style', Palatino, serif;
+  font:600 13px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 #vatc .learn-stage .pdfread-zoom{
   position:absolute; left:50%; top:10px; transform:translateX(-50%); z-index:4; pointer-events:none;
   background:rgba(28,28,30,.5); color:#f5f5f7; border-radius:999px; padding:4px 8px;
-  font:600 11px/1 Georgia, 'Iowan Old Style', Palatino, serif;
+  font:600 13px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   opacity:0; transition:opacity .35s ease;
 }
 #vatc .learn-stage .pdfread-zoom.is-on{ opacity:1; }
@@ -1059,9 +1059,9 @@
 #vatc .acct-banner{ display:flex; align-items:center; gap:12px; max-width:28rem; margin:0 auto; padding:8px 4px 0; background:transparent; color:#f4f7f5; }
 #vatc .acct-mark{ width:36px; height:36px; display:grid; place-items:center; border-radius:10px; background:#102019; }
 #vatc .acct-mark svg{ width:22px; height:22px; }
-#vatc .acct-brand b{ display:block; font-family:Georgia, "Iowan Old Style", Palatino, "Times New Roman", serif; font-size:28px; letter-spacing:0; font-weight:600; text-transform:none; }
+#vatc .acct-brand b{ display:block; font-family:var(--sans); font-size:28px; letter-spacing:-.03em; font-weight:700; text-transform:none; }
 #vatc .acct-form{ max-width:28rem; margin:22px auto 0; padding:0 2px 8px; background:transparent; border:0; box-shadow:none; }
-#vatc .acct-form h1{ font-family:Georgia, "Iowan Old Style", Palatino, "Times New Roman", serif; font-size:40px; font-weight:600; letter-spacing:-.02em; text-transform:none; color:#f4f7f5; margin:18px 0 8px; line-height:1.1; }
+#vatc .acct-form h1{ font-family:var(--sans); font-size:40px; font-weight:700; letter-spacing:-.03em; text-transform:none; color:#f4f7f5; margin:18px 0 8px; line-height:1.1; }
 #vatc .acct-lead{ font-size:17px; line-height:1.45; margin:0 0 22px; color:#d6e7df; }
 #vatc .acct-lead.acct-err{ color:#ffb4b4; }
 #vatc .acct-hint{ display:block; margin:-8px 0 16px; font-size:13px; color:#7d9489; }
@@ -1081,7 +1081,7 @@
 #vatc .acct input:focus-visible, #vatc .acct button:focus-visible, #vatc .acct select:focus-visible{ outline:2px solid #f4f7f5; outline-offset:2px; }
 #vatc .acct-sheet{ background:rgba(0,0,0,.28); }
 #vatc .acct-dialog{ max-width:34rem; margin:10vh auto; background:#fff; color:#1d1d1f; padding:32px 28px 28px; border-radius:22px; font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
-#vatc .acct-dialog h2{ font-family:Georgia, "Iowan Old Style", Palatino, serif; font-size:28px; font-weight:600; letter-spacing:0; text-transform:none; margin:0 0 12px; }
+#vatc .acct-dialog h2{ font-family:var(--sans); font-size:28px; font-weight:700; letter-spacing:-.03em; text-transform:none; margin:0 0 12px; }
 #vatc .acct-dialog p{ font-size:16px; line-height:1.45; margin:0 0 12px; }
 #vatc .acct-dialog .acct-submit{ margin-top:16px; }
 #vatc .log-preview{ border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin:0 0 12px; background:var(--panel); }
@@ -1119,20 +1119,20 @@
 #vatc{ padding-top:env(safe-area-inset-top, 0px); padding-bottom:env(safe-area-inset-bottom, 0px); }
 #vatc .lesson-now{ display:block; width:100%; text-align:left; margin:0 0 14px; padding:14px 16px 12px; border:1px solid var(--line); border-radius:16px; background:var(--panel); color:var(--text); cursor:pointer; }
 #vatc .lesson-now .lesson-k{ display:block; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
-#vatc .lesson-now b{ display:block; margin:4px 0 10px; font-family:Georgia, "Iowan Old Style", Palatino, serif; font-size:20px; font-weight:600; letter-spacing:-.02em; }
+#vatc .lesson-now b{ display:block; margin:4px 0 10px; font-family:var(--sans); font-size:22px; font-weight:700; letter-spacing:-.03em; }
 #vatc .lesson-now .lesson-bar{ display:block; height:4px; border-radius:99px; background:#102019; overflow:hidden; }
 #vatc .lesson-now .lesson-bar i{ display:block; height:100%; background:var(--green); }
 #vatc .lesson-now .lesson-n{ display:block; margin-top:8px; color:var(--muted); font-size:13px; }
 #vatc .aid{ margin:0 0 14px; padding:14px 14px 12px; border:1px solid var(--line); border-radius:16px; background:#0c1614; }
 #vatc .aid-k{ margin:0 0 4px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
-#vatc .aid h3{ margin:0 0 6px; font-family:Georgia, "Iowan Old Style", Palatino, serif; font-size:22px; font-weight:600; letter-spacing:-.02em; text-transform:none; color:var(--text); }
+#vatc .aid h3{ margin:0 0 6px; font-family:var(--sans); font-size:22px; font-weight:700; letter-spacing:-.03em; text-transform:none; color:var(--text); }
 #vatc .aid-req{ margin:0 0 12px; font-size:14px; line-height:1.4; color:#c5d9cf; }
 #vatc .aid-cite{ margin:8px 0 0; font-size:12px; line-height:1.4; color:var(--muted); }
 #vatc .aid-svg{ width:100%; height:auto; display:block; background:#07110e; border-radius:12px; }
 #vatc .aid-flow{ display:flex; flex-wrap:wrap; gap:8px; align-items:stretch; }
 #vatc .aid-step{ flex:1 1 120px; min-height:72px; text-align:left; padding:10px 12px; border-radius:12px; border:1px solid var(--line); background:#102019; color:var(--text); cursor:pointer; }
 #vatc .aid-step.on{ border-color:var(--green); }
-#vatc .aid-step b{ display:block; font-family:Georgia, serif; font-size:18px; }
+#vatc .aid-step b{ display:block; font-family:var(--sans); font-size:18px; font-weight:700; letter-spacing:-.03em; }
 #vatc .aid-step span{ display:block; font-size:14px; }
 #vatc .aid-step small{ display:block; margin-top:4px; color:var(--muted); font-size:11px; }
 #vatc .aid-arrow{ align-self:center; color:var(--muted); }
@@ -1159,6 +1159,55 @@
   #vatc .acct-form input, #vatc .acct-form select, #vatc .acct-eye, #vatc .acct-submit, #vatc .acct-face{ min-height:40px; }
   #vatc .acct-fields{ display:grid; grid-template-columns:1fr 1fr; gap:0 14px; }
   #vatc .aid-flow{ flex-wrap:nowrap; }
+}
+/* Direct type and the full-screen publication reader. */
+#vatc{ --bg:#000; --panel:#000; --panel2:#141414; --line:#2c2c2e; --text:#f5f5f7; --muted:#aeaeb2; --accent:#30d158; }
+#vatc, #vatc button, #vatc input, #vatc select, #vatc textarea, #vatc h1, #vatc h2, #vatc h3, #vatc .tab, #vatc .btn, #vatc .btn-ghost, #vatc .chip, #vatc .pn, #vatc .ch, #vatc .acct-form h1, #vatc .acct-brand b, #vatc .aid h3, #vatc .lesson-now b{ font-family:var(--sans); }
+#vatc h1, #vatc h2, #vatc h3, #vatc .brand h1, #vatc .aid h3, #vatc .lesson-now b, #vatc .acct-form h1{ font-weight:700; letter-spacing:-.03em; }
+#vatc .tab, #vatc .btn, #vatc .acct-submit, #vatc .acct-face, #vatc .seg button{ font-weight:600; letter-spacing:-.01em; text-transform:none; }
+#vatc .tab{ border:0; border-radius:10px; background:transparent; min-height:44px; }
+#vatc .tab.on{ background:var(--accent); color:#04150d; border-color:transparent; }
+#vatc .btn{ background:var(--accent); color:#04150d; border:0; min-height:44px; letter-spacing:-.01em; }
+#vatc .pcard, #vatc .pcard.ptile, #vatc .lesson-now, #vatc .aid{ border:0; background:transparent; box-shadow:none; }
+#vatc .pcard.ptile .pcpct, #vatc .pcpct{ position:static; display:block; font-size:28px; font-weight:700; letter-spacing:-.04em; color:var(--text); font-family:var(--sans); }
+#vatc .lesson-k, #vatc .aid-k, #vatc .grp, #vatc .stnbar{ letter-spacing:.02em; text-transform:none; font-weight:600; font-size:13px; }
+#vatc::after, #vatc .grid-bg{ display:none; }
+#vatc .rfc-pg, #vatc .pdfpg, #vatc .citation, #vatc .srcchip, #vatc .fccite, #vatc .fh-cite, #vatc .freqrow .v, #vatc .booktxt{ font-family:var(--fm); }
+#vatc[data-theme="light"]{ --bg:#f5f5f7; --panel:#fff; --panel2:#fff; --line:#d2d2d7; --text:#1d1d1f; --muted:#3a3a3c; --accent:#0b6b3a; color:var(--text); background:var(--bg); }
+#vatc[data-theme="sepia"]{ --bg:#f4ecd8; --panel:#f4ecd8; --panel2:#efe4cc; --line:#d9cbb3; --text:#2b2118; --muted:#5c4a38; --accent:#6b3e16; color:var(--text); background:var(--bg); }
+#vatc[data-theme="contrast"]{ --bg:#000; --panel:#000; --panel2:#000; --line:#fff; --text:#fff; --muted:#fff; --accent:#ffe14a; color:#fff; background:#000; }
+#vatc[data-theme="contrast"] .btn, #vatc[data-theme="contrast"] .tab.on{ color:#000; background:var(--accent); }
+#vatc[data-text="lg"] .body, #vatc[data-text="lg"] .reflow-body, #vatc[data-text="lg"] .aid, #vatc[data-text="lg"] .pn, #vatc[data-text="lg"] .tab, #vatc[data-text="lg"] .acct-lead{ font-size:20px; }
+#vatc[data-text="xl"] .body, #vatc[data-text="xl"] .reflow-body, #vatc[data-text="xl"] .aid, #vatc[data-text="xl"] .pn, #vatc[data-text="xl"] .tab, #vatc[data-text="xl"] .acct-lead, #vatc[data-text="xl"] .acct-form label{ font-size:24px; }
+#vatc[data-text="xl"] h1, #vatc[data-text="xl"] .aid h3, #vatc[data-text="xl"] .lesson-now b, #vatc[data-text="xl"] .acct-form h1{ font-size:34px; }
+#vatc[data-readfont="open"] .reflow-body{ font-family:Verdana, "Trebuchet MS", sans-serif; letter-spacing:.01em; }
+#vatc[data-readfont="mono"] .reflow-body{ font-family:var(--fm); }
+@media (prefers-reduced-motion: reduce){
+  #vatc, #vatc *{ animation:none !important; transition:none !important; }
+}
+#vatc.pub-full .top, #vatc.pub-full .tabs, #vatc.pub-full .tabhint, #vatc.pub-full .status, #vatc.pub-full .citestep, #vatc.pub-full .pdfbar, #vatc.pub-full .secban{ display:none !important; }
+#vatc.pub-full, #vatc.pub-full #app, #vatc.pub-full .wrap, #vatc.pub-full .scrollmain, #vatc.pub-full .body, #vatc.pub-full .pdfbox, #vatc.pub-full .pdfstage{ background:var(--bg); max-width:none; }
+#vatc.pub-full #app{ display:block; }
+#vatc.pub-full .scrollmain{ position:fixed; inset:0; z-index:30; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+#vatc.pub-full .pdfstage{ height:100%; max-height:none; }
+#vatc .pubtools{ display:none; position:absolute; left:8px; right:8px; bottom:8px; z-index:40; gap:8px; flex-wrap:wrap; align-items:center; padding:8px; border-radius:14px; background:rgba(0,0,0,.88); color:#fff; }
+#vatc.pub-full .pubtools.is-on{ display:flex; }
+#vatc.pub-full .pubtools button, #vatc .pubtools button{ min-height:44px; min-width:44px; padding:8px 12px; border:0; border-radius:10px; background:#1c1c1e; color:#fff; font-weight:600; }
+#vatc.pub-full .pubtools button[aria-pressed="true"]{ outline:2px solid var(--accent); }
+#vatc .pubtools input[type="range"]{ min-width:120px; min-height:44px; }
+#vatc .reflow{ display:none; padding:24px; max-width:40rem; margin:0 auto; }
+#vatc .reflow.is-on{ display:block; }
+#vatc .reflow-body{ font-size:calc(18px * var(--read-size, 1)); line-height:var(--read-leading, 1.45); margin:0; padding:0 var(--read-margin, 0px); }
+#vatc .reflow-body .is-said{ background:var(--accent); color:#04150d; }
+#vatc .pubspread{ display:none; }
+#vatc.pub-full.pub-spread .pubspread{ display:flex; gap:12px; height:100%; align-items:center; justify-content:center; }
+#vatc.pub-full.pub-spread .pdfread-world{ visibility:hidden; }
+#vatc .pubspread canvas{ max-height:100%; width:auto; background:#fff; }
+#vatc .pubdraw{ position:absolute; top:0; bottom:0; left:0; width:min(360px, 86vw); z-index:45; overflow:auto; background:#0c0c0e; color:#fff; padding:16px; }
+#vatc .pubdraw button{ display:block; width:100%; text-align:left; min-height:44px; margin:0 0 4px; background:transparent; color:#fff; border:0; font-weight:600; }
+#vatc .readset{ display:grid; gap:8px; padding:8px 0; }
+@media (prefers-reduced-motion: reduce){
+  #vatc .pubtools{ transition:none; }
 }
 </style>
 
@@ -5328,7 +5377,7 @@ function vectorAnswerHTML(query, hits){
         ${S.learnBlockedNote?`<div class="pill warn" style="margin:0 0 8px">${escTxt(S.learnBlockedNote)}</div>`:''}
         <div class="rfc-grid rfc-grid-dense">${(showRefs.some(isHdr)||aaFocus)?`<div class="rfc-grid-span">${col(showRefs)}</div>`:`<div>${col(citeRefs.slice(0,mid))}</div><div>${col(citeRefs.slice(mid))}</div>`}</div>
         ${!T.towerPaper&&T.n===4?`<details class="pos-acads fps-acad" open><summary>Strip learning · ACAD-0522 · open 6-1-11 / TBL 6-3 first</summary>${facmanStripBlock()}</details>`:''}
-        ${T.localLq?localLqHTML(T):(T.towerPaper&&!T.test.length?'<div class="explain">No sourced LQs yet. Source publication needed; rubric headings are not answers.</div>':`<div class="navrow"><span></span><button class="btn" data-action="rfctest" data-n="${T.n}">TEST ${T.n} ${I.arrow}</button></div>`)}
+        ${T.localLq?localLqHTML(T):(T.towerPaper&&!T.test.length?'<div class="explain">No sourced LQs yet. Source publication needed; rubric headings are not answers.</div>':`<div class="navrow"><span></span><button class="btn" data-action="rfctest" data-n="${T.n}">Quiz me</button></div>`)}
       </div>`;
   }
 
@@ -7590,7 +7639,7 @@ function vectorAnswerHTML(query, hits){
     const done=list.filter(marked).length;
     const next=list.find(t=>!marked(t))||list[list.length-1];
     const pct=Math.round(100*done/list.length);
-    return `<button type="button" class="lesson-now" data-action="acad" data-p="${escTxt(S.pos)}" data-n="${next.n}"><span class="lesson-k">Next lesson · ${(PN[S.pos]||S.pos).toUpperCase()}</span><b>${escTxt(next.id)} · ${escTxt(next.t)}</b><span class="lesson-bar" aria-hidden="true"><i style="width:${pct}%"></i></span><span class="lesson-n">${done} of ${list.length} in this position</span></button>`;
+    return `<button type="button" class="lesson-now" data-action="acad" data-p="${escTxt(S.pos)}" data-n="${next.n}" aria-label="Start lesson ${escTxt(next.t)}"><span class="lesson-k">Continue</span><b>${escTxt(next.id)} · ${escTxt(next.t)}</b><span class="lesson-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${list.length}" aria-valuenow="${done}" aria-label="${done} of ${list.length} lessons"><i style="width:${pct}%"></i></span><span class="lesson-n">${done} of ${list.length}</span></button>`;
   }
   function homeView(){
     /* v0.8.40 home-quiet: tiles keep the percent and ACAD pending. A plus opens the record form. */
@@ -9685,6 +9734,237 @@ function vectorAnswerHTML(query, hits){
       learnReturn:keepLearn||null });
   }
 
+  function pubCiteNow(){
+    return String((S.learnReturn&&S.learnReturn.cite)||S.pubCiteLab||S.pubCiteSec||'');
+  }
+  function readStore(){
+    const who=(typeof profileSession==='function'&&profileSession())||'local';
+    let all={};
+    try{ all=JSON.parse(localStorage.getItem('vatc.pubmarks.v1')||'{}')||{}; }catch(e){ all={}; }
+    if(!all[who]) all[who]={marks:{}, recent:[]};
+    return {who, all, bag:all[who]};
+  }
+  function readSave(bag, all, who){
+    all[who]=bag;
+    try{ localStorage.setItem('vatc.pubmarks.v1', JSON.stringify(all)); }catch(e){}
+  }
+  function sectionProgress(){
+    const lr=S.learnReturn;
+    if(!lr) return {at:1, tot:1};
+    const pack=acadTopicRefs(lr.pos, lr.rfcTopic);
+    if(!pack) return {at:1, tot:1};
+    let i=pack.refs.findIndex(r=>String(r[0])===String(lr.cite||''));
+    if(i<0) i=0;
+    return {at:i+1, tot:pack.refs.length, pack, i};
+  }
+  function reflowText(){
+    const b=bookResolve(pubCiteNow());
+    return (b&&b.text)||'';
+  }
+  function pubToolsHTML(){
+    const prog=sectionProgress();
+    const cite=pubCiteNow();
+    const store=readStore();
+    const mark=store.bag.marks[cite]||{};
+    const colors=['#ffe14a','#7af0a8','#8ec5ff','#ffb4d0'];
+    const swatches=colors.map(c=>`<button type="button" data-action="pubcolor" data-color="${c}" aria-label="Highlight ${c}" aria-pressed="${mark.color===c?'true':'false'}" style="background:${c};color:#000">Mark</button>`).join('');
+    return `<div class="pubtools" id="pubtools" role="toolbar" aria-label="Publication tools">
+      <button type="button" data-action="citeprev" aria-label="Previous reference in this lesson">Previous</button>
+      <span class="pubprog" aria-live="polite">${prog.at} of ${prog.tot}</span>
+      <button type="button" data-action="citenext" aria-label="Next reference in this lesson">Next</button>
+      <label>Search<input id="pubq" aria-label="Search in this publication" autocomplete="off"></label>
+      <button type="button" data-action="pubsearch">Find</button>
+      <button type="button" data-action="pubnexthit" aria-label="Next search hit">Next hit</button>
+      <button type="button" data-action="pubprevhit" aria-label="Previous search hit">Previous hit</button>
+      <span id="pdfhits" class="muted"></span>
+      <label>Go to<input id="pubjump" aria-label="Jump to a paragraph or page" placeholder="5-5-4"></label>
+      <button type="button" data-action="pubjump">Jump</button>
+      <button type="button" data-action="pubtoc" aria-expanded="false">Contents</button>
+      ${swatches}
+      <button type="button" data-action="pubbookmark" aria-pressed="${mark.bookmark?'true':'false'}">Bookmark</button>
+      <button type="button" data-action="pubnote">Note</button>
+      <button type="button" data-action="pubcopy">Copy cite</button>
+      <button type="button" data-action="pubfit">Fit width</button>
+      <button type="button" data-action="pubpage">Fit page</button>
+      <button type="button" data-action="pubspread" aria-pressed="false">Two pages</button>
+      <label>Page<input id="pubscrub" type="range" min="1" max="99" value="${S.pubPage||1}" aria-label="Page scrubber"></label>
+      <button type="button" data-action="pubback">Back</button>
+      <button type="button" data-action="pubtext" aria-pressed="false">Text</button>
+      <button type="button" data-action="pubspeak">Read aloud</button>
+      <button type="button" data-action="pubpause">Pause</button>
+      <button type="button" data-action="pubsettings">Text settings</button>
+      <button type="button" data-action="pdfclose">Close</button>
+    </div>
+    <div class="pubdraw" id="pubdraw" hidden></div>
+    <article class="reflow" id="reflow" hidden><p class="reflow-body" id="reflowbody"></p></article>
+    <div class="pubspread" id="pubspread" aria-hidden="true"><canvas id="spread-a"></canvas><canvas id="spread-b"></canvas></div>`;
+  }
+  function rememberSpot(){
+    const store=readStore();
+    const cite=pubCiteNow();
+    store.bag.recent=(store.bag.recent||[]).filter(r=>r&&r.cite!==cite).slice(0,12);
+    store.bag.recent.unshift({cite:cite, page:S.pubPage||1, pub:S.pub||''});
+    readSave(store.bag, store.all, store.who);
+  }
+  function jumpPub(raw){
+    const q=String(raw||'').trim();
+    if(!q) return;
+    if(/^\d+$/.test(q)){
+      S.pubPage=+q;
+      if(globalThis.VATC_PDFREAD&&VATC_PDFREAD.jump) VATC_PDFREAD.jump(S.pubPage);
+      else pdfDraw();
+      return;
+    }
+    const info=citePubAndSec(q.indexOf('7110')===0||q.indexOf('FACMAN')===0||q.indexOf('AIM')===0?q:('7110.65 '+q));
+    if(info&&info.pub){
+      if(S.learnReturn) openLearnCite(info.book&&info.book.cite||q, {title:(info.book&&info.book.title)||''});
+      else { S.pub=info.pub; S.pubPage=pageForCite(info.pub, info.sec)||1; pdfDraw(); }
+    }
+  }
+  function openPubToc(){
+    const box=document.getElementById('pubdraw');
+    if(!box) return;
+    const prog=sectionProgress();
+    const rows=(prog.pack?prog.pack.refs:[]).map(r=>`<button type="button" data-action="rfcref" data-cite="${escTxt(r[0])}" data-title="${escTxt(r[1]||'')}">${escTxt(r[0])} ${escTxt(r[1]||'')}</button>`).join('')||'<p>No outline for this lesson.</p>';
+    box.hidden=false;
+    box.innerHTML='<h2>Contents</h2>'+rows+'<button type="button" data-action="pubtocclose">Close</button>';
+  }
+  function markBag(){
+    const store=readStore();
+    const cite=pubCiteNow();
+    store.bag.marks[cite]=store.bag.marks[cite]||{};
+    return {store, cite, mark:store.bag.marks[cite]};
+  }
+  function paintMark(color){
+    const bag=markBag();
+    bag.mark.color=bag.mark.color===color?'':color;
+    readSave(bag.store.bag, bag.store.all, bag.store.who);
+    const btn=document.querySelector('[data-action="pubcolor"][data-color="'+color+'"]');
+    if(btn) btn.setAttribute('aria-pressed', bag.mark.color? 'true':'false');
+  }
+  function toggleBookmark(){
+    const bag=markBag();
+    bag.mark.bookmark=!bag.mark.bookmark;
+    readSave(bag.store.bag, bag.store.all, bag.store.who);
+  }
+  function editNote(){
+    const bag=markBag();
+    let note='';
+    try{ note=window.prompt('Note on this paragraph', bag.mark.note||'')||''; }catch(e){ note=''; }
+    bag.mark.note=note;
+    readSave(bag.store.bag, bag.store.all, bag.store.who);
+  }
+  function copyCite(){
+    const b=bookResolve(pubCiteNow());
+    const text=b?bookCite(b):pubCiteNow();
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(function(){});
+  }
+  function jumpBack(){
+    const store=readStore();
+    const prev=(store.bag.recent||[])[1];
+    if(!prev) return;
+    jumpPub(prev.cite||String(prev.page||''));
+  }
+  function showReflow(on){
+    const box=document.getElementById('reflow');
+    const body=document.getElementById('reflowbody');
+    if(!box||!body) return;
+    if(on){
+      const text=reflowText();
+      body.textContent=text||'This section has no reflowed text in the app yet. The PDF is still on the page.';
+      box.hidden=false;
+      box.classList.add('is-on');
+    } else {
+      box.hidden=true;
+      box.classList.remove('is-on');
+    }
+  }
+  let pubTalk=null;
+  function speakSection(){
+    const text=reflowText();
+    showReflow(true);
+    if(!text||!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const parts=text.split(/(?<=[.!?])\s+/).filter(Boolean);
+    const body=document.getElementById('reflowbody');
+    let i=0;
+    const say=()=>{
+      if(i>=parts.length) return;
+      if(body) body.innerHTML=parts.map((p,n)=>'<span'+(n===i?' class="is-said"':'')+'>'+escTxt(p)+'</span>').join(' ');
+      const u=new SpeechSynthesisUtterance(parts[i]);
+      u.rate=S.pubRate||1;
+      u.onend=()=>{ i++; say(); };
+      pubTalk=u;
+      window.speechSynthesis.speak(u);
+    };
+    say();
+  }
+  function openReadSettings(){
+    const box=document.getElementById('pubdraw');
+    if(!box) return;
+    box.hidden=false;
+    box.innerHTML=`<h2>Text settings</h2><div class="readset">
+      <label>Size <input id="readsize" type="range" min="80" max="180" value="100" aria-label="Text size"></label>
+      <label>Line spacing <input id="readlead" type="range" min="120" max="200" value="145" aria-label="Line spacing"></label>
+      <label>Margins <input id="readmargin" type="range" min="0" max="48" value="0" aria-label="Margins"></label>
+      <button type="button" data-action="readfont" data-font="sans">System</button>
+      <button type="button" data-action="readfont" data-font="open">Easier reading</button>
+      <button type="button" data-action="readtheme" data-theme="dark">Dark</button>
+      <button type="button" data-action="readtheme" data-theme="light">Light</button>
+      <button type="button" data-action="readtheme" data-theme="sepia">Sepia</button>
+      <button type="button" data-action="readtheme" data-theme="contrast">High contrast</button>
+      <button type="button" data-action="pubtocclose">Close</button>
+    </div>`;
+  }
+  function applyReadTheme(theme){
+    const root=document.getElementById('vatc');
+    if(!root) return;
+    if(!theme||theme==='dark') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', theme);
+    try{ localStorage.setItem('vatc.readtheme', theme||'dark'); }catch(e){}
+  }
+  function togglePubTools(){
+    const bar=document.getElementById('pubtools');
+    if(!bar) return;
+    bar.classList.toggle('is-on');
+    if(bar._hide) clearTimeout(bar._hide);
+    if(bar.classList.contains('is-on')){
+      bar._hide=setTimeout(()=>{ bar.classList.remove('is-on'); }, 6000);
+    }
+  }
+  function toggleSpread(){
+    const root=document.getElementById('vatc');
+    if(!root) return;
+    const on=!root.classList.contains('pub-spread');
+    root.classList.toggle('pub-spread', on);
+    if(on) paintSpread();
+  }
+  async function paintSpread(){
+    if(!pdfDoc) return;
+    const a=document.getElementById('spread-a');
+    const b=document.getElementById('spread-b');
+    if(!a||!b) return;
+    const draw=async (canvas, n)=>{
+      if(n<1||n>pdfDoc.numPages){ canvas.width=0; return; }
+      const page=await pdfDoc.getPage(n);
+      const vp=page.getViewport({scale:1});
+      const h=Math.max(200, (document.querySelector('.pdfstage')||{}).clientHeight||400);
+      const scale=h/vp.height;
+      const view=page.getViewport({scale:scale});
+      canvas.width=Math.floor(view.width);
+      canvas.height=Math.floor(view.height);
+      await page.render({canvasContext:canvas.getContext('2d'), viewport:view}).promise;
+    };
+    await draw(a, S.pubPage||1);
+    await draw(b, (S.pubPage||1)+1);
+  }
+  function syncPubChrome(){
+    const root=document.getElementById('vatc');
+    if(!root) return;
+    let land=false;
+    try{ land=window.matchMedia('(orientation: landscape) and (min-width: 700px)').matches; }catch(e){}
+    root.classList.toggle('pub-full', !!(S.pub && isPubReader() && land));
+  }
 function pdfPaneHTML(){
     if(!S.pub) return '';
     const p=pubById(S.pub)||PUBS[0];
@@ -9740,7 +10020,7 @@ function pdfPaneHTML(){
     const findBits=pubRead?'':`<input id="pdffind" placeholder="Find in this pub (Enter / Shift+Enter)" autocomplete="off" spellcheck="false"><button class="btn-ghost" data-action="pdffindgo">FIND</button><span class="muted" id="pdfhits"></span>`;
     const tblBits=pubRead?'':tblBarHTML();
     // Hidden find input so cite auto-Find + bindPdf still have a target on Learn/Ask opens
-    const hiddenFind=pubRead?`<input id="pdffind" type="hidden" value="${escTxt(S.pubQ||'')}"><span class="muted" id="pdfhits" style="display:none"></span>`:'';
+    const hiddenFind=pubRead?`<input id="pdffind" type="hidden" value="${escTxt(S.pubQ||'')}"><span class="muted" id="pdfhits-legacy" style="display:none"></span>`:'';
     const secBan=(!askRead && S.pubSecBan && S.pubCiteLab===S.pubSecBan)?`<div class="secban"><span class="sj-k">SECTION</span> ${escTxt(S.pubSecBan)} <span class="muted">· p.${escTxt(String(S.pubPreferPage||S.pubPage||''))}</span></div>`:'';
     const bar=`<div class="pdfbar">
         <button type="button" class="btn-back" data-action="findback" title="${backTitle}">← BACK</button>
@@ -9758,7 +10038,7 @@ function pdfPaneHTML(){
       ? `<div class="pdfstage learn-stage"><div class="pdfsheet" id="pdfsheet"><canvas id="pdfcanvas"></canvas><div id="pdftext" class="pdftext"></div></div></div>`
       : `<div class="pdfstage"><div class="pdfsheet" id="pdfsheet"><canvas id="pdfcanvas"></canvas><div id="pdftext" class="pdftext"></div></div></div>`;
     /* Books chrome: fixed top section tools + page under header + bottom page tools. */
-    if(pubRead) return `<div class="pdfbox learn-cite">${guess}${secBan}${citeStep}${stage}${bar}${note}</div>`;
+    if(pubRead) return `<div class="pdfbox learn-cite">${guess}${secBan}${citeStep}${stage}${pubToolsHTML()}${bar}${note}</div>`;
     return `<div class="pdfbox">${guess}${secBan}${citeStep}${tblBits}${bar}${note}${stage}</div>`;
   }
   /* Full Reference shelf order for Ask PDF scan — every PUBS id, primary editions first. */
@@ -10341,7 +10621,7 @@ function pdfPaneHTML(){
     if(S.screen==='station'||S.screen==='guide'||S.screen==='feedback'||S.screen==='log'||S.screen==='profile'){
       const special=S.screen==='station'?stationScreen():S.screen==='guide'?guideScreen():S.screen==='log'?logScreen():S.screen==='profile'?profileScreen():feedbackScreen();
       root.innerHTML=shellWrap(special);
-      lastViewKey=''; keepDeviceFocus(); paint(); return;
+      lastViewKey=''; keepDeviceFocus(); syncPubChrome(); paint(); return;
     }
     const vk=viewKey(), smOld=document.querySelector('#vatc .scrollmain'), yOld=(smOld&&smOld.scrollTop)||0;
     root.innerHTML=shellWrap(appScreen());
@@ -10352,7 +10632,7 @@ function pdfPaneHTML(){
     if(S.tab==='ask'||S.tab==='reference'){ bindLookup(); bindPdf(); if(S.tab==='reference'&&!S.pub){ document.querySelectorAll('#vatc .scrollmain details.pos-acads').forEach(d=>{ d.open=false; }); } if((S.tab==='ask'||S.lkFocus) && !(S.pub&&S.askReturn)){ S.lkFocus=false; setTimeout(()=>focusLookup(),20); } if(S.tab==='reference'&&(S.refQ||'').trim()) drawLookup(S.refQ); }
     if(S.tab==='learn'&&S.pub&&S.learnReturn){ bindPdf(); }
     bindFcGroups(); if(document.getElementById('fcwr')) fcAfterPaint(); if(S.tab==='crew'){ try{ crewHydrateThumbs(); }catch(e){} }
-    keepDeviceFocus(); paint();
+    keepDeviceFocus(); syncPubChrome(); paint();
   }
 
   // ===== events =====
@@ -10458,13 +10738,33 @@ function pdfPaneHTML(){
     pack.o.v=1; lqSave(pack.o);
     if(kind==='earned'){ const sheet=el.closest('.lq-sheet'); const pct=sheet&&sheet.querySelector('[data-lq-pct]'); if(pct) pct.textContent=lqPercent(sheet); }
   });
-  document.getElementById('vatc').addEventListener('click',e=>{ const el=e.target.closest('[data-action]'); if(!el)return; const a=el.dataset.action;
+  document.getElementById('vatc').addEventListener('click',e=>{ const el=e.target.closest('[data-action]'); if(!el){ if(e.target.closest && e.target.closest('.pdfstage') && document.getElementById('vatc').classList.contains('pub-full')) togglePubTools(); return; } const a=el.dataset.action;
     if(a.indexOf('crw')===0){ crewAction(a, el, e); return; }
     if(a.indexOf('bld')===0){ if(globalThis.VATC_BUILD) VATC_BUILD.action(a, el); return; }
     if(a==='openlog'){ set({screen:'log', logPos:el.dataset.p||'all', logMsg:''}); return; }
     if(a==='logback'){ set({screen:'app', tab:'home', logMsg:''}); return; }
     if(a==='logpos'){ set({logPos:el.dataset.p||'all', logMsg:''}); return; }
     if(a==='profile'){ set({screen:'profile', profileErr:''}); return; }
+    if(a==='pubsearch'){ const q=(document.getElementById('pubq')||{}).value||''; rememberSpot(); return pdfFind(q, true); }
+    if(a==='pubnexthit') return pdfFindNext(true);
+    if(a==='pubprevhit') return pdfFindNext(false);
+    if(a==='pubjump'){ rememberSpot(); return jumpPub((document.getElementById('pubjump')||{}).value||''); }
+    if(a==='pubtoc') return openPubToc();
+    if(a==='pubcolor') return paintMark(el.dataset.color||'');
+    if(a==='pubbookmark') return toggleBookmark();
+    if(a==='pubnote') return editNote();
+    if(a==='pubcopy') return copyCite();
+    if(a==='pubfit'){ if(globalThis.VATC_PDFREAD&&VATC_PDFREAD.fitWidth) VATC_PDFREAD.fitWidth(); return; }
+    if(a==='pubpage'){ if(globalThis.VATC_PDFREAD&&VATC_PDFREAD.fitPage) VATC_PDFREAD.fitPage(); return; }
+    if(a==='pubspread') return toggleSpread();
+    if(a==='pubback') return jumpBack();
+    if(a==='pubtext') return showReflow(true);
+    if(a==='pubspeak') return speakSection();
+    if(a==='pubpause'){ if(window.speechSynthesis){ if(window.speechSynthesis.paused) window.speechSynthesis.resume(); else window.speechSynthesis.pause(); } return; }
+    if(a==='pubsettings') return openReadSettings();
+    if(a==='pubtocclose'){ const box=document.getElementById('pubdraw'); if(box) box.hidden=true; return; }
+    if(a==='readfont'){ const rootEl=document.getElementById('vatc'); if(rootEl) rootEl.setAttribute('data-readfont', el.dataset.font||'sans'); return; }
+    if(a==='readtheme') return applyReadTheme(el.dataset.theme||'dark');
     if(a==='showpass'){
       const inp=el.parentElement&&el.parentElement.querySelector('input');
       if(!inp) return;
@@ -10969,6 +11269,13 @@ function pdfPaneHTML(){
     if(!typing && (e.key==='Enter'||e.key===' ') && e.target && e.target.getAttribute && e.target.getAttribute('role')==='button' && tag!=='button'){
       e.preventDefault(); e.target.click(); return;
     }
+    if(!typing && S.pub && isPubReader()){
+      if(e.key==='/' ){ e.preventDefault(); togglePubTools(); const q=document.getElementById('pubq'); if(q) q.focus(); return; }
+      if(e.key==='j'||e.key==='ArrowRight'){ S.pubPage=(S.pubPage||1)+1; if(globalThis.VATC_PDFREAD&&VATC_PDFREAD.jump) VATC_PDFREAD.jump(S.pubPage); return; }
+      if(e.key==='k'||e.key==='ArrowLeft'){ S.pubPage=Math.max(1,(S.pubPage||1)-1); if(globalThis.VATC_PDFREAD&&VATC_PDFREAD.jump) VATC_PDFREAD.jump(S.pubPage); return; }
+      if(e.key==='t'){ showReflow(true); return; }
+      if(e.key==='Escape'){ const box=document.getElementById('pubdraw'); if(box && !box.hidden){ box.hidden=true; return; } togglePubTools(); return; }
+    }
     if(S.deviceOpen && e.key==='Tab'){
       const items=deviceFocusables();
       if(!items.length){ e.preventDefault(); return; }
@@ -11091,6 +11398,29 @@ function pdfPaneHTML(){
   qzLoad();
   if(globalThis.VATC_DATA&&VATC_DATA.enabled&&VATC_DATA.enabled()&&VATC_DATA.restore) VATC_DATA.restore().then(function(){ render(); });
   document.addEventListener('vatc-build', function(){ render(); });
+  document.getElementById('vatc').addEventListener('input', function(ev){
+    const id=ev.target&&ev.target.id;
+    const rootEl=document.getElementById('vatc');
+    if(!id||!rootEl) return;
+    if(id==='readsize'){
+      const v=+ev.target.value||100;
+      rootEl.style.setProperty('--read-size', (v/100).toFixed(2));
+      rootEl.setAttribute('data-text', v>=150?'xl':(v>=120?'lg':''));
+    }
+    if(id==='readlead') rootEl.style.setProperty('--read-leading', ((+ev.target.value||145)/100).toFixed(2));
+    if(id==='readmargin') rootEl.style.setProperty('--read-margin', (+ev.target.value||0)+'px');
+    if(id==='pubscrub'){
+      S.pubPage=+ev.target.value||1;
+      if(globalThis.VATC_PDFREAD&&VATC_PDFREAD.jump) VATC_PDFREAD.jump(S.pubPage);
+    }
+  });
+  try{ applyReadTheme(localStorage.getItem('vatc.readtheme')||'dark'); }catch(err){}
+  try{
+    const mq=window.matchMedia('(orientation: landscape)');
+    const onLand=()=>syncPubChrome();
+    if(mq.addEventListener) mq.addEventListener('change', onLand);
+    else if(mq.addListener) mq.addListener(onLand);
+  }catch(err){}
   render();
   navInit();
   render();
