@@ -1190,11 +1190,35 @@
 #vatc.pub-full #app{ display:block; }
 #vatc.pub-full .scrollmain{ position:fixed; inset:0; z-index:30; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 #vatc.pub-full .pdfstage{ height:100%; max-height:none; }
-#vatc .pubtools{ display:none; position:absolute; left:8px; right:8px; bottom:8px; z-index:40; gap:8px; flex-wrap:wrap; align-items:center; padding:8px; border-radius:14px; background:rgba(0,0,0,.88); color:#fff; }
-#vatc.pub-full .pubtools.is-on{ display:flex; }
-#vatc.pub-full .pubtools button, #vatc .pubtools button{ min-height:44px; min-width:44px; padding:8px 12px; border:0; border-radius:10px; background:#1c1c1e; color:#fff; font-weight:600; }
-#vatc.pub-full .pubtools button[aria-pressed="true"]{ outline:2px solid var(--accent); }
-#vatc .pubtools input[type="range"]{ min-width:120px; min-height:44px; }
+#vatc .pubchrome{ display:none; position:absolute; inset:0; z-index:40; pointer-events:none; }
+#vatc.pub-full .pubchrome.is-on{ display:block; }
+#vatc .pubbar{ pointer-events:auto; position:absolute; left:max(8px, env(safe-area-inset-left)); right:max(8px, env(safe-area-inset-right)); top:max(6px, env(safe-area-inset-top)); height:48px; display:flex; align-items:center; gap:2px; padding:0 4px; border-radius:16px; background:rgba(28,28,30,.62); color:#fff; -webkit-backdrop-filter:blur(22px); backdrop-filter:blur(22px); }
+#vatc .pubbar button{ width:44px; height:44px; min-width:44px; min-height:44px; padding:0; margin:0; border:0; border-radius:12px; background:transparent; color:#fff; display:grid; place-items:center; font-weight:700; }
+#vatc .pubbar svg{ width:22px; height:22px; display:block; }
+#vatc .pubbar button[aria-pressed="true"]{ background:rgba(255,255,255,.16); }
+#vatc .pubfind, #vatc .pubgo, #vatc .pubdots, #vatc .pubmore{ display:none; }
+#vatc .pubbar.is-search .pubico{ display:none; }
+#vatc .pubbar.is-search .pubfind{ display:flex; flex:1; align-items:center; gap:6px; min-width:0; pointer-events:auto; }
+#vatc .pubfind input, #vatc .pubgo input{ flex:1; min-width:0; height:36px; border:0; border-radius:10px; background:rgba(255,255,255,.14); color:#fff; padding:0 10px; font:16px/1 var(--sans); }
+#vatc .pubhits{ min-width:2.5rem; font-size:13px; font-weight:600; }
+#vatc .pubedge{ pointer-events:auto; position:absolute; top:50%; width:44px; height:44px; border:0; border-radius:22px; background:rgba(28,28,30,.45); color:#fff; display:grid; place-items:center; -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); }
+#vatc .pubedge-l{ left:max(6px, env(safe-area-inset-left)); transform:translateY(-50%); }
+#vatc .pubedge-r{ right:max(6px, env(safe-area-inset-right)); transform:translateY(-50%); }
+#vatc .pubscrub{ pointer-events:auto; position:absolute; left:max(16px, env(safe-area-inset-left)); right:max(16px, env(safe-area-inset-right)); bottom:max(8px, env(safe-area-inset-bottom)); height:28px; display:flex; align-items:center; gap:8px; }
+#vatc .pubscrub input{ flex:1; height:28px; margin:0; accent-color:#fff; }
+#vatc .pubpg{ min-width:3.2rem; text-align:right; font-size:12px; font-weight:600; color:#fff; }
+#vatc .pubmore, #vatc .pubgo, #vatc .pubdots{ pointer-events:auto; position:absolute; top:60px; z-index:41; border-radius:14px; background:rgba(28,28,30,.88); color:#fff; -webkit-backdrop-filter:blur(22px); backdrop-filter:blur(22px); }
+#vatc .pubmore.is-on, #vatc .pubgo.is-on, #vatc .pubdots.is-on{ display:block; }
+#vatc .pubmore{ right:max(8px, env(safe-area-inset-right)); min-width:200px; padding:6px; }
+#vatc .pubmore button, #vatc .pubgo button{ display:block; width:100%; min-height:44px; text-align:left; padding:0 12px; border:0; border-radius:10px; background:transparent; color:#fff; font-weight:600; }
+#vatc .pubgo{ left:50%; transform:translateX(-50%); display:none; padding:8px; }
+#vatc .pubgo.is-on{ display:flex; gap:8px; align-items:center; }
+#vatc .pubdots{ left:50%; transform:translateX(-50%); padding:8px; }
+#vatc .pubdots.is-on{ display:flex; gap:8px; }
+#vatc .pubdots button{ width:44px; height:44px; min-width:44px; border:0; border-radius:22px; }
+@media (prefers-reduced-motion: reduce){
+  #vatc .pubchrome{ transition:none; }
+}
 #vatc .reflow{ display:none; padding:24px; max-width:40rem; margin:0 auto; }
 #vatc .reflow.is-on{ display:block; }
 #vatc .reflow-body{ font-size:calc(18px * var(--read-size, 1)); line-height:var(--read-leading, 1.45); margin:0; padding:0 var(--read-margin, 0px); }
@@ -9761,39 +9785,64 @@ function vectorAnswerHTML(query, hits){
     const b=bookResolve(pubCiteNow());
     return (b&&b.text)||'';
   }
+  function pubIcon(name){
+    const p={
+      back:'<path d="M15 5 8 12l7 7"/>',
+      list:'<path d="M5 7h14M5 12h14M5 17h10"/>',
+      search:'<circle cx="11" cy="11" r="6"/><path d="m20 20-3.5-3.5"/>',
+      pen:'<path d="M4 20h4l10-10-4-4L4 16z"/><path d="m13 7 4 4"/>',
+      mark:'<path d="M7 4h10a1 1 0 0 1 1 1v16l-6-3-6 3V5a1 1 0 0 1 1-1z"/>',
+      more:'<circle cx="6" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18" cy="12" r="1.3" fill="currentColor"/>',
+      left:'<path d="M14 6 8 12l6 6"/>',
+      right:'<path d="m10 6 6 6-6 6"/>',
+      up:'<path d="m6 14 6-6 6 6"/>',
+      down:'<path d="m6 10 6 6 6-6"/>'
+    };
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">${p[name]||''}</svg>`;
+  }
   function pubToolsHTML(){
-    const prog=sectionProgress();
     const cite=pubCiteNow();
     const store=readStore();
     const mark=store.bag.marks[cite]||{};
     const colors=['#ffe14a','#7af0a8','#8ec5ff','#ffb4d0'];
-    const swatches=colors.map(c=>`<button type="button" data-action="pubcolor" data-color="${c}" aria-label="Highlight ${c}" aria-pressed="${mark.color===c?'true':'false'}" style="background:${c};color:#000">Mark</button>`).join('');
-    return `<div class="pubtools" id="pubtools" role="toolbar" aria-label="Publication tools">
-      <button type="button" data-action="citeprev" aria-label="Previous reference in this lesson">Previous</button>
-      <span class="pubprog" aria-live="polite">${prog.at} of ${prog.tot}</span>
-      <button type="button" data-action="citenext" aria-label="Next reference in this lesson">Next</button>
-      <label>Search<input id="pubq" aria-label="Search in this publication" autocomplete="off"></label>
-      <button type="button" data-action="pubsearch">Find</button>
-      <button type="button" data-action="pubnexthit" aria-label="Next search hit">Next hit</button>
-      <button type="button" data-action="pubprevhit" aria-label="Previous search hit">Previous hit</button>
-      <span id="pdfhits" class="muted"></span>
-      <label>Go to<input id="pubjump" aria-label="Jump to a paragraph or page" placeholder="5-5-4"></label>
-      <button type="button" data-action="pubjump">Jump</button>
-      <button type="button" data-action="pubtoc" aria-expanded="false">Contents</button>
-      ${swatches}
-      <button type="button" data-action="pubbookmark" aria-pressed="${mark.bookmark?'true':'false'}">Bookmark</button>
-      <button type="button" data-action="pubnote">Note</button>
-      <button type="button" data-action="pubcopy">Copy cite</button>
-      <button type="button" data-action="pubfit">Fit width</button>
-      <button type="button" data-action="pubpage">Fit page</button>
-      <button type="button" data-action="pubspread" aria-pressed="false">Two pages</button>
-      <label>Page<input id="pubscrub" type="range" min="1" max="99" value="${S.pubPage||1}" aria-label="Page scrubber"></label>
-      <button type="button" data-action="pubback">Back</button>
-      <button type="button" data-action="pubtext" aria-pressed="false">Text</button>
-      <button type="button" data-action="pubspeak">Read aloud</button>
-      <button type="button" data-action="pubpause">Pause</button>
-      <button type="button" data-action="pubsettings">Text settings</button>
-      <button type="button" data-action="pdfclose">Close</button>
+    const dots=colors.map(c=>`<button type="button" data-action="pubcolor" data-color="${c}" aria-label="Highlight color" title="Highlight" aria-pressed="${mark.color===c?'true':'false'}" style="background:${c}"></button>`).join('');
+    const ico=pubIcon;
+    return `<div class="pubchrome" id="pubtools">
+      <button type="button" class="pubedge pubedge-l" data-action="citeprev" aria-label="Previous reference in this lesson" title="Previous">${ico('left')}</button>
+      <button type="button" class="pubedge pubedge-r" data-action="citenext" aria-label="Next reference in this lesson" title="Next">${ico('right')}</button>
+      <div class="pubbar" role="toolbar" aria-label="Publication tools">
+        <button type="button" class="pubico" data-action="pdfclose" aria-label="Back" title="Back">${ico('back')}</button>
+        <button type="button" class="pubico" data-action="pubtoc" aria-label="Contents" title="Contents" aria-expanded="false">${ico('list')}</button>
+        <button type="button" class="pubico" data-action="pubsearchopen" aria-label="Search" title="Search" aria-expanded="false">${ico('search')}</button>
+        <form class="pubfind" onsubmit="return false">
+          <input id="pubq" aria-label="Search in this publication" autocomplete="off" placeholder="Search">
+          <span id="pdfhits" class="pubhits" aria-live="polite"></span>
+          <button type="button" data-action="pubprevhit" aria-label="Previous search hit" title="Previous hit">${ico('up')}</button>
+          <button type="button" data-action="pubnexthit" aria-label="Next search hit" title="Next hit">${ico('down')}</button>
+        </form>
+        <button type="button" class="pubico" data-action="pubsettings" aria-label="Appearance" title="Appearance">Aa</button>
+        <button type="button" class="pubico" data-action="pubcolors" aria-label="Highlight" title="Highlight" aria-expanded="false">${ico('pen')}</button>
+        <button type="button" class="pubico" data-action="pubbookmark" aria-label="Bookmark" title="Bookmark" aria-pressed="${mark.bookmark?'true':'false'}">${ico('mark')}</button>
+        <button type="button" class="pubico" data-action="pubmore" aria-label="More" title="More" aria-expanded="false">${ico('more')}</button>
+      </div>
+      <div class="pubdots" id="pubdots" hidden>${dots}</div>
+      <form class="pubgo" id="pubgo" onsubmit="return false" hidden>
+        <input id="pubjump" aria-label="Go to a paragraph or page" placeholder="5-5-4">
+        <button type="button" data-action="pubjump">Go</button>
+      </form>
+      <div class="pubmore" id="pubmore" role="menu" aria-label="More tools" hidden>
+        <button type="button" data-action="pubgotoopen">Go to paragraph or page</button>
+        <button type="button" data-action="pubnote">Note</button>
+        <button type="button" data-action="pubcopy">Copy cite</button>
+        <button type="button" data-action="pubfit">Fit width</button>
+        <button type="button" data-action="pubpage">Fit page</button>
+        <button type="button" data-action="pubspread">Two pages</button>
+        <button type="button" data-action="pubspeak">Read aloud</button>
+        <button type="button" data-action="pubpause">Pause reading</button>
+        <button type="button" data-action="pubtext">Text view</button>
+        <button type="button" data-action="pubback">Back</button>
+      </div>
+      <div class="pubscrub"><input id="pubscrub" type="range" min="1" max="99" value="${S.pubPage||1}" aria-label="Page scrubber"><span class="pubpg" id="pubpg">${S.pubPage||1}</span></div>
     </div>
     <div class="pubdraw" id="pubdraw" hidden></div>
     <article class="reflow" id="reflow" hidden><p class="reflow-body" id="reflowbody"></p></article>
@@ -9923,14 +9972,21 @@ function vectorAnswerHTML(query, hits){
     else root.setAttribute('data-theme', theme);
     try{ localStorage.setItem('vatc.readtheme', theme||'dark'); }catch(e){}
   }
+  function closePubPops(){
+    ['pubdots','pubgo','pubmore'].forEach(id=>{ const el=document.getElementById(id); if(el) el.classList.remove('is-on'); });
+    const bar=document.querySelector('.pubbar');
+    if(bar) bar.classList.remove('is-search');
+  }
   function togglePubTools(){
     const bar=document.getElementById('pubtools');
     if(!bar) return;
     bar.classList.toggle('is-on');
     if(bar._hide) clearTimeout(bar._hide);
-    if(bar.classList.contains('is-on')){
-      bar._hide=setTimeout(()=>{ bar.classList.remove('is-on'); }, 6000);
-    }
+    if(!bar.classList.contains('is-on')){ closePubPops(); return; }
+    bar._hide=setTimeout(()=>{
+      if(document.querySelector('.pubmore.is-on, .pubgo.is-on, .pubdots.is-on, .pubbar.is-search')) return;
+      bar.classList.remove('is-on');
+    }, 6000);
   }
   function toggleSpread(){
     const root=document.getElementById('vatc');
@@ -10248,6 +10304,10 @@ function pdfPaneHTML(){
     S.pubPage=pg;
     const lab=document.getElementById('pdfpglbl');
     if(lab) lab.textContent=pg+' / '+pdfDoc.numPages;
+    const scrub=document.getElementById('pubscrub');
+    const num=document.getElementById('pubpg');
+    if(scrub){ scrub.max=String(pdfDoc.numPages); scrub.value=String(pg); }
+    if(num) num.textContent=pg+' / '+pdfDoc.numPages;
   }
   async function pdfDraw(){
     if(!pdfDoc) return;
@@ -10745,6 +10805,38 @@ function pdfPaneHTML(){
     if(a==='logback'){ set({screen:'app', tab:'home', logMsg:''}); return; }
     if(a==='logpos'){ set({logPos:el.dataset.p||'all', logMsg:''}); return; }
     if(a==='profile'){ set({screen:'profile', profileErr:''}); return; }
+    if(a==='pubsearchopen'){
+      const bar=document.querySelector('.pubbar');
+      if(!bar) return;
+      bar.classList.toggle('is-search');
+      const q=document.getElementById('pubq');
+      if(bar.classList.contains('is-search') && q) q.focus();
+      return;
+    }
+    if(a==='pubmore'){
+      const menu=document.getElementById('pubmore');
+      if(!menu) return;
+      const open=!menu.classList.contains('is-on');
+      closePubPops();
+      menu.classList.toggle('is-on', open);
+      const btn=document.querySelector('[data-action="pubmore"]');
+      if(btn) btn.setAttribute('aria-expanded', open?'true':'false');
+      return;
+    }
+    if(a==='pubcolors'){
+      const dots=document.getElementById('pubdots');
+      if(!dots) return;
+      const open=!dots.classList.contains('is-on');
+      closePubPops();
+      dots.classList.toggle('is-on', open);
+      return;
+    }
+    if(a==='pubgotoopen'){
+      const go=document.getElementById('pubgo');
+      closePubPops();
+      if(go){ go.classList.add('is-on'); const inp=document.getElementById('pubjump'); if(inp) inp.focus(); }
+      return;
+    }
     if(a==='pubsearch'){ const q=(document.getElementById('pubq')||{}).value||''; rememberSpot(); return pdfFind(q, true); }
     if(a==='pubnexthit') return pdfFindNext(true);
     if(a==='pubprevhit') return pdfFindNext(false);
@@ -11266,11 +11358,13 @@ function pdfPaneHTML(){
   document.addEventListener('keydown',e=>{
     const tag=(e.target&&e.target.tagName||'').toLowerCase();
     const typing=tag==='input'||tag==='textarea'||tag==='select';
+    if(e.target && e.target.id==='pubq' && e.key==='Enter'){ e.preventDefault(); rememberSpot(); pdfFind(e.target.value, true); return; }
+    if(e.target && e.target.id==='pubjump' && e.key==='Enter'){ e.preventDefault(); rememberSpot(); jumpPub(e.target.value); return; }
     if(!typing && (e.key==='Enter'||e.key===' ') && e.target && e.target.getAttribute && e.target.getAttribute('role')==='button' && tag!=='button'){
       e.preventDefault(); e.target.click(); return;
     }
     if(!typing && S.pub && isPubReader()){
-      if(e.key==='/' ){ e.preventDefault(); togglePubTools(); const q=document.getElementById('pubq'); if(q) q.focus(); return; }
+      if(e.key==='/' ){ e.preventDefault(); const chrome=document.getElementById('pubtools'); if(chrome && !chrome.classList.contains('is-on')) togglePubTools(); const bar=document.querySelector('.pubbar'); if(bar) bar.classList.add('is-search'); const q=document.getElementById('pubq'); if(q) q.focus(); return; }
       if(e.key==='j'||e.key==='ArrowRight'){ S.pubPage=(S.pubPage||1)+1; if(globalThis.VATC_PDFREAD&&VATC_PDFREAD.jump) VATC_PDFREAD.jump(S.pubPage); return; }
       if(e.key==='k'||e.key==='ArrowLeft'){ S.pubPage=Math.max(1,(S.pubPage||1)-1); if(globalThis.VATC_PDFREAD&&VATC_PDFREAD.jump) VATC_PDFREAD.jump(S.pubPage); return; }
       if(e.key==='t'){ showReflow(true); return; }
